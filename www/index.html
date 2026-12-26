@@ -1493,21 +1493,64 @@
         showToast('Add your Firebase config first (Settings → Cloud Sync)');
         return;
       }
+      const isCapacitorNative = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+      if (isCapacitorNative) {
+        fbStatusMsg = 'Use Email & Password below inside the Android app (Google redirects lose session in Android WebView).';
+        render();
+        showToast('Use Email & Password inside the Android app');
+        return;
+      }
       try {
         const provider = new window.firebase.auth.GoogleAuthProvider();
         await fbAuth.signInWithPopup(provider);
       } catch (e) {
-        // Mobile browsers sometimes block popups — fall back to redirect
         if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) {
           try {
             const provider = new window.firebase.auth.GoogleAuthProvider();
             await fbAuth.signInWithRedirect(provider);
           } catch (err) {
-            showToast('Sign-in failed — check authorized domains in Firebase');
+            fbStatusMsg = 'Sign-in failed — check authorized domains in Firebase.';
+            render();
           }
         } else if (e && e.code !== 'auth/popup-closed-by-user') {
-          showToast('Sign-in failed — check Firebase Auth setup');
+          fbStatusMsg = 'Google sign-in failed — try Email & Password below.';
+          render();
         }
+      }
+    }
+
+    async function signInWithEmail(email, password, isCreate) {
+      if (!initFirebaseIfReady()) {
+        showToast('Firebase config missing');
+        return;
+      }
+      email = (email || '').trim();
+      if (!email || !password || password.length < 6) {
+        fbStatusMsg = 'Enter a valid email and password (6+ characters).';
+        render();
+        return;
+      }
+      try {
+        fbStatusMsg = '';
+        if (isCreate) {
+          await fbAuth.createUserWithEmailAndPassword(email, password);
+          showToast('Account created & synced!');
+        } else {
+          await fbAuth.signInWithEmailAndPassword(email, password);
+          showToast('Signed in & synced!');
+        }
+      } catch (e) {
+        const code = e && e.code ? e.code : '';
+        if (code === 'auth/operation-not-allowed') {
+          fbStatusMsg = 'Enable Email/Password in Firebase → Authentication → Sign-in method.';
+        } else if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+          fbStatusMsg = 'Wrong email or password. Tap "Create Account" if you are new.';
+        } else if (code === 'auth/email-already-in-use') {
+          fbStatusMsg = 'Email already registered — tap "Sign In" instead.';
+        } else {
+          fbStatusMsg = (e && e.message) ? e.message : 'Sign-in failed.';
+        }
+        render();
       }
     }
 
@@ -2777,10 +2820,18 @@
                 <button id="fb-signout-btn" type="button" class="surface-card-interactive py-2 rounded-xl text-xs font-semibold muted-text">Sign Out</button>
               </div>
             ` : `
-              <p class="text-[11px] muted-text leading-relaxed">Sign in with Google to back up and sync your prayers, Qada backlog, streaks, and settings across devices.</p>
-              <button id="fb-google-signin-btn" type="button" class="w-full py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition active:scale-[0.98]">
-                <i data-lucide="cloud" class="w-4 h-4"></i>
-                Sign in with Google
+              <p class="text-[11px] muted-text leading-relaxed">Back up and sync your prayers, Qada backlog, streaks, and settings with Firebase.</p>
+              <div class="space-y-2">
+                <input id="fb-email-input" type="email" autocomplete="email" placeholder="Email address" class="w-full rounded-xl px-3 py-2 text-xs surface-card-interactive outline-none border border-slate-500/20 focus:border-amber-400" />
+                <input id="fb-pass-input" type="password" autocomplete="current-password" placeholder="Password (6+ characters)" class="w-full rounded-xl px-3 py-2 text-xs surface-card-interactive outline-none border border-slate-500/20 focus:border-amber-400" />
+                <div class="grid grid-cols-2 gap-2">
+                  <button id="fb-email-signin-btn" type="button" class="py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition active:scale-[0.98]">Sign In</button>
+                  <button id="fb-email-signup-btn" type="button" class="py-2.5 rounded-xl surface-card-interactive font-bold text-xs border border-amber-400/40 text-amber-500 transition active:scale-[0.98]">Create Account</button>
+                </div>
+              </div>
+              <button id="fb-google-signin-btn" type="button" class="w-full py-2 rounded-xl surface-card-interactive font-semibold text-[11px] muted-text flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="cloud" class="w-3.5 h-3.5"></i>
+                Continue with Google (Web browser)
               </button>
               ${fbStatusMsg ? `<p class="text-[10px] text-rose-400">${fbStatusMsg}</p>` : ''}
               ${!isFirebaseConfigured() ? `
@@ -3492,6 +3543,14 @@
 
       const fbSignInBtn = document.getElementById('fb-google-signin-btn');
       if (fbSignInBtn) fbSignInBtn.addEventListener('click', () => signInWithGoogle());
+      const fbEmailInBtn = document.getElementById('fb-email-signin-btn');
+      if (fbEmailInBtn) fbEmailInBtn.addEventListener('click', () => {
+        signInWithEmail(document.getElementById('fb-email-input')?.value, document.getElementById('fb-pass-input')?.value, false);
+      });
+      const fbEmailUpBtn = document.getElementById('fb-email-signup-btn');
+      if (fbEmailUpBtn) fbEmailUpBtn.addEventListener('click', () => {
+        signInWithEmail(document.getElementById('fb-email-input')?.value, document.getElementById('fb-pass-input')?.value, true);
+      });
 
       const fbSyncBtn = document.getElementById('fb-sync-now-btn');
       if (fbSyncBtn) fbSyncBtn.addEventListener('click', () => pushCloudState(false));
@@ -4699,12 +4758,12 @@
       const LocalNotifications = cap.Plugins && cap.Plugins.LocalNotifications;
 
       const TONE_CHANNELS = {
-        makkah:  { id: 'meezan_ch_makkah',  name: 'Makkah Tone',      sound: 'meezan_makkah.wav',  importance: 5 },
-        madinah: { id: 'meezan_ch_madinah', name: 'Madinah Tone',     sound: 'meezan_madinah.wav', importance: 5 },
-        alaqsa:  { id: 'meezan_ch_alaqsa',  name: 'Al-Aqsa Tone',     sound: 'meezan_alaqsa.wav',  importance: 5 },
-        chime:   { id: 'meezan_ch_chime',   name: 'Gentle Chime',     sound: 'meezan_chime.wav',   importance: 5 },
-        beep:    { id: 'meezan_ch_beep',    name: 'Soft Beep',        sound: 'meezan_beep.wav',    importance: 5 },
-        silent:  { id: 'meezan_ch_silent',  name: 'Silent / Vibrate', sound: undefined,            importance: 3 }
+        makkah:  { id: 'meezan_v3_makkah',  name: 'Makkah Call',      sound: 'meezan_makkah',  importance: 5 },
+        madinah: { id: 'meezan_v3_madinah', name: 'Madinah Call',     sound: 'meezan_madinah', importance: 5 },
+        alaqsa:  { id: 'meezan_v3_alaqsa',  name: 'Al-Aqsa Call',     sound: 'meezan_alaqsa',  importance: 5 },
+        chime:   { id: 'meezan_v3_chime',   name: 'Gentle Chime',     sound: 'meezan_chime',   importance: 5 },
+        beep:    { id: 'meezan_v3_beep',    name: 'Soft Beep',        sound: 'meezan_beep',    importance: 5 },
+        silent:  { id: 'meezan_v3_silent',  name: 'Silent / Vibrate', sound: undefined,        importance: 3 }
       };
 
       async function ensureToneChannels() {
