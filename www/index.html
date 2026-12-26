@@ -1214,20 +1214,12 @@
     }
 
     const ALARM_TONES = [
-      { id: 'system', label: 'Phone Default Sound', notes: [], note: 'Uses your Android notification / alarm sound' },
-      { id: 'custom', label: 'Custom File (MP3/MP4)', notes: [], note: 'Pick any audio or MP4 file from your phone' },
+      { id: 'system', label: 'Phone Alarm / Notification Sound', notes: [], note: 'Uses your chosen Android notification sound' },
       { id: 'silent', label: 'Silent / Vibrate', notes: [], note: 'Vibration only, no sound' }
     ];
 
     function previewAlarmTone(toneId) {
-      if (toneId === 'silent') {
-        stopCustomTonePreview();
-        return;
-      }
-      if (toneId === 'custom') {
-        if (typeof playCustomTonePreview === 'function') playCustomTonePreview();
-        return;
-      }
+      if (toneId === 'silent') return;
       // Phone default sound preview (simple crisp Web Audio ping)
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1293,7 +1285,6 @@
         pauseMode: 'none',
         eodDigest: true,
         alarmTone: 'system',
-        customToneName: '',
         theme: 'light',
         madhab: 'Hanafi',
         calcMethod: 'Karachi (18° / 18°)',
@@ -2911,17 +2902,10 @@
                 </button>
               `).join('')}
             </div>
-            <div class="rounded-2xl p-3 bg-slate-500/10 space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <p id="custom-tone-name" class="text-[11px] font-semibold truncate">${state.customToneName ? String(state.customToneName).replace(/</g, '&lt;').replace(/>/g, '&gt;') : 'No custom file selected'}</p>
-                ${state.customToneName ? `<button id="remove-custom-tone-btn" type="button" class="text-[10px] font-bold text-rose-400 hover:text-rose-300 shrink-0">Remove</button>` : ''}
-              </div>
-              <label class="w-full py-2 rounded-xl text-xs font-bold bg-amber-400 text-slate-950 hover:bg-amber-300 transition flex items-center justify-center gap-1.5 cursor-pointer">
-                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Choose Audio / MP4 from Phone
-                <input id="custom-tone-file" type="file" accept="audio/*,.mp3,.wav,.m4a,.mp4,.ogg" class="hidden" />
-              </label>
+            <div class="rounded-2xl p-3 bg-amber-400/10 border border-amber-400/25 space-y-1">
+              <p class="text-[11px] font-bold" style="color: var(--text-main);">Want a custom Adhan or louder ringtone?</p>
+              <p class="text-[10px] muted-text leading-relaxed">Open Android <strong>Settings → Apps → Meezan → Notifications → Meezan Prayer Alarm → Sound</strong> and pick any MP3 or ringtone on your phone. It will ring even when Meezan is closed.</p>
             </div>
-            <p class="text-[10px] muted-text leading-relaxed">Tip: For louder background alarms when the app is closed, open Android <strong>Settings → Apps → Meezan → Notifications → Meezan Prayer Alarm → Sound</strong> and pick any loud ringtone on your phone.</p>
           </div>
 
           <div class="surface-card rounded-3xl p-4 space-y-2.5">
@@ -3559,16 +3543,11 @@
       }));
       const prevToneBtn = document.getElementById('preview-tone-btn');
       if (prevToneBtn) prevToneBtn.addEventListener('click', () => {
-        if (state.alarmTone === 'custom') {
-          playCustomTonePreview();
-          return;
-        }
         if (state.alarmTone === 'system') {
           previewAlarmTone('system');
-          showToast('Background alerts use your Android system sound');
+          showToast('Real alarms use your Android notification sound');
           return;
         }
-        stopCustomTonePreview();
         showToast('Silent / Vibrate selected');
       });
 
@@ -4036,133 +4015,6 @@
     });
 
 
-    // ============ CUSTOM AUDIO / MP4 RINGTONE STORAGE (IndexedDB) ============
-    let activeCustomAudio = null;
-    function openToneDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open('meezan_custom_audio_db', 1);
-        req.onupgradeneeded = () => {
-          if (!req.result.objectStoreNames.contains('tones')) req.result.createObjectStore('tones');
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
-    async function saveCustomToneBlob(blob, name) {
-      const db = await openToneDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction('tones', 'readwrite');
-        tx.objectStore('tones').put({ blob, name }, 'active');
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-    async function loadCustomToneBlob() {
-      try {
-        const db = await openToneDB();
-        return await new Promise((resolve) => {
-          const tx = db.transaction('tones', 'readonly');
-          const r = tx.objectStore('tones').get('active');
-          r.onsuccess = () => resolve(r.result || null);
-          r.onerror = () => resolve(null);
-        });
-      } catch (e) {
-        return null;
-      }
-    }
-    async function clearCustomToneBlob() {
-      try {
-        const db = await openToneDB();
-        const tx = db.transaction('tones', 'readwrite');
-        tx.objectStore('tones').delete('active');
-      } catch (e) {}
-    }
-    let activeCustomUrl = null;
-    function stopCustomTonePreview() {
-      try {
-        if (activeCustomAudio) {
-          activeCustomAudio.pause();
-          activeCustomAudio.src = '';
-          if (activeCustomAudio.parentNode) activeCustomAudio.parentNode.removeChild(activeCustomAudio);
-          activeCustomAudio = null;
-        }
-        if (activeCustomUrl) {
-          URL.revokeObjectURL(activeCustomUrl);
-          activeCustomUrl = null;
-        }
-      } catch (e) {}
-    }
-    window.stopCustomTonePreview = stopCustomTonePreview;
-
-    async function playCustomTonePreview() {
-      try {
-        // Toggle stop if already playing
-        if (activeCustomAudio) {
-          stopCustomTonePreview();
-          showToast('Preview stopped');
-          return false;
-        }
-        const rec = await loadCustomToneBlob();
-        if (!rec || !rec.blob) {
-          showToast('Choose an audio or MP4 file first');
-          return false;
-        }
-        const url = URL.createObjectURL(rec.blob);
-        activeCustomUrl = url;
-        const isVideo = (rec.blob.type && rec.blob.type.startsWith('video/')) || /\.(mp4|m4v|webm|mov)$/i.test(rec.name || '');
-        const media = document.createElement(isVideo ? 'video' : 'audio');
-        media.src = url;
-        media.volume = 1.0;
-        media.setAttribute('playsinline', '');
-        media.style.display = 'none';
-        document.body.appendChild(media);
-        activeCustomAudio = media;
-        media.onended = () => stopCustomTonePreview();
-        await media.play();
-        showToast('Playing: ' + (rec.name || 'custom file') + ' (tap Preview to stop)');
-        setTimeout(() => {
-          if (activeCustomAudio === media) stopCustomTonePreview();
-        }, 20000);
-        return true;
-      } catch (e) {
-        stopCustomTonePreview();
-        showToast('Could not play file — try MP3, WAV, M4A, or MP4');
-        return false;
-      }
-    }
-    window.playCustomTonePreview = playCustomTonePreview;
-
-    document.addEventListener('change', async (e) => {
-      if (e.target && e.target.id === 'custom-tone-file' && e.target.files && e.target.files[0]) {
-        const file = e.target.files[0];
-        if (file.size > 15 * 1024 * 1024) {
-          showToast('Please pick a file under 15 MB');
-          return;
-        }
-        try {
-          await saveCustomToneBlob(file, file.name);
-          state.customToneName = file.name;
-          state.alarmTone = 'custom';
-          saveState(); render();
-          showToast('Saved custom ringtone: ' + file.name);
-          playCustomTonePreview();
-        } catch (err) {
-          showToast('Could not save audio file on this device');
-        }
-      }
-    });
-
-    document.addEventListener('click', async (e) => {
-      if (e.target.closest('#remove-custom-tone-btn')) {
-        stopCustomTonePreview();
-        await clearCustomToneBlob();
-        state.customToneName = '';
-        if (state.alarmTone === 'custom') state.alarmTone = 'system';
-        saveState(); render();
-        showToast('Custom ringtone removed');
-      }
-    });
-
     // ============ FEATURE INFO & SHIELD POPUPS ============
     const INFO_TOPICS = {
       grace: {
@@ -4207,9 +4059,9 @@
         icon: 'bell-ring',
         color: 'text-amber-400',
         bg: 'bg-amber-400/15',
-        title: 'Custom Ringtone & System Alarm',
-        body: 'Pick any MP3, WAV, M4A, or MP4 file from your phone for in-app preview & alerts (saved privately on your phone via IndexedDB).',
-        extra: 'For loud background alarms when the app is closed, set Meezan\'s notification channel sound in Android Settings → Apps → Meezan → Notifications → Meezan Prayer Alarm → Sound.'
+        title: 'Prayer Alarms & Custom Sound',
+        body: 'Meezan uses Android\'s native notification channel so prayer alarms fire even when the app is closed or your phone is locked.',
+        extra: 'To pick a custom Adhan MP3 or louder ringtone, open Android Settings → Apps → Meezan → Notifications → Meezan Prayer Alarm → Sound. Tap Test 5s to check it anytime.'
       },
       hijri_offset: {
         icon: 'calendar',
@@ -4973,7 +4825,6 @@
 
       const TONE_CHANNELS = {
         system: { id: 'meezan_v4_alarm',  name: 'Meezan Prayer Alarm', sound: undefined, importance: 5 },
-        custom: { id: 'meezan_v4_alarm',  name: 'Meezan Prayer Alarm', sound: undefined, importance: 5 },
         silent: { id: 'meezan_v4_silent', name: 'Silent / Vibrate',    sound: undefined, importance: 3 }
       };
 
