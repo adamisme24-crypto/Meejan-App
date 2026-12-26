@@ -126,13 +126,22 @@
       opacity: 0;
       pointer-events: none;
     }
-    .app-shell > #tour-overlay { position: absolute; inset: 0; z-index: 60; overflow: hidden; }
+    .app-shell > #tour-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.3s cubic-bezier(.16, 1, .3, 1);
+    }
+    .app-shell > #tour-overlay.tour-visible { opacity: 1; }
     #tour-spotlight {
       position: absolute;
       border-radius: 20px;
       border: 2px solid #f59e0b;
-      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.62), 0 0 0 6px rgba(245, 158, 11, 0.22);
-      transition: top 0.28s cubic-bezier(.22,1,.36,1), left 0.28s cubic-bezier(.22,1,.36,1), width 0.28s cubic-bezier(.22,1,.36,1), height 0.28s cubic-bezier(.22,1,.36,1);
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.62), 0 0 0 6px rgba(245, 158, 11, 0.24);
+      transition: top 0.42s cubic-bezier(.16, 1, .3, 1), left 0.42s cubic-bezier(.16, 1, .3, 1), width 0.42s cubic-bezier(.16, 1, .3, 1), height 0.42s cubic-bezier(.16, 1, .3, 1), opacity 0.3s ease;
+      will-change: top, left, width, height;
       pointer-events: none;
     }
     #tour-card {
@@ -145,7 +154,21 @@
       border: 1px solid rgba(15, 23, 42, 0.08);
       box-shadow: 0 20px 45px rgba(2, 6, 23, 0.35);
       padding: 14px 16px;
-      transition: top 0.28s cubic-bezier(.22,1,.36,1);
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+      transition: top 0.42s cubic-bezier(.16, 1, .3, 1), opacity 0.32s ease, transform 0.36s cubic-bezier(.16, 1, .3, 1);
+      will-change: top, opacity, transform;
+    }
+    #tour-overlay.tour-visible #tour-card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    #tour-title, #tour-body, #tour-step-badge {
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .tour-text-swap {
+      opacity: 0 !important;
+      transform: translateY(4px) !important;
     }
     body.theme-dark #tour-card, body.theme-dawn #tour-card {
       background: #131f35;
@@ -532,6 +555,44 @@
       </div>
     </div>
 
+    <!-- Delete / Clear History Confirmation Modal -->
+    <div id="history-confirm-modal" class="hidden absolute inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="surface-card rounded-3xl w-full max-w-sm p-5 pop-in shadow-2xl space-y-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-2xl bg-rose-500/15 flex items-center justify-center shrink-0">
+            <i data-lucide="trash-2" class="w-5 h-5 text-rose-400"></i>
+          </div>
+          <h3 id="history-confirm-title" class="text-sm font-bold">Delete History?</h3>
+        </div>
+        <p id="history-confirm-body" class="text-xs leading-relaxed muted-text"></p>
+        <p class="text-[11px] muted-text bg-slate-500/10 rounded-xl px-3 py-2">Today's prayers, your Qada backlog, streaks, and saved location will stay untouched.</p>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button id="history-confirm-cancel" type="button" class="py-2.5 rounded-2xl text-xs font-bold surface-card-interactive">Cancel</button>
+          <button id="history-confirm-yes" type="button" class="py-2.5 rounded-2xl text-xs font-bold bg-rose-500 text-white hover:bg-rose-400 transition">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature Info & Shield Save Popup Modal -->
+    <div id="info-modal" class="hidden absolute inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="surface-card rounded-3xl w-full max-w-sm p-5 pop-in shadow-2xl space-y-3">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <div id="info-modal-icon-wrap" class="w-9 h-9 rounded-2xl bg-sky-500/15 flex items-center justify-center shrink-0">
+              <i id="info-modal-icon" data-lucide="info" class="w-5 h-5 text-sky-400"></i>
+            </div>
+            <h3 id="info-modal-title" class="text-sm font-bold leading-snug">Info</h3>
+          </div>
+          <button id="info-modal-close" type="button" class="p-1.5 rounded-xl surface-card-interactive muted-text hover:text-white transition" aria-label="Close">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <p id="info-modal-body" class="text-xs leading-relaxed muted-text"></p>
+        <div id="info-modal-extra" class="hidden rounded-2xl p-3 bg-slate-500/10 text-[11px] leading-relaxed muted-text"></div>
+        <button id="info-modal-ok" type="button" class="w-full py-2.5 rounded-2xl text-xs font-bold bg-amber-400 text-slate-950 hover:bg-amber-300 transition">Got it</button>
+      </div>
+    </div>
+
     <!-- Long-Press Task Actions Bottom Sheet -->
     <div id="task-actions-modal" class="hidden absolute inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end justify-center p-3">
       <div class="surface-card rounded-3xl w-full p-4 pop-in shadow-2xl">
@@ -789,7 +850,7 @@
       return `<div class="${size} rounded-full flex items-center justify-center shrink-0" style="background: ${r.bg}; border: 1px solid rgba(255,255,255,0.28); color: ${r.color}; box-shadow: 0 6px 16px -6px ${r.border}, inset 0 1px 1px rgba(255,255,255,0.35); transform: translateZ(0);"><i data-lucide="${r.icon}" class="${iconSize}"></i></div>`;
     }
 
-    const STORAGE_KEY = 'meezan_demo_state_v5';
+    const STORAGE_KEY = 'meezan_state_v7';
     const PERM_LOC_KEY = 'meezan_permanent_location_v1';
 
     const PRAYER_META = {
@@ -1208,19 +1269,19 @@
         highLatRule: 'Middle of Night',
         cycleStartDate: new Date().toISOString().slice(0, 10),
         cycleLengthDays: 6,
-        qadaFastsRemaining: 8,
-        qadaFastsDone: 2,
+        qadaFastsRemaining: 0,
+        qadaFastsDone: 0,
         fastCalcOpen: false,
-        fastCalcRamadans: 2,
-        fastCalcDaysPer: 6,
+        fastCalcRamadans: 0,
+        fastCalcDaysPer: 0,
         fastCalcExtra: 0,
         fastCalcApplyMode: 'replace',
         fastCalcGoalMonths: 3,
         fastWeeklyPace: 1,
-        xp: 680,
-        streakSalah: 12,
-        streakDeed: 7,
-        streakQada: 4,
+        xp: 0,
+        streakSalah: 0,
+        streakDeed: 0,
+        streakQada: 0,
         graceTokens: 1,
         globalAutoRule: 'autofill',
         qadaAutoRule: 'autofill', // 'autofill' | 'autocross' | 'manual'
@@ -1246,45 +1307,24 @@
         qadaDailyTarget: { fajr: 1, dhuhr: 1, asr: 1, maghrib: 1, isha: 1 },
         qadaLoggedToday: { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 },
         qadaAutoFilledToday: { fajr: false, dhuhr: false, asr: false, maghrib: false, isha: false },
-        qadaBacklog: { fajr: 24, dhuhr: 18, asr: 21, maghrib: 12, isha: 29 },
+        qadaBacklog: { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 },
         prayers: [
-          { id: 'fajr', name: 'Fajr', time: '05:19', ends: '06:39', status: 'done', source: 'manual', rule: 'global', bell: 'athan', xp: 50 },
-          { id: 'dhuhr', name: 'Dhuhr', time: '12:01', ends: '15:18', status: 'done', source: 'auto_fill', rule: 'global', bell: 'notif', xp: 50 },
+          { id: 'fajr', name: 'Fajr', time: '05:19', ends: '06:39', status: 'pending', source: 'none', rule: 'global', bell: 'athan', xp: 50 },
+          { id: 'dhuhr', name: 'Dhuhr', time: '12:01', ends: '15:18', status: 'pending', source: 'none', rule: 'global', bell: 'notif', xp: 50 },
           { id: 'asr', name: 'Asr', time: '15:18', ends: '17:18', status: 'pending', source: 'none', rule: 'global', bell: 'athan', xp: 50 },
           { id: 'maghrib', name: 'Maghrib', time: '17:18', ends: '18:38', status: 'pending', source: 'none', rule: 'autocross', bell: 'athan', xp: 50 },
           { id: 'isha', name: 'Isha', time: '18:38', ends: '23:59', status: 'pending', source: 'none', rule: 'global', bell: 'notif', xp: 50 }
         ],
         deeds: [],
-        history: [
-          {
-            date: 'Wed, 23 Dec',
-            prayers: { fajr: 'done', dhuhr: 'done', asr: 'auto_fill', maghrib: 'done', isha: 'done' },
-            deedsDone: 4, deedsTotal: 4, qadaDone: 5, xp: 345
-          },
-          {
-            date: 'Tue, 22 Dec',
-            prayers: { fajr: 'late', dhuhr: 'done', asr: 'done', maghrib: 'done', isha: 'auto_fill' },
-            deedsDone: 3, deedsTotal: 4, qadaDone: 4, xp: 280
-          },
-          {
-            date: 'Mon, 21 Dec',
-            prayers: { fajr: 'done', dhuhr: 'done', asr: 'done', maghrib: 'auto_cross', isha: 'done' },
-            deedsDone: 2, deedsTotal: 4, qadaDone: 3, xp: 230
-          },
-          {
-            date: 'Sun, 20 Dec',
-            prayers: { fajr: 'done', dhuhr: 'done', asr: 'done', maghrib: 'done', isha: 'done' },
-            deedsDone: 4, deedsTotal: 4, qadaDone: 5, xp: 365
-          }
-        ],
+        history: [],
         weekTrend: [
-          { day: 'S', pct: 100 },
-          { day: 'S', pct: 80 },
-          { day: 'M', pct: 80 },
-          { day: 'T', pct: 100 },
-          { day: 'W', pct: 100 },
-          { day: 'T', pct: 100 },
-          { day: 'F', pct: 40, today: true }
+          { day: 'S', pct: 0 },
+          { day: 'S', pct: 0 },
+          { day: 'M', pct: 0 },
+          { day: 'T', pct: 0 },
+          { day: 'W', pct: 0 },
+          { day: 'T', pct: 0 },
+          { day: 'F', pct: 0, today: true }
         ],
         activeNotifTarget: null
       };
@@ -1330,12 +1370,13 @@
     // ============ FIREBASE AUTH (GOOGLE) & CLOUD SYNC ============
     // Paste your Firebase web app config here, OR enter it inside Settings -> Account & Cloud Sync
     const DEFAULT_FIREBASE_CONFIG = {
-      apiKey: "",
-      authDomain: "",
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
+      apiKey: "AIzaSyB6sm1bOBOmfAtSb2DZ5PFZKNvYvm-RtDQ",
+      authDomain: "meejan-8662f.firebaseapp.com",
+      projectId: "meejan-8662f",
+      storageBucket: "meejan-8662f.firebasestorage.app",
+      messagingSenderId: "599912589941",
+      appId: "1:599912589941:web:4ceb3b012ccd3e40f4a63c",
+      measurementId: "G-JHT91EBKHK"
     };
     const FIREBASE_CFG_KEY = 'meezan_firebase_config_v1';
     let fbAuth = null;
@@ -2032,12 +2073,14 @@
             <!-- Global Auto Rule + Menopause Pause Bar -->
             <div class="grid grid-cols-1 gap-2">
               <div class="flex items-center justify-between surface-card rounded-2xl px-3.5 py-2.5">
-                <div class="flex items-center gap-2">
-                  <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i>
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="globe" class="w-4 h-4 text-sky-400"></i>
                   <span class="text-xs font-semibold">${t('autoRuleBar')}</span>
+                  <button type="button" data-info="global_auto" class="info-btn p-0.5 rounded-full muted-text hover:text-amber-400 transition" aria-label="Info about Global Auto Rule"><i data-lucide="info" class="w-3.5 h-3.5"></i></button>
                 </div>
-                <button id="toggle-global-auto" class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide border transition ${state.globalAutoRule === 'autofill' ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-400 border-rose-500/30'}">
-                  ${state.globalAutoRule === 'autofill' ? 'Auto Fill' : 'Auto Miss'}
+                <button id="toggle-global-auto" class="flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide border transition ${state.globalAutoRule === 'autofill' ? 'bg-sky-500/15 text-sky-400 border-sky-500/40' : 'bg-rose-500/15 text-rose-400 border-rose-500/40'}">
+                  <i data-lucide="${state.globalAutoRule === 'autofill' ? 'globe' : 'x-circle'}" class="w-3 h-3"></i>
+                  ${state.globalAutoRule === 'autofill' ? 'Global: Fill' : 'Global: Miss'}
                 </button>
               </div>
               <button id="track-cycle-btn" type="button" class="w-full surface-card surface-card-interactive rounded-2xl px-3.5 py-2.5 flex items-center justify-between transition ${state.pauseMode === 'menstruation' ? 'border-rose-400/50 bg-rose-500/10' : ''}">
@@ -2079,8 +2122,9 @@
                         <p class="text-[11px] muted-text mt-0.5 tabular-nums">${p.time} – ${p.ends}</p>
                       </div>
                     </div>
-                    <button data-rule-id="${p.id}" class="rule-pill text-[10px] font-semibold px-2.5 py-1.5 rounded-xl border shrink-0 ${eff === 'autofill' ? 'border-emerald-500/25 text-emerald-400 bg-emerald-500/10' : 'border-rose-500/25 text-rose-400 bg-rose-500/10'}">
-                      ${eff === 'autofill' ? 'Auto Fill' : 'Auto Miss'}
+                    <button data-rule-id="${p.id}" class="rule-pill flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1.5 rounded-xl border shrink-0 ${p.rule === 'global' ? 'border-dashed border-sky-400/50 text-sky-400 bg-sky-500/10' : eff === 'autofill' ? 'border-emerald-500/35 text-emerald-400 bg-emerald-500/10' : 'border-rose-500/35 text-rose-400 bg-rose-500/10'}" title="${p.rule === 'global' ? 'Follows Global Auto Rule' : 'Custom override for this prayer'}">
+                      <i data-lucide="${p.rule === 'global' ? 'globe' : eff === 'autofill' ? 'check-check' : 'x-circle'}" class="w-3 h-3"></i>
+                      ${p.rule === 'global' ? 'Global' : eff === 'autofill' ? 'Auto Fill' : 'Auto Miss'}
                     </button>
                   </div>
                 `;
@@ -2114,7 +2158,8 @@
                       <div class="flex items-center gap-1.5 shrink-0 ml-2">
                         <div class="flex flex-col items-end gap-1">
                           ${d.target > 1 ? `<span class="text-[10px] font-bold text-amber-400 tabular-nums whitespace-nowrap">${d.count}/${d.target} done</span>` : `<button data-reset-deed-streak="${d.id}" class="reset-deed-streak-btn text-[10px] font-semibold text-amber-400 hover:text-rose-300 whitespace-nowrap flex items-center gap-0.5 transition" title="Tap to reset this deed streak"><i data-lucide="flame" class="w-3 h-3"></i>${d.streak}d streak</button>`}
-                          <button data-deed-rule-id="${d.id}" class="deed-rule-pill text-[9px] font-semibold px-2 py-0.5 rounded-lg border transition ${eff === 'autofill' ? 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10' : 'border-rose-500/30 text-rose-400 bg-rose-500/10'}" title="Tap to toggle Auto Fill / Auto Miss">
+                          <button data-deed-rule-id="${d.id}" class="deed-rule-pill flex items-center gap-1 text-[9px] font-semibold px-2 py-0.5 rounded-lg border transition ${eff === 'autofill' ? 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10' : 'border-rose-500/30 text-rose-400 bg-rose-500/10'}" title="Tap to toggle Auto Fill / Auto Miss">
+                            <i data-lucide="${eff === 'autofill' ? 'check-check' : 'x-circle'}" class="w-2.5 h-2.5"></i>
                             ${eff === 'autofill' ? 'Auto Fill' : 'Auto Miss'}
                           </button>
                         </div>
@@ -2201,12 +2246,24 @@
                   </div>
                 `;
               })()}
-              <p class="text-xs muted-text px-1">Day-by-day breakdown of prayers, deeds, and Qada:</p>
-              ${state.history.map(h => `
+              <div class="flex items-center justify-between px-1">
+                <p class="text-xs muted-text">Day-by-day breakdown of prayers, deeds, and Qada:</p>
+                ${state.history.length > 0 ? `<button id="clear-history-btn" type="button" class="flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30 hover:bg-rose-500/25 transition shrink-0"><i data-lucide="trash-2" class="w-3 h-3"></i> Clear History</button>` : ''}
+              </div>
+              ${state.history.length === 0 ? `
+                <div class="surface-card rounded-2xl p-5 text-center space-y-1">
+                  <i data-lucide="calendar-clock" class="w-6 h-6 muted-text mx-auto"></i>
+                  <p class="text-xs font-semibold">No past history yet</p>
+                  <p class="text-[11px] muted-text">Completed days will show up here starting tomorrow.</p>
+                </div>
+              ` : state.history.map((h, idx) => `
                 <div class="surface-card rounded-2xl p-4">
                   <div class="flex items-center justify-between mb-3">
                     <span class="text-sm font-bold">${h.date}</span>
-                    <span class="text-xs font-semibold text-amber-400">+${h.xp} XP</span>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-semibold text-amber-400">+${h.xp} XP</span>
+                      <button type="button" data-del-history="${idx}" class="del-history-btn p-1 rounded-lg muted-text hover:text-rose-400 hover:bg-rose-500/10 transition" title="Delete ${h.date}" aria-label="Delete ${h.date}"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
                   </div>
                   <div class="grid grid-cols-5 gap-1.5 mb-2.5">
                     ${['fajr','dhuhr','asr','maghrib','isha'].map(id => {
@@ -2627,16 +2684,17 @@
               <p class="text-[10px] muted-text">${t('deedStreak')}</p>
               <button data-reset-streak="deed" class="reset-streak-trigger mt-1 text-[10px] font-semibold text-rose-400/90 hover:text-rose-300 underline">Reset</button>
             </div>
-            <div class="surface-card rounded-2xl p-3 text-center">
+            <button type="button" data-info="grace" class="info-btn surface-card surface-card-interactive rounded-2xl p-3 text-center relative w-full transition">
+              <span class="absolute top-1.5 right-1.5 muted-text"><i data-lucide="info" class="w-3 h-3"></i></span>
               <i data-lucide="shield" class="w-4 h-4 text-sky-400 mx-auto mb-1"></i>
               <p class="text-lg font-extrabold">${state.graceTokens}/2</p>
               <p class="text-[10px] muted-text">${t('graceTokens')}</p>
-            </div>
+            </button>
           </div>
 
           <div class="surface-card rounded-3xl p-4">
             <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-bold uppercase tracking-wider muted-text">${t('sevenDayTrend')}</span>
+              <span class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider muted-text">${t('sevenDayTrend')} <button type="button" data-info="trend_7day" class="info-btn p-0.5 rounded-full hover:text-amber-400 transition" aria-label="Info about 7-day trend"><i data-lucide="info" class="w-3.5 h-3.5"></i></button></span>
               <span class="text-xs font-semibold text-emerald-400">${state.weekTrend[6].pct}% ${t('todayPct')}</span>
             </div>
             <div class="flex items-center justify-between">
@@ -2652,7 +2710,7 @@
           </div>
 
           <div class="surface-card rounded-3xl p-4">
-            <h3 class="text-sm font-bold mb-2.5">${t('rankRoadmap')}</h3>
+            <h3 class="flex items-center gap-1.5 text-sm font-bold mb-2.5">${t('rankRoadmap')} <button type="button" data-info="rank_roadmap" class="info-btn p-0.5 rounded-full muted-text hover:text-amber-400 transition" aria-label="Info about Rank Roadmap"><i data-lucide="info" class="w-3.5 h-3.5"></i></button></h3>
             <div class="space-y-2">
               ${RANKS.map(r => {
                 const unlocked = state.xp >= r.minXP;
@@ -2685,7 +2743,7 @@
           <h2 class="text-xl font-bold tracking-tight">${t('settings')}</h2>
 
           <div class="surface-card rounded-3xl p-4 space-y-3">
-            <h3 class="text-xs font-bold uppercase tracking-wider muted-text">${t('timeFormat')}</h3>
+            <h3 class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider muted-text">${t('timeFormat')} <button type="button" data-info="time_format" class="info-btn p-0.5 rounded-full hover:text-amber-400 transition" aria-label="Info"><i data-lucide="info" class="w-3.5 h-3.5"></i></button></h3>
             <div class="grid grid-cols-2 gap-2">
               <button type="button" data-set-time-fmt="12h" class="set-time-fmt-btn rounded-2xl p-3 text-left border transition ${state.timeFormat !== '24h' ? 'border-amber-400 bg-amber-400/15' : 'border-transparent bg-slate-500/10'}">
                 <p class="text-xs font-bold ${state.timeFormat !== '24h' ? 'text-amber-600' : ''}">12-hour</p>
@@ -2740,7 +2798,7 @@
           </div>
 
           <div class="surface-card rounded-3xl p-4 space-y-3">
-            <h3 class="text-xs font-bold uppercase tracking-wider muted-text">${t('autoCompletionRule')}</h3>
+            <h3 class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider muted-text">${t('autoCompletionRule')} <button type="button" data-info="global_auto" class="info-btn p-0.5 rounded-full hover:text-amber-400 transition" aria-label="Info"><i data-lucide="info" class="w-3.5 h-3.5"></i></button></h3>
             <div class="grid grid-cols-2 gap-2">
               <button data-set-auto="autofill" class="set-auto-btn rounded-2xl p-3 text-left border transition ${state.globalAutoRule === 'autofill' ? 'border-emerald-400 bg-emerald-500/15' : 'border-transparent bg-slate-500/10'}">
                 <p class="text-xs font-bold text-emerald-400">${t('autoFill')}</p>
@@ -2752,21 +2810,26 @@
               </button>
             </div>
             <label class="flex items-center justify-between pt-1 cursor-pointer">
-              <span class="text-xs font-medium">${t('autoAddQada')}</span>
+              <span class="flex items-center gap-1.5 text-xs font-medium">${t('autoAddQada')} <button type="button" data-info="qada_auto_add" class="info-btn p-0.5 rounded-full muted-text hover:text-amber-400 transition" aria-label="Info"><i data-lucide="info" class="w-3.5 h-3.5"></i></button></span>
               <input type="checkbox" id="toggle-auto-qada" ${state.autoAddQada ? 'checked' : ''} class="w-4 h-4 accent-amber-400" />
             </label>
             <label class="flex items-center justify-between cursor-pointer">
-              <span class="text-xs font-medium">${t('eodAlert')}</span>
+              <span class="flex items-center gap-1.5 text-xs font-medium">${t('eodAlert')} <button type="button" data-info="eod_digest" class="info-btn p-0.5 rounded-full muted-text hover:text-amber-400 transition" aria-label="Info"><i data-lucide="info" class="w-3.5 h-3.5"></i></button></span>
               <input type="checkbox" id="toggle-eod-digest" ${state.eodDigest ? 'checked' : ''} class="w-4 h-4 accent-amber-400" />
             </label>
           </div>
 
           <div class="surface-card rounded-3xl p-4 space-y-2.5">
             <div class="flex items-center justify-between">
-              <h3 class="text-xs font-bold uppercase tracking-wider muted-text">Alarm &amp; Adhan Ringtone</h3>
-              <button id="preview-tone-btn" type="button" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-600 flex items-center gap-1 hover:bg-amber-400/30 transition">
-                <i data-lucide="volume-2" class="w-3 h-3"></i> Preview
-              </button>
+              <h3 class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider muted-text">Alarm &amp; Adhan Ringtone <button type="button" data-info="alarm_tones" class="info-btn p-0.5 rounded-full hover:text-amber-400 transition" aria-label="Info"><i data-lucide="info" class="w-3.5 h-3.5"></i></button></h3>
+              <div class="flex items-center gap-1.5">
+                <button id="preview-tone-btn" type="button" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-600 flex items-center gap-1 hover:bg-amber-400/30 transition">
+                  <i data-lucide="volume-2" class="w-3 h-3"></i> Preview
+                </button>
+                <button id="test-alarm-btn" type="button" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center gap-1 hover:bg-emerald-500/30 transition">
+                  <i data-lucide="bell-ring" class="w-3 h-3"></i> Test 5s
+                </button>
+              </div>
             </div>
             <div class="grid grid-cols-2 gap-2">
               ${ALARM_TONES.map(tone => `
@@ -2775,11 +2838,11 @@
                 </button>
               `).join('')}
             </div>
-            <p class="text-[10px] muted-text">Browser plays a gentle preview chime. The mobile app uses full Adhan audio recordings &amp; custom device ringtones.</p>
+            <p class="text-[10px] muted-text">Browser plays a gentle preview chime. Built-in ringtones are bundled offline inside the Android app. Tap Test 5s to check your alarm.</p>
           </div>
 
           <div class="surface-card rounded-3xl p-4 space-y-2.5">
-            <h3 class="text-xs font-bold uppercase tracking-wider muted-text">${t('pauseModeTitle')}</h3>
+            <h3 class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider muted-text">${t('pauseModeTitle')} <button type="button" data-info="cycle_pause" class="info-btn p-0.5 rounded-full hover:text-amber-400 transition" aria-label="Info"><i data-lucide="info" class="w-3.5 h-3.5"></i></button></h3>
             <div class="grid grid-cols-2 gap-2">
               ${['none','menstruation','travel','illness'].map(m => `
                 <button data-pause="${m}" class="pause-btn rounded-xl py-2 px-3 text-xs font-semibold capitalize border transition ${state.pauseMode === m ? 'border-sky-500 bg-sky-500/15 text-sky-600' : 'border-transparent bg-slate-500/10 muted-text'}">
@@ -2844,7 +2907,7 @@
               <button id="toggle-date-fmt" class="font-semibold px-2.5 py-1 rounded-lg bg-slate-500/15 capitalize">${state.dateFormat}</button>
             </div>
             <div class="flex items-center justify-between text-xs">
-              <span class="muted-text">${t('hijriOffset')}</span>
+              <span class="flex items-center gap-1 muted-text">${t('hijriOffset')} <button type="button" data-info="hijri_offset" class="info-btn p-0.5 rounded-full hover:text-amber-400 transition" aria-label="Info"><i data-lucide="info" class="w-3.5 h-3.5"></i></button></span>
               <div class="flex items-center gap-1.5">
                 <button id="hijri-minus-btn" type="button" class="w-6 h-6 rounded-lg surface-card-interactive font-bold">−</button>
                 <span class="font-bold tabular-nums w-8 text-center">${state.hijriOffset > 0 ? `+${state.hijriOffset}` : state.hijriOffset}d</span>
@@ -2870,7 +2933,7 @@
 
           <div class="surface-card rounded-3xl p-4 space-y-2.5">
             <h3 class="text-xs font-bold uppercase tracking-wider muted-text">${t('privacyBackup')}</h3>
-            <p class="text-[10px] muted-text">${t('backupNote')}</p>
+            <p class="flex items-center gap-1 text-[10px] muted-text">${t('backupNote')} <button type="button" data-info="backup_sync" class="info-btn p-0.5 rounded-full hover:text-amber-400 transition shrink-0" aria-label="Info"><i data-lucide="info" class="w-3 h-3"></i></button></p>
             <div class="grid grid-cols-2 gap-2">
               <button id="export-backup-btn" type="button" class="py-2 rounded-xl text-xs font-bold bg-amber-400 text-slate-950 hover:bg-amber-300 transition">${t('exportJson')}</button>
               <label class="py-2 rounded-xl text-xs font-bold surface-card-interactive text-center cursor-pointer">
@@ -3382,6 +3445,16 @@
         showToast(state.alarmTone === 'silent' ? 'Silent / Vibrate selected' : `Previewing ${info ? info.label : 'tone'}`);
       });
 
+      const testAlarmBtn = document.getElementById('test-alarm-btn');
+      if (testAlarmBtn) testAlarmBtn.addEventListener('click', async () => {
+        if (typeof window.triggerTestPrayerAlarm === 'function') {
+          await window.triggerTestPrayerAlarm();
+        } else {
+          previewAlarmTone(state.alarmTone);
+          showToast('Web preview played (test alarm runs on Android APK)');
+        }
+      });
+
       const eod = document.getElementById('toggle-eod-digest');
       if (eod) eod.addEventListener('change', (e) => { state.eodDigest = e.target.checked; saveState(); });
       document.querySelectorAll('.pause-btn').forEach(btn => btn.addEventListener('click', () => {
@@ -3764,6 +3837,197 @@
     }
 
 
+
+
+    // ============ DELETE / CLEAR HISTORY HANDLERS ============
+    let pendingHistoryAction = null; // { mode: 'all' } | { mode: 'one', idx: number }
+    function openHistoryConfirm(action, title, body) {
+      pendingHistoryAction = action;
+      const m = document.getElementById('history-confirm-modal');
+      if (!m) return;
+      document.getElementById('history-confirm-title').textContent = title;
+      document.getElementById('history-confirm-body').textContent = body;
+      m.classList.remove('hidden');
+      if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons();
+    }
+    document.addEventListener('click', (e) => {
+      const clearBtn = e.target.closest('#clear-history-btn');
+      if (clearBtn) {
+        e.preventDefault();
+        openHistoryConfirm({ mode: 'all' }, 'Clear all history?', `This will permanently remove all ${state.history.length} past day(s) from History.`);
+        return;
+      }
+      const delBtn = e.target.closest('.del-history-btn');
+      if (delBtn) {
+        e.preventDefault();
+        const idx = parseInt(delBtn.dataset.delHistory, 10);
+        const day = state.history[idx];
+        if (day) {
+          openHistoryConfirm({ mode: 'one', idx }, `Delete ${day.date}?`, `Remove ${day.date} from your past history log.`);
+        }
+        return;
+      }
+      if (e.target.closest('#history-confirm-cancel') || e.target.id === 'history-confirm-modal') {
+        pendingHistoryAction = null;
+        const m = document.getElementById('history-confirm-modal');
+        if (m) m.classList.add('hidden');
+        return;
+      }
+      if (e.target.closest('#history-confirm-yes') && pendingHistoryAction) {
+        const act = pendingHistoryAction;
+        pendingHistoryAction = null;
+        const m = document.getElementById('history-confirm-modal');
+        if (m) m.classList.add('hidden');
+        if (act.mode === 'all') {
+          state.history = [];
+          saveState(); render();
+          showToast('All past history cleared');
+        } else if (act.mode === 'one' && state.history[act.idx]) {
+          const removed = state.history.splice(act.idx, 1)[0];
+          saveState(); render();
+          showToast(`Deleted ${removed.date}`);
+        }
+      }
+    });
+
+    // ============ FEATURE INFO & SHIELD POPUPS ============
+    const INFO_TOPICS = {
+      grace: {
+        icon: 'shield',
+        color: 'text-sky-400',
+        bg: 'bg-sky-500/15',
+        title: 'Grace Shields (Streak Protection)',
+        body: 'You can hold up to 2 Grace Shields. If you miss a day without logging, a shield automatically activates to protect your Salah or Deed streak instead of resetting it to zero.',
+        extra: 'When a shield saves your streak, a popup will confirm it and 1 shield is spent. Shields refill as you keep up steady daily consistency — zero guilt, just gentle backup.'
+      },
+      global_auto: {
+        icon: 'globe',
+        color: 'text-sky-400',
+        bg: 'bg-sky-500/15',
+        title: 'Global Rule vs Individual Auto Fill',
+        body: 'The Globe icon means "Global Rule" — any prayer marked with a dashed Globe badge follows whatever you choose on the top bar (Global: Fill or Global: Miss).',
+        extra: 'Tap an individual prayer badge to override it just for that prayer: solid green double-check = Auto Fill (marks done when time ends), solid rose X = Auto Miss (marks missed if unconfirmed).'
+      },
+      cycle_pause: {
+        icon: 'pause-circle',
+        color: 'text-rose-400',
+        bg: 'bg-rose-500/15',
+        title: 'Pause Mode (Excused Days)',
+        body: 'Turn on Pause Mode during menstruation, travel, or illness. Your streaks stay frozen and missed prayers will not be counted against you or auto-crossed.',
+        extra: 'Your XP and past history always stay untouched. Switch back to Active (Normal) whenever you are ready.'
+      },
+      qada_auto_add: {
+        icon: 'plus-circle',
+        color: 'text-amber-400',
+        bg: 'bg-amber-400/15',
+        title: 'Auto-add Missed Fard to Qada',
+        body: 'When turned on, any Fard prayer marked as Missed (either manually or by Auto Miss) automatically adds +1 to that prayer in your Qada backlog so nothing is forgotten.'
+      },
+      eod_digest: {
+        icon: 'moon',
+        color: 'text-indigo-400',
+        bg: 'bg-indigo-500/15',
+        title: 'End-of-Day Summary Alert',
+        body: 'Shows a calm evening recap of the prayers, deeds, and Qada sessions you completed today — and highlights anything still waiting for confirmation.'
+      },
+      alarm_tones: {
+        icon: 'bell-ring',
+        color: 'text-amber-400',
+        bg: 'bg-amber-400/15',
+        title: 'Alarm & Built-In Ringtones',
+        body: 'Five gentle offline WAV ringtones are bundled inside the Android app. Each tone uses its own high-priority Android notification channel so it rings even when the app is closed.',
+        extra: 'Tap Preview to hear the tone inside the app, or tap Test 5s to fire a real Android notification in 5 seconds (lock your screen to test!).'
+      },
+      hijri_offset: {
+        icon: 'calendar',
+        color: 'text-emerald-400',
+        bg: 'bg-emerald-500/15',
+        title: 'Hijri Date Offset',
+        body: 'Local moon sighting can differ by 1 or 2 days from calculated calendars. Use − or + to shift the Hijri date so it matches your local mosque or country.'
+      },
+      time_format: {
+        icon: 'clock',
+        color: 'text-amber-400',
+        bg: 'bg-amber-400/15',
+        title: 'Time Format (12-hour / 24-hour)',
+        body: 'Switch how prayer start and end times display across the Prayer tab, Track tab, and scheduled alerts. 12-hour (AM/PM) is selected by default.'
+      },
+      trend_7day: {
+        icon: 'bar-chart-3',
+        color: 'text-emerald-400',
+        bg: 'bg-emerald-500/15',
+        title: '7-Day Salah Trend',
+        body: 'A private snapshot of your daily prayer completion percentage over the last 7 days so you can spot your strongest days and gentle patterns.'
+      },
+      rank_roadmap: {
+        icon: 'award',
+        color: 'text-amber-400',
+        bg: 'bg-amber-400/15',
+        title: 'Rank Roadmap',
+        body: 'Steady days earn personal XP and unlock calm visual themes like Dawn. Everything stays completely private on your device — no leaderboards or pressure.'
+      },
+      backup_sync: {
+        icon: 'database',
+        color: 'text-sky-400',
+        bg: 'bg-sky-500/15',
+        title: 'Export & Restore Backup',
+        body: 'Saves a complete JSON copy of your prayers, deeds, Qada counts, streaks, and settings so you can restore them anytime on this or another phone.',
+        extra: 'Google Sign-In & cloud sync will be added in a later update.'
+      }
+    };
+
+    function openInfoModal(topicKey, customOverride) {
+      const data = customOverride || INFO_TOPICS[topicKey];
+      if (!data) return;
+      const modal = document.getElementById('info-modal');
+      const titleEl = document.getElementById('info-modal-title');
+      const bodyEl = document.getElementById('info-modal-body');
+      const extraEl = document.getElementById('info-modal-extra');
+      const iconWrap = document.getElementById('info-modal-icon-wrap');
+      const iconEl = document.getElementById('info-modal-icon');
+      if (!modal) return;
+      titleEl.textContent = data.title;
+      bodyEl.textContent = data.body;
+      if (data.extra) {
+        extraEl.textContent = data.extra;
+        extraEl.classList.remove('hidden');
+      } else {
+        extraEl.classList.add('hidden');
+      }
+      iconWrap.className = 'w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 ' + (data.bg || 'bg-sky-500/15');
+      iconEl.setAttribute('data-lucide', data.icon || 'info');
+      iconEl.className = 'w-5 h-5 ' + (data.color || 'text-sky-400');
+      modal.classList.remove('hidden');
+      if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons();
+    }
+
+    function showShieldSavedPopup(streakName) {
+      openInfoModal(null, {
+        icon: 'shield-check',
+        color: 'text-sky-400',
+        bg: 'bg-sky-500/20',
+        title: 'Grace Shield Saved Your Streak!',
+        body: `Your ${streakName || 'daily'} streak was protected automatically using 1 Grace Shield. You have ${state.graceTokens}/2 shields left.`,
+        extra: 'Keep up steady consistency to stay covered — no guilt, just back on track tomorrow.'
+      });
+    }
+    window.openInfoModal = openInfoModal;
+    window.showShieldSavedPopup = showShieldSavedPopup;
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.info-btn');
+      if (btn && btn.dataset.info) {
+        e.preventDefault();
+        e.stopPropagation();
+        openInfoModal(btn.dataset.info);
+        return;
+      }
+      if (e.target.closest('#info-modal-close') || e.target.closest('#info-modal-ok') || e.target.id === 'info-modal') {
+        const modal = document.getElementById('info-modal');
+        if (modal) modal.classList.add('hidden');
+      }
+    });
+
     // ============ FIRST-TIME PER-TAB SPOTLIGHT TOUR ============
     const TAB_TOURS = {
       prayer: [
@@ -3808,13 +4072,105 @@
 
     let activeTourTab = null;
     let activeTourIndex = 0;
+    let tourGen = 0;
+    let tourStartTimer = null;
+    let tourHideTimer = null;
+    let tourScrollRaf = null;
+    let tourSwapTimer = null;
+
+    function cancelTourTimers() {
+      clearTimeout(tourStartTimer);
+      clearTimeout(tourHideTimer);
+      clearTimeout(tourSwapTimer);
+      if (tourScrollRaf) {
+        cancelAnimationFrame(tourScrollRaf);
+        tourScrollRaf = null;
+      }
+    }
 
     function isAnyModalOpen() {
-      return ['celebrate-modal', 'location-modal', 'deed-modal', 'qada-timeline-modal', 'reset-streak-modal', 'task-actions-modal', 'qibla-modal', 'cycle-modal', 'qada-info-modal']
+      return ['info-modal', 'history-confirm-modal', 'celebrate-modal', 'location-modal', 'deed-modal', 'qada-timeline-modal', 'reset-streak-modal', 'task-actions-modal', 'qibla-modal', 'cycle-modal', 'qada-info-modal']
         .some(id => {
           const el = document.getElementById(id);
           return el && !el.classList.contains('hidden');
         });
+    }
+
+    function applyTourGeometry(shell, target, step, steps, overlay) {
+      const sRect = shell.getBoundingClientRect();
+      const tRect = target.getBoundingClientRect();
+      const pad = 6;
+
+      // Clamp spotlight strictly inside visible app shell area (above bottom nav)
+      const bottomLimit = sRect.height - 84;
+      const rawTop = tRect.top - sRect.top - pad;
+      const rawBottom = tRect.bottom - sRect.top + pad;
+      const top = Math.max(8, Math.min(rawTop, bottomLimit - 36));
+      const left = Math.max(8, tRect.left - sRect.left - pad);
+      const width = Math.max(40, Math.min(sRect.width - left - 8, tRect.width + pad * 2));
+      const height = Math.max(32, Math.min(bottomLimit - top, rawBottom - top));
+
+      const spot = document.getElementById('tour-spotlight');
+      spot.style.top = `${top}px`;
+      spot.style.left = `${left}px`;
+      spot.style.width = `${width}px`;
+      spot.style.height = `${height}px`;
+
+      const badgeEl = document.getElementById('tour-step-badge');
+      const titleEl = document.getElementById('tour-title');
+      const bodyEl = document.getElementById('tour-body');
+      const isSwap = overlay.classList.contains('tour-visible');
+
+      const updateText = () => {
+        badgeEl.textContent = `Step ${activeTourIndex + 1} of ${steps.length}`;
+        titleEl.textContent = step.title;
+        bodyEl.textContent = step.body;
+        document.getElementById('tour-next-btn').textContent = activeTourIndex === steps.length - 1 ? t('gotIt') : t('next');
+        document.getElementById('tour-dots').innerHTML = steps.map((_, idx) =>
+          `<span class="h-1.5 rounded-full transition-all" style="width:${idx === activeTourIndex ? '16px' : '6px'}; background:${idx === activeTourIndex ? '#f59e0b' : 'rgba(148,163,184,0.45)'};"></span>`
+        ).join('');
+      };
+
+      const positionCard = () => {
+        const card = document.getElementById('tour-card');
+        const arrow = document.getElementById('tour-arrow');
+        const cardH = Math.min(card.offsetHeight || 152, sRect.height - 120);
+        const spaceBelow = bottomLimit - (top + height) - 14;
+        const spaceAbove = top - 24;
+        let placeBelow = spaceBelow >= cardH || spaceBelow >= spaceAbove;
+        let cardTop = placeBelow
+          ? Math.min(bottomLimit - cardH, top + height + 14)
+          : Math.max(18, top - cardH - 14);
+        cardTop = Math.max(18, Math.min(cardTop, bottomLimit - cardH));
+        card.style.top = `${cardTop}px`;
+
+        const targetCenterX = left + width / 2;
+        const arrowLeft = Math.min(Math.max(20, targetCenterX - 16 - 7), sRect.width - 32 - 22);
+        arrow.style.left = `${arrowLeft}px`;
+        if (placeBelow) {
+          arrow.style.top = '-7px';
+          arrow.style.bottom = 'auto';
+          arrow.style.transform = 'rotate(45deg)';
+        } else {
+          arrow.style.top = 'auto';
+          arrow.style.bottom = '-7px';
+          arrow.style.transform = 'rotate(225deg)';
+        }
+      };
+
+      clearTimeout(tourSwapTimer);
+      if (isSwap) {
+        [badgeEl, titleEl, bodyEl].forEach(el => el && el.classList.add('tour-text-swap'));
+        tourSwapTimer = setTimeout(() => {
+          if (!activeTourTab) return;
+          updateText();
+          positionCard();
+          [badgeEl, titleEl, bodyEl].forEach(el => el && el.classList.remove('tour-text-swap'));
+        }, 110);
+      } else {
+        updateText();
+        positionCard();
+      }
     }
 
     function positionTourStep() {
@@ -3834,83 +4190,80 @@
         return closeTour(true);
       }
 
-      const view = document.getElementById('view-container');
-      if (view && view.contains(target)) {
-        const vRect = view.getBoundingClientRect();
+      const myGen = ++tourGen;
+      if (tourScrollRaf) {
+        cancelAnimationFrame(tourScrollRaf);
+        tourScrollRaf = null;
+      }
+
+      // Scroll inside the closest scrollable container (main view OR modal)
+      const scrollParent = target.closest('#view-container') || target.closest('.overflow-y-auto');
+      let needsScroll = false;
+      if (scrollParent) {
+        const vRect = scrollParent.getBoundingClientRect();
         const tRectPre = target.getBoundingClientRect();
-        if (tRectPre.top < vRect.top + 20 || tRectPre.bottom > vRect.bottom - 90) {
+        const padTop = 70;
+        const padBottom = scrollParent.id === 'view-container' ? 190 : 80;
+        if (tRectPre.top < vRect.top + padTop || tRectPre.bottom > vRect.bottom - padBottom) {
           const offsetInView = tRectPre.top - vRect.top;
-          const desiredTop = view.scrollTop + offsetInView - (view.clientHeight / 2) + (tRectPre.height / 2);
-          view.scrollTop = Math.max(0, desiredTop);
+          const maxScroll = Math.max(0, scrollParent.scrollHeight - scrollParent.clientHeight);
+          const desiredTop = Math.max(0, Math.min(maxScroll, scrollParent.scrollTop + offsetInView - (scrollParent.clientHeight * 0.32)));
+          if (Math.abs(desiredTop - scrollParent.scrollTop) > 4) {
+            needsScroll = true;
+            const navEl = document.getElementById('bottom-nav');
+            if (navEl) navEl.classList.remove('nav-hidden');
+            // Snap scroll position immediately once so layout is rock-solid while the spotlight glides
+            scrollParent.scrollTop = desiredTop;
+            tourScrollRaf = requestAnimationFrame(() => {
+              if (myGen !== tourGen || !activeTourTab) return;
+              tourScrollRaf = null;
+              applyTourGeometry(shell, target, step, steps, overlay);
+              requestAnimationFrame(() => {
+                if (myGen === tourGen && activeTourTab) overlay.classList.add('tour-visible');
+              });
+            });
+            return;
+          }
         }
       }
 
-      const sRect = shell.getBoundingClientRect();
-      const tRect = target.getBoundingClientRect();
-      const pad = 6;
-      const top = Math.max(8, tRect.top - sRect.top - pad);
-      const left = Math.max(8, tRect.left - sRect.left - pad);
-      const width = Math.min(sRect.width - left - 8, tRect.width + pad * 2);
-      const height = Math.min(sRect.height - top - 8, tRect.height + pad * 2);
-
-      const spot = document.getElementById('tour-spotlight');
-      spot.style.top = `${top}px`;
-      spot.style.left = `${left}px`;
-      spot.style.width = `${width}px`;
-      spot.style.height = `${height}px`;
-
-      document.getElementById('tour-step-badge').textContent = `Step ${activeTourIndex + 1} of ${steps.length}`;
-      document.getElementById('tour-title').textContent = step.title;
-      document.getElementById('tour-body').textContent = step.body;
-      document.getElementById('tour-next-btn').textContent = activeTourIndex === steps.length - 1 ? t('gotIt') : t('next');
-      document.getElementById('tour-dots').innerHTML = steps.map((_, idx) =>
-        `<span class="h-1.5 rounded-full transition-all" style="width:${idx === activeTourIndex ? '16px' : '6px'}; background:${idx === activeTourIndex ? '#f59e0b' : 'rgba(148,163,184,0.45)'};"></span>`
-      ).join('');
-
-      const card = document.getElementById('tour-card');
-      const arrow = document.getElementById('tour-arrow');
-      const cardH = card.offsetHeight || 148;
-      const spaceBelow = sRect.height - (top + height) - 82;
-      const placeBelow = spaceBelow >= cardH || top < cardH + 28;
-      const cardTop = placeBelow
-        ? Math.min(sRect.height - cardH - 18, top + height + 14)
-        : Math.max(24, top - cardH - 14);
-      card.style.top = `${cardTop}px`;
-
-      const targetCenterX = left + width / 2;
-      const arrowLeft = Math.min(Math.max(20, targetCenterX - 16 - 7), sRect.width - 32 - 22);
-      arrow.style.left = `${arrowLeft}px`;
-      if (placeBelow) {
-        arrow.style.top = '-7px';
-        arrow.style.bottom = 'auto';
-        arrow.style.transform = 'rotate(45deg)';
-      } else {
-        arrow.style.top = 'auto';
-        arrow.style.bottom = '-7px';
-        arrow.style.transform = 'rotate(225deg)';
+      if (!needsScroll) {
+        applyTourGeometry(shell, target, step, steps, overlay);
+        requestAnimationFrame(() => {
+          if (myGen === tourGen && activeTourTab) overlay.classList.add('tour-visible');
+        });
       }
     }
 
     function startTabTour(tabName, allowWithModal = false) {
       if (!TAB_TOURS[tabName] || !TAB_TOURS[tabName].length) return;
       if (!allowWithModal && isAnyModalOpen()) return;
+      cancelTourTimers();
+      tourGen++;
       activeTourTab = tabName;
       activeTourIndex = 0;
-      document.getElementById('tour-overlay').classList.remove('hidden');
+      const ov = document.getElementById('tour-overlay');
+      ov.classList.remove('tour-visible');
+      ov.classList.remove('hidden');
       positionTourStep();
     }
 
     function maybeStartSubTour(tourKey, allowWithModal = false) {
       if (!state.seenTours || typeof state.seenTours !== 'object') state.seenTours = {};
       if (state.seenTours[tourKey] || activeTourTab) return;
-      requestAnimationFrame(() => setTimeout(() => {
+      clearTimeout(tourStartTimer);
+      const myGen = ++tourGen;
+      tourStartTimer = setTimeout(() => {
+        if (myGen !== tourGen) return;
         if (!state.seenTours[tourKey] && (allowWithModal || !isAnyModalOpen())) {
           startTabTour(tourKey, allowWithModal);
         }
-      }, 220));
+      }, 280);
     }
 
     function closeTour(markSeen) {
+      cancelTourTimers();
+      tourGen++;
       if (markSeen && activeTourTab) {
         if (!state.seenTours || typeof state.seenTours !== 'object') state.seenTours = {};
         state.seenTours[activeTourTab] = true;
@@ -3918,17 +4271,28 @@
       }
       activeTourTab = null;
       const overlay = document.getElementById('tour-overlay');
-      if (overlay) overlay.classList.add('hidden');
+      if (overlay) {
+        overlay.classList.remove('tour-visible');
+        const myGen = tourGen;
+        tourHideTimer = setTimeout(() => {
+          if (myGen === tourGen && !activeTourTab) {
+            overlay.classList.add('hidden');
+          }
+        }, 260);
+      }
     }
 
     function maybeStartTabTour(tabName) {
       if (!state.seenTours || typeof state.seenTours !== 'object') state.seenTours = {};
       if (state.seenTours[tabName] || activeTourTab) return;
-      requestAnimationFrame(() => setTimeout(() => {
+      clearTimeout(tourStartTimer);
+      const myGen = ++tourGen;
+      tourStartTimer = setTimeout(() => {
+        if (myGen !== tourGen) return;
         if (state.tab === tabName && !state.seenTours[tabName] && !isAnyModalOpen()) {
           startTabTour(tabName);
         }
-      }, 160));
+      }, 300);
     }
 
     function render() {
@@ -4334,6 +4698,35 @@
 
       const LocalNotifications = cap.Plugins && cap.Plugins.LocalNotifications;
 
+      const TONE_CHANNELS = {
+        makkah:  { id: 'meezan_ch_makkah',  name: 'Makkah Tone',      sound: 'meezan_makkah.wav',  importance: 5 },
+        madinah: { id: 'meezan_ch_madinah', name: 'Madinah Tone',     sound: 'meezan_madinah.wav', importance: 5 },
+        alaqsa:  { id: 'meezan_ch_alaqsa',  name: 'Al-Aqsa Tone',     sound: 'meezan_alaqsa.wav',  importance: 5 },
+        chime:   { id: 'meezan_ch_chime',   name: 'Gentle Chime',     sound: 'meezan_chime.wav',   importance: 5 },
+        beep:    { id: 'meezan_ch_beep',    name: 'Soft Beep',        sound: 'meezan_beep.wav',    importance: 5 },
+        silent:  { id: 'meezan_ch_silent',  name: 'Silent / Vibrate', sound: undefined,            importance: 3 }
+      };
+
+      async function ensureToneChannels() {
+        if (!LocalNotifications || typeof LocalNotifications.createChannel !== 'function') return;
+        for (const key of Object.keys(TONE_CHANNELS)) {
+          const ch = TONE_CHANNELS[key];
+          try {
+            await LocalNotifications.createChannel({
+              id: ch.id,
+              name: ch.name,
+              description: 'Meezan prayer time alert',
+              importance: ch.importance,
+              visibility: 1,
+              vibration: true,
+              lights: true,
+              lightColor: '#d97706',
+              sound: ch.sound
+            });
+          } catch (e) {}
+        }
+      }
+
       function parsePrayerTimeToDate(timeStr) {
         if (!timeStr) return null;
         const m = String(timeStr).trim().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
@@ -4349,30 +4742,42 @@
         return d;
       }
 
-      async function scheduleNativePrayerNotifications() {
+      let lastSchedSig = '';
+      let schedTimer = null;
+
+      async function scheduleNativePrayerNotifications(force) {
         if (!LocalNotifications || typeof state === 'undefined' || !state.prayers) return;
+        const toneKey = (state.alarmTone && TONE_CHANNELS[state.alarmTone]) ? state.alarmTone : 'makkah';
+        const sig = toneKey + '|' + state.prayers.map(p => p.id + ':' + p.time + ':' + p.bell).join(',');
+        if (!force && sig === lastSchedSig) return;
+        lastSchedSig = sig;
         try {
           const perm = await LocalNotifications.checkPermissions();
           if (perm.display !== 'granted') {
             const req = await LocalNotifications.requestPermissions();
             if (req.display !== 'granted') return;
           }
+          await ensureToneChannels();
           const ids = [101, 102, 103, 104, 105];
           try { await LocalNotifications.cancel({ notifications: ids.map(id => ({ id })) }); } catch (e) {}
 
+          const ch = TONE_CHANNELS[toneKey];
           const notifications = [];
           state.prayers.forEach((p, idx) => {
             if (p.bell === 'silent') return;
             const at = parsePrayerTimeToDate(p.time);
             if (!at) return;
-            notifications.push({
+            const item = {
               id: ids[idx] || (200 + idx),
               title: p.name + ' prayer time',
               body: "It's time for " + p.name + ' (' + p.time + '). Tap to log your prayer.',
               schedule: { at, repeats: true, every: 'day', allowWhileIdle: true },
-              smallIcon: 'ic_stat_icon_config_sample',
-              iconColor: '#d97706'
-            });
+              smallIcon: 'ic_stat_meezan',
+              iconColor: '#d97706',
+              channelId: ch.id
+            };
+            if (ch.sound) item.sound = ch.sound;
+            notifications.push(item);
           });
           if (notifications.length) {
             await LocalNotifications.schedule({ notifications });
@@ -4382,9 +4787,57 @@
         }
       }
 
+      async function triggerTestPrayerAlarm() {
+        if (!LocalNotifications) {
+          if (typeof showToast === 'function') showToast('Notifications plugin unavailable');
+          return;
+        }
+        try {
+          const perm = await LocalNotifications.checkPermissions();
+          if (perm.display !== 'granted') {
+            const req = await LocalNotifications.requestPermissions();
+            if (req.display !== 'granted') {
+              if (typeof showToast === 'function') showToast('Please allow notifications for Meezan');
+              return;
+            }
+          }
+          await ensureToneChannels();
+          const toneKey = (state.alarmTone && TONE_CHANNELS[state.alarmTone]) ? state.alarmTone : 'makkah';
+          const ch = TONE_CHANNELS[toneKey];
+          const at = new Date(Date.now() + 5000);
+          const item = {
+            id: 999,
+            title: 'Meezan Test Alarm',
+            body: 'Your ' + ch.name + ' prayer alert is working!',
+            schedule: { at, allowWhileIdle: true },
+            smallIcon: 'ic_stat_meezan',
+            iconColor: '#d97706',
+            channelId: ch.id
+          };
+          if (ch.sound) item.sound = ch.sound;
+          await LocalNotifications.schedule({ notifications: [item] });
+          if (typeof showToast === 'function') showToast('Test alarm set — lock phone or wait 5s');
+        } catch (err) {
+          if (typeof showToast === 'function') showToast('Alarm test failed: ' + (err && err.message ? err.message : 'check permissions'));
+        }
+      }
+
       window.scheduleNativePrayerNotifications = scheduleNativePrayerNotifications;
+      window.triggerTestPrayerAlarm = triggerTestPrayerAlarm;
+
+      if (typeof saveState === 'function') {
+        const _origSaveState = saveState;
+        window.saveState = function() {
+          const r = _origSaveState.apply(this, arguments);
+          clearTimeout(schedTimer);
+          schedTimer = setTimeout(() => scheduleNativePrayerNotifications(false), 1200);
+          return r;
+        };
+        saveState = window.saveState;
+      }
+
       window.addEventListener('load', () => {
-        setTimeout(() => scheduleNativePrayerNotifications(), 2000);
+        setTimeout(() => scheduleNativePrayerNotifications(true), 2000);
       });
     })();
   </script>
