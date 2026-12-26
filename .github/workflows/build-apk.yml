@@ -33,7 +33,10 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Add required Android permissions
+      - name: Install Pillow for icon & splash patching
+        run: python3 -m pip install --break-system-packages -q Pillow || python3 -m pip install -q Pillow
+
+      - name: Patch Android permissions, icon & splash
         run: python3 patch_manifest.py
 
       - name: Build Debug APK
