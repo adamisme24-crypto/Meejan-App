@@ -1,5 +1,5 @@
-import os, glob, math, struct, wave
-from PIL import Image, ImageDraw
+import os, glob
+from PIL import Image, ImageDraw, ImageFont
 
 # 1. Add required Android permissions to AndroidManifest.xml
 manifest_path = "android/app/src/main/AndroidManifest.xml"
@@ -89,6 +89,24 @@ with open(bg_xml, "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0F172A</color>\n</resources>\n')
 print("Updated ic_launcher_background.xml")
 
+# Ensure Android package installer & virus scanner never read leftover Capacitor blue-X vector icons
+for vec_xml in glob.glob("android/app/src/main/res/drawable*/ic_launcher_foreground.xml"):
+    os.remove(vec_xml)
+    print(f"Removed default vector: {vec_xml}")
+
+anydpi_dir = "android/app/src/main/res/mipmap-anydpi-v26"
+os.makedirs(anydpi_dir, exist_ok=True)
+adaptive_xml = '''<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background" />
+    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+</adaptive-icon>
+'''
+for fn in ("ic_launcher.xml", "ic_launcher_round.xml"):
+    with open(os.path.join(anydpi_dir, fn), "w", encoding="utf-8") as f:
+        f.write(adaptive_xml)
+print("Updated mipmap-anydpi-v26 adaptive icon XMLs")
+
 # 5. Create crisp monochrome white status-bar icon (ic_stat_meezan.png)
 drawable_dir = "android/app/src/main/res/drawable"
 os.makedirs(drawable_dir, exist_ok=True)
@@ -99,40 +117,7 @@ draw.ellipse((30, 8, 92, 70), fill=(0, 0, 0, 0))
 stat_img.save(os.path.join(drawable_dir, "ic_stat_meezan.png"), "PNG")
 print("Created drawable/ic_stat_meezan.png")
 
-# 6. Generate 5 louder, richer offline WAV ringtones in res/raw/
-raw_dir = "android/app/src/main/res/raw"
-os.makedirs(raw_dir, exist_ok=True)
-
-def write_tone_wav(filename, notes, note_dur=0.85, gap=0.08, harmonic=0.35, gain=0.82, sample_rate=22050):
-    samples = []
-    for freq in notes:
-        n_samples = int(sample_rate * note_dur)
-        for i in range(n_samples):
-            t = i / sample_rate
-            attack = min(1.0, t / 0.04)
-            decay = math.exp(-2.1 * t / note_dur)
-            env = attack * decay
-            val = (
-                math.sin(2.0 * math.pi * freq * t)
-                + harmonic * math.sin(2.0 * math.pi * freq * 2.0 * t)
-                + (harmonic * 0.45) * math.sin(2.0 * math.pi * freq * 3.0 * t)
-            ) / (1.0 + harmonic * 1.45)
-            samples.append(max(-1.0, min(1.0, val * env * gain)))
-        samples.extend([0.0] * int(sample_rate * gap))
-    out_path = os.path.join(raw_dir, filename)
-    with wave.open(out_path, "wb") as wf:
-        wf.setnchannels(1)
-        wf.setsampwidth(2)
-        wf.setframerate(sample_rate)
-        frames = b"".join(struct.pack("<h", int(s * 32767)) for s in samples)
-        wf.writeframes(frames)
-
-write_tone_wav("meezan_makkah.wav",  [392.00, 493.88, 587.33, 659.25, 587.33, 493.88, 392.00], note_dur=0.88, gap=0.10)
-write_tone_wav("meezan_madinah.wav", [349.23, 440.00, 523.25, 587.33, 523.25, 440.00], note_dur=0.92, gap=0.10)
-write_tone_wav("meezan_alaqsa.wav",  [329.63, 392.00, 493.88, 587.33, 493.88, 392.00], note_dur=0.95, gap=0.10)
-write_tone_wav("meezan_chime.wav",   [523.25, 659.25, 783.99, 1046.50], note_dur=0.68, gap=0.06, harmonic=0.22)
-write_tone_wav("meezan_beep.wav",    [784.00, 784.00, 987.77], note_dur=0.28, gap=0.14, harmonic=0.12)
-print("Generated 5 rich offline WAV ringtones in res/raw/")
+# 6. Bundled WAV ringtones removed (users now use Android system sound or custom MP3/MP4)
 
 # 7. Native Android Home-Screen Widget with LIVE prayer times & countdown
 with open(os.path.join(drawable_dir, "widget_bg.xml"), "w", encoding="utf-8") as f:
@@ -165,10 +150,10 @@ with open(os.path.join(layout_dir, "meezan_widget.xml"), "w", encoding="utf-8") 
     android:background="@drawable/widget_bg"
     android:orientation="vertical"
     android:gravity="center_vertical"
-    android:paddingLeft="16dp"
-    android:paddingRight="16dp"
-    android:paddingTop="12dp"
-    android:paddingBottom="12dp">
+    android:paddingLeft="14dp"
+    android:paddingRight="14dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="9dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -202,7 +187,7 @@ with open(os.path.join(layout_dir, "meezan_widget.xml"), "w", encoding="utf-8") 
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:layout_marginTop="4dp">
+        android:layout_marginTop="2dp">
 
         <TextView
             android:id="@+id/widget_next_name"
@@ -210,7 +195,7 @@ with open(os.path.join(layout_dir, "meezan_widget.xml"), "w", encoding="utf-8") 
             android:layout_height="wrap_content"
             android:text="Isha"
             android:textColor="#FFFFFF"
-            android:textSize="20sp"
+            android:textSize="17sp"
             android:textStyle="bold" />
 
         <TextView
@@ -221,7 +206,7 @@ with open(os.path.join(layout_dir, "meezan_widget.xml"), "w", encoding="utf-8") 
             android:layout_marginLeft="8dp"
             android:text="6:39 PM"
             android:textColor="#FBBF24"
-            android:textSize="20sp"
+            android:textSize="17sp"
             android:textStyle="bold" />
 
         <TextView
@@ -243,10 +228,11 @@ with open(os.path.join(layout_dir, "meezan_widget.xml"), "w", encoding="utf-8") 
         android:id="@+id/widget_strip"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="7dp"
+        android:layout_marginTop="4dp"
+        android:includeFontPadding="false"
         android:text="F 5:17  •  D 12:00  •  A 3:42  •  M 5:20  •  I 6:39"
         android:textColor="#CBD5E1"
-        android:textSize="10sp"
+        android:textSize="9.5sp"
         android:singleLine="true"
         android:ellipsize="end" />
 </LinearLayout>
@@ -254,13 +240,46 @@ with open(os.path.join(layout_dir, "meezan_widget.xml"), "w", encoding="utf-8") 
 
 xml_dir = "android/app/src/main/res/xml"
 os.makedirs(xml_dir, exist_ok=True)
+# Generate crisp widget picker preview image (drawable/widget_preview.png)
+pw, ph = 720, 236
+pimg = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
+pd = ImageDraw.Draw(pimg)
+pd.rounded_rectangle((4, 4, pw - 5, ph - 5), radius=44, fill=(15, 23, 42, 255), outline=(251, 191, 36, 95), width=3)
+
+def load_font(sz, bold=False):
+    candidates = [
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    ]
+    for fp in candidates:
+        if os.path.exists(fp):
+            return ImageFont.truetype(fp, sz)
+    return ImageFont.load_default()
+
+f_small = load_font(24, True)
+f_hero = load_font(46, True)
+f_pill = load_font(24, True)
+f_strip = load_font(23, False)
+
+pd.text((38, 28), "MEEZAN", fill=(251, 191, 36, 255), font=f_small)
+pd.text((pw - 210, 28), "SAT, 26 DEC", fill=(148, 163, 184, 255), font=f_small)
+pd.text((38, 82), "Fajr", fill=(255, 255, 255, 255), font=f_hero)
+pd.text((150, 82), "5:18 AM", fill=(251, 191, 36, 255), font=f_hero)
+pd.rounded_rectangle((pw - 208, 88, pw - 38, 140), radius=26, fill=(251, 191, 36, 48))
+pd.text((pw - 186, 100), "in 9h 14m", fill=(252, 211, 77, 255), font=f_pill)
+pd.text((38, 174), "F 5:18  •  D 11:59  •  A 3:43  •  M 5:19  •  I 6:39", fill=(203, 213, 225, 255), font=f_strip)
+pimg.save(os.path.join(drawable_dir, "widget_preview.png"), "PNG")
+print("Created drawable/widget_preview.png")
+
 with open(os.path.join(xml_dir, "meezan_widget_info.xml"), "w", encoding="utf-8") as f:
     f.write("""<?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:minWidth="240dp"
-    android:minHeight="76dp"
+    android:minHeight="84dp"
     android:updatePeriodMillis="1800000"
     android:initialLayout="@layout/meezan_widget"
+    android:previewLayout="@layout/meezan_widget"
+    android:previewImage="@drawable/widget_preview"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen" />
 """)
