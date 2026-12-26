@@ -1,9 +1,12 @@
-name: Build Meezan Android APK
+name: Build & Release Meezan Android APK
 
 on:
   workflow_dispatch:
   push:
     branches: [ main ]
+
+permissions:
+  contents: write
 
 jobs:
   build-android:
@@ -33,20 +36,88 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Install Pillow for icon & splash patching
+      - name: Install Pillow for icon & widget preview patching
         run: python3 -m pip install --break-system-packages -q Pillow || python3 -m pip install -q Pillow
 
-      - name: Patch Android permissions, icon & splash
+      - name: Patch Android permissions, icon, widget & preview
         run: python3 patch_manifest.py
 
-      - name: Build Debug APK
+      - name: Build Unsigned Release APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease
 
-      - name: Upload Meezan APK artifact
+      - name: Align & Sign Release APK as Meezan.apk
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          UNSIGNED="android/app/build/outputs/apk/release/app-release-unsigned.apk"
+          if [ ! -f "$UNSIGNED" ]; then
+            echo "ERROR: Expected unsigned APK not found at $UNSIGNED"
+            find android/app/build/outputs/apk -type f
+            exit 1
+          fi
+
+          if [ -n "${KEYSTORE_BASE64:-}" ] && [ -n "${KEYSTORE_PASSWORD:-}" ] && [ -n "${KEY_ALIAS:-}" ] && [ -n "${KEY_PASSWORD:-}" ]; then
+            echo "Using release keystore from GitHub Secrets"
+            echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
+            KS_PASS="$KEYSTORE_PASSWORD"
+            K_ALIAS="$KEY_ALIAS"
+            K_PASS="$KEY_PASSWORD"
+          else
+            echo "WARNING: No keystore secrets set — generating temporary release keystore for this build"
+            KS_PASS="meezanrelease123"
+            K_ALIAS="meezan"
+            K_PASS="meezanrelease123"
+            keytool -genkeypair -v \
+              -keystore release.keystore \
+              -alias "$K_ALIAS" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$KS_PASS" -keypass "$K_PASS" \
+              -dname "CN=Meezan, OU=App, O=Meezan, L=Dhaka, S=Dhaka, C=BD"
+          fi
+
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BUILD_TOOLS_DIR="$(ls -d "$SDK_ROOT"/build-tools/* 2>/dev/null | sort -V | tail -n 1)"
+          if [ -z "$BUILD_TOOLS_DIR" ]; then
+            echo "ERROR: Android build-tools not found under $SDK_ROOT"
+            exit 1
+          fi
+          echo "Using build-tools: $BUILD_TOOLS_DIR"
+
+          "$BUILD_TOOLS_DIR/zipalign" -f -p 4 "$UNSIGNED" aligned.apk
+          "$BUILD_TOOLS_DIR/apksigner" sign \
+            --ks release.keystore \
+            --ks-key-alias "$K_ALIAS" \
+            --ks-pass "pass:$KS_PASS" \
+            --key-pass "pass:$K_PASS" \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --out Meezan.apk \
+            aligned.apk
+          "$BUILD_TOOLS_DIR/apksigner" verify --verbose Meezan.apk
+          rm -f release.keystore aligned.apk
+          ls -lh Meezan.apk
+
+      - name: Upload Meezan.apk artifact
         uses: actions/upload-artifact@v4
         with:
           name: Meezan-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: Meezan.apk
+
+      - name: Publish Meezan.apk to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Meezan v1.0.0
+          body: |
+            Install **Meezan.apk** directly on Android (prayer times, Qibla compass, daily tracker, Qada planner, live home-screen widget & Firebase cloud sync).
+          draft: false
+          prerelease: false
+          make_latest: "true"
+          files: Meezan.apk
