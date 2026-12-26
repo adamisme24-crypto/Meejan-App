@@ -1,4 +1,3 @@
-```python
 import os, glob, subprocess, sys
 
 # 1. Add required Android permissions to AndroidManifest.xml
@@ -73,4 +72,3 @@ if os.path.exists(src_icon):
         print("Updated ic_launcher_background.xml to #0F172A")
 else:
     print("WARNING: www/icon-512.png not found")
-```
