@@ -1214,34 +1214,38 @@
     }
 
     const ALARM_TONES = [
-      { id: 'makkah',   label: 'Makkah Adhan',   notes: [392, 493.88, 587.33], note: 'Classic resonant call (preview chime)' },
-      { id: 'madinah',  label: 'Madinah Adhan',  notes: [349.23, 440],         note: 'Calm soft call (preview chime)' },
-      { id: 'alaqsa',   label: 'Al-Aqsa Adhan',  notes: [329.63, 392, 493.88], note: 'Deep gentle call (preview chime)' },
-      { id: 'chime',    label: 'Gentle Chime',   notes: [523.25, 659.25],      note: 'Minimal morning chime' },
-      { id: 'beep',     label: 'Soft Beep',      notes: [660],                 note: 'Short crisp alert' },
-      { id: 'silent',   label: 'Silent / Vibrate', notes: [],                  note: 'Visual notification only' }
+      { id: 'system', label: 'Phone Default Sound', notes: [], note: 'Uses your Android notification / alarm sound' },
+      { id: 'custom', label: 'Custom File (MP3/MP4)', notes: [], note: 'Pick any audio or MP4 file from your phone' },
+      { id: 'silent', label: 'Silent / Vibrate', notes: [], note: 'Vibration only, no sound' }
     ];
 
     function previewAlarmTone(toneId) {
-      const tone = ALARM_TONES.find(x => x.id === toneId);
-      if (!tone || !tone.notes.length) return;
+      if (toneId === 'silent') {
+        stopCustomTonePreview();
+        return;
+      }
+      if (toneId === 'custom') {
+        if (typeof playCustomTonePreview === 'function') playCustomTonePreview();
+        return;
+      }
+      // Phone default sound preview (simple crisp Web Audio ping)
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
-        tone.notes.forEach((freq, i) => {
+        [523.25, 659.25].forEach((freq, i) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'sine';
           osc.frequency.value = freq;
-          const start = ctx.currentTime + i * 0.16;
+          const start = ctx.currentTime + i * 0.14;
           gain.gain.setValueAtTime(0.001, start);
-          gain.gain.exponentialRampToValueAtTime(0.08, start + 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.45);
+          gain.gain.exponentialRampToValueAtTime(0.18, start + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.42);
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start(start);
-          osc.stop(start + 0.48);
+          osc.stop(start + 0.45);
         });
       } catch (e) {}
     }
@@ -1288,7 +1292,8 @@
         autoAddQada: true,
         pauseMode: 'none',
         eodDigest: true,
-        alarmTone: 'makkah',
+        alarmTone: 'system',
+        customToneName: '',
         theme: 'light',
         madhab: 'Hanafi',
         calcMethod: 'Karachi (18° / 18°)',
@@ -1386,6 +1391,8 @@
     let fbLastSynced = null;
     let fbStatusMsg = '';
     let fbInitialized = false;
+    let fbDraftEmail = '';
+    let fbDraftPass = '';
 
     function getFirebaseConfig() {
       if (DEFAULT_FIREBASE_CONFIG.apiKey && DEFAULT_FIREBASE_CONFIG.projectId) {
@@ -1418,11 +1425,14 @@
         if (!fbInitialized) {
           fbInitialized = true;
           fbAuth.onAuthStateChanged(async (user) => {
+            const prevUid = fbUser ? fbUser.uid : null;
             fbUser = user || null;
+            const nextUid = fbUser ? fbUser.uid : null;
             if (fbUser) {
+              fbDraftPass = '';
               await pullCloudState(true);
             }
-            render();
+            if (prevUid !== nextUid) render();
           });
         }
         return true;
@@ -1526,8 +1536,16 @@
       }
       email = (email || '').trim();
       if (!email || !password || password.length < 6) {
-        fbStatusMsg = 'Enter a valid email and password (6+ characters).';
-        render();
+        fbStatusMsg = !email ? 'Please enter your email address.' : 'Password must be at least 6 characters.';
+        const errEl = document.getElementById('fb-status-msg');
+        if (errEl) {
+          errEl.textContent = fbStatusMsg;
+          errEl.classList.remove('hidden');
+        } else {
+          render();
+        }
+        const focusEl = !email ? document.getElementById('fb-email-input') : document.getElementById('fb-pass-input');
+        if (focusEl) focusEl.focus();
         return;
       }
       try {
@@ -2822,8 +2840,8 @@
             ` : `
               <p class="text-[11px] muted-text leading-relaxed">Back up and sync your prayers, Qada backlog, streaks, and settings with Firebase.</p>
               <div class="space-y-2">
-                <input id="fb-email-input" type="email" autocomplete="email" placeholder="Email address" class="w-full rounded-xl px-3 py-2 text-xs surface-card-interactive outline-none border border-slate-500/20 focus:border-amber-400" />
-                <input id="fb-pass-input" type="password" autocomplete="current-password" placeholder="Password (6+ characters)" class="w-full rounded-xl px-3 py-2 text-xs surface-card-interactive outline-none border border-slate-500/20 focus:border-amber-400" />
+                <input id="fb-email-input" type="email" autocomplete="email" value="${String(fbDraftEmail).replace(/"/g, '&quot;')}" placeholder="Email address" class="w-full rounded-xl px-3 py-2 text-xs surface-card-interactive outline-none border border-slate-500/20 focus:border-amber-400" />
+                <input id="fb-pass-input" type="password" autocomplete="current-password" value="${String(fbDraftPass).replace(/"/g, '&quot;')}" placeholder="Password (6+ characters)" class="w-full rounded-xl px-3 py-2 text-xs surface-card-interactive outline-none border border-slate-500/20 focus:border-amber-400" />
                 <div class="grid grid-cols-2 gap-2">
                   <button id="fb-email-signin-btn" type="button" class="py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition active:scale-[0.98]">Sign In</button>
                   <button id="fb-email-signup-btn" type="button" class="py-2.5 rounded-xl surface-card-interactive font-bold text-xs border border-amber-400/40 text-amber-500 transition active:scale-[0.98]">Create Account</button>
@@ -2833,7 +2851,7 @@
                 <i data-lucide="cloud" class="w-3.5 h-3.5"></i>
                 Continue with Google (Web browser)
               </button>
-              ${fbStatusMsg ? `<p class="text-[10px] text-rose-400">${fbStatusMsg}</p>` : ''}
+              <p id="fb-status-msg" class="text-[10px] text-rose-400 ${fbStatusMsg ? '' : 'hidden'}">${fbStatusMsg || ''}</p>
               ${!isFirebaseConfigured() ? `
                 <details class="pt-1">
                   <summary class="text-[11px] font-semibold text-amber-500 cursor-pointer">Firebase Setup (paste web config)</summary>
@@ -2872,7 +2890,7 @@
 
           <div class="surface-card rounded-3xl p-4 space-y-2.5">
             <div class="flex items-center justify-between">
-              <h3 class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider muted-text">Alarm &amp; Adhan Ringtone <button type="button" data-info="alarm_tones" class="info-btn p-0.5 rounded-full hover:text-amber-400 transition" aria-label="Info"><i data-lucide="info" class="w-3.5 h-3.5"></i></button></h3>
+              <h3 class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider muted-text">Alarm &amp; Ringtone <button type="button" data-info="alarm_tones" class="info-btn p-0.5 rounded-full hover:text-amber-400 transition" aria-label="Info"><i data-lucide="info" class="w-3.5 h-3.5"></i></button></h3>
               <div class="flex items-center gap-1.5">
                 <button id="preview-tone-btn" type="button" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-600 flex items-center gap-1 hover:bg-amber-400/30 transition">
                   <i data-lucide="volume-2" class="w-3 h-3"></i> Preview
@@ -2882,14 +2900,28 @@
                 </button>
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-2">
+            <div class="grid grid-cols-1 gap-2">
               ${ALARM_TONES.map(tone => `
-                <button type="button" data-alarm-tone="${tone.id}" class="alarm-tone-btn rounded-xl py-2 px-2.5 text-left border transition ${state.alarmTone === tone.id ? 'border-amber-400 bg-amber-400/15' : 'border-transparent bg-slate-500/10'}">
-                  <p class="text-[11px] font-bold truncate" style="color: ${state.alarmTone === tone.id ? 'var(--accent)' : 'var(--text-main)'};">${tone.label}</p>
+                <button data-alarm-tone="${tone.id}" type="button" class="alarm-tone-btn rounded-xl py-2.5 px-3 text-left border transition flex items-center justify-between ${state.alarmTone === tone.id ? 'border-amber-400 bg-amber-400/15' : 'border-transparent bg-slate-500/10'}">
+                  <div>
+                    <p class="text-xs font-bold" style="color: ${state.alarmTone === tone.id ? 'var(--accent)' : 'var(--text-main)'};">${tone.label}</p>
+                    <p class="text-[10px] muted-text">${tone.note}</p>
+                  </div>
+                  ${state.alarmTone === tone.id ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i>' : ''}
                 </button>
               `).join('')}
             </div>
-            <p class="text-[10px] muted-text">Browser plays a gentle preview chime. Built-in ringtones are bundled offline inside the Android app. Tap Test 5s to check your alarm.</p>
+            <div class="rounded-2xl p-3 bg-slate-500/10 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <p id="custom-tone-name" class="text-[11px] font-semibold truncate">${state.customToneName ? String(state.customToneName).replace(/</g, '&lt;').replace(/>/g, '&gt;') : 'No custom file selected'}</p>
+                ${state.customToneName ? `<button id="remove-custom-tone-btn" type="button" class="text-[10px] font-bold text-rose-400 hover:text-rose-300 shrink-0">Remove</button>` : ''}
+              </div>
+              <label class="w-full py-2 rounded-xl text-xs font-bold bg-amber-400 text-slate-950 hover:bg-amber-300 transition flex items-center justify-center gap-1.5 cursor-pointer">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Choose Audio / MP4 from Phone
+                <input id="custom-tone-file" type="file" accept="audio/*,.mp3,.wav,.m4a,.mp4,.ogg" class="hidden" />
+              </label>
+            </div>
+            <p class="text-[10px] muted-text leading-relaxed">Tip: For louder background alarms when the app is closed, open Android <strong>Settings → Apps → Meezan → Notifications → Meezan Prayer Alarm → Sound</strong> and pick any loud ringtone on your phone.</p>
           </div>
 
           <div class="surface-card rounded-3xl p-4 space-y-2.5">
@@ -2969,17 +3001,53 @@
 
           <div class="surface-card rounded-3xl p-4 space-y-2.5">
             <h3 class="text-xs font-bold uppercase tracking-wider muted-text">${t('widgetPreview')}</h3>
-            <div class="hero-card rounded-2xl p-3.5 flex items-center justify-between">
-              <div>
-                <p class="text-[9px] font-bold uppercase tracking-wider text-amber-300">Next • ${tPrayer((state.prayers.find(p => p.status === 'pending') || state.prayers[2]).id)}</p>
-                <p class="text-xl font-extrabold text-white tabular-nums leading-tight mt-0.5">${(state.prayers.find(p => p.status === 'pending') || state.prayers[2]).time}</p>
-              </div>
-              <div class="text-right">
-                <p class="text-[11px] font-bold text-emerald-300">${state.locationName}</p>
-                <p class="text-[9px] text-slate-300 mt-0.5">${state.streakSalah}d streak</p>
-              </div>
-            </div>
-            <p class="text-[10px] muted-text">Lock-screen &amp; watch widgets sync automatically in the mobile app.</p>
+            ${(() => {
+              const now = new Date();
+              const nowMins = now.getHours() * 60 + now.getMinutes();
+              const toMins = (str) => {
+                const m = String(str || '').trim().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
+                if (!m) return 0;
+                let hh = parseInt(m[1], 10);
+                const mm = parseInt(m[2], 10);
+                const mer = m[3] ? m[3].toUpperCase() : null;
+                if (mer === 'PM' && hh !== 12) hh += 12;
+                if (mer === 'AM' && hh === 12) hh = 0;
+                return hh * 60 + mm;
+              };
+              const shortTime = (str) => String(str || '').replace(/\s*(AM|PM)$/i, '');
+              const pList = state.prayers || [];
+              let nextP = pList[0] || { id: 'fajr', name: 'Fajr', time: '5:18 AM' };
+              let diff = 0;
+              let found = false;
+              for (const p of pList) {
+                const pm = toMins(p.time);
+                if (pm > nowMins) { nextP = p; diff = pm - nowMins; found = true; break; }
+              }
+              if (!found && pList[0]) {
+                nextP = pList[0];
+                diff = (1440 - nowMins) + toMins(pList[0].time);
+              }
+              const dH = Math.floor(diff / 60), dM = diff % 60;
+              const cd = dH > 0 ? 'in ' + dH + 'h ' + dM + 'm' : 'in ' + dM + 'm';
+              const dateStr = now.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).toUpperCase();
+              const letters = ['F','D','A','M','I'];
+              const strip = pList.slice(0, 5).map((p, i) => letters[i] + ' ' + shortTime(p.time)).join('  •  ');
+              return `
+                <div class="rounded-[22px] px-3.5 py-2.5 space-y-1" style="background:#0F172A; border:1px solid rgba(251,191,36,0.25);">
+                  <div class="flex items-center justify-between text-[10px] font-bold">
+                    <span class="tracking-widest" style="color:#FBBF24;">MEEZAN</span>
+                    <span style="color:#94A3B8;">${dateStr}</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[17px] font-bold text-white leading-tight">${tPrayer(nextP.id)}</span>
+                    <span class="text-[17px] font-bold tabular-nums leading-tight flex-1" style="color:#FBBF24;">${nextP.time}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-xl whitespace-nowrap" style="background:rgba(251,191,36,0.15); color:#FCD34D;">${cd}</span>
+                  </div>
+                  <p class="text-[9.5px] tabular-nums truncate pt-0.5" style="color:#CBD5E1;">${strip}</p>
+                </div>
+              `;
+            })()}
+            <p class="text-[10px] muted-text">Long-press your Android home screen → <strong>Widgets</strong> → <strong>Meezan Prayer Times</strong> to add it.</p>
           </div>
 
           <div class="surface-card rounded-3xl p-4 space-y-2.5">
@@ -3491,9 +3559,17 @@
       }));
       const prevToneBtn = document.getElementById('preview-tone-btn');
       if (prevToneBtn) prevToneBtn.addEventListener('click', () => {
-        previewAlarmTone(state.alarmTone);
-        const info = ALARM_TONES.find(x => x.id === state.alarmTone);
-        showToast(state.alarmTone === 'silent' ? 'Silent / Vibrate selected' : `Previewing ${info ? info.label : 'tone'}`);
+        if (state.alarmTone === 'custom') {
+          playCustomTonePreview();
+          return;
+        }
+        if (state.alarmTone === 'system') {
+          previewAlarmTone('system');
+          showToast('Background alerts use your Android system sound');
+          return;
+        }
+        stopCustomTonePreview();
+        showToast('Silent / Vibrate selected');
       });
 
       const testAlarmBtn = document.getElementById('test-alarm-btn');
@@ -3543,13 +3619,23 @@
 
       const fbSignInBtn = document.getElementById('fb-google-signin-btn');
       if (fbSignInBtn) fbSignInBtn.addEventListener('click', () => signInWithGoogle());
+      const fbEmailEl = document.getElementById('fb-email-input');
+      const fbPassEl = document.getElementById('fb-pass-input');
+      if (fbEmailEl) fbEmailEl.addEventListener('input', (ev) => { fbDraftEmail = ev.target.value; });
+      if (fbPassEl) fbPassEl.addEventListener('input', (ev) => { fbDraftPass = ev.target.value; });
       const fbEmailInBtn = document.getElementById('fb-email-signin-btn');
       if (fbEmailInBtn) fbEmailInBtn.addEventListener('click', () => {
-        signInWithEmail(document.getElementById('fb-email-input')?.value, document.getElementById('fb-pass-input')?.value, false);
+        const em = (document.getElementById('fb-email-input')?.value || fbDraftEmail || '').trim();
+        const pw = document.getElementById('fb-pass-input')?.value || fbDraftPass || '';
+        fbDraftEmail = em; fbDraftPass = pw;
+        signInWithEmail(em, pw, false);
       });
       const fbEmailUpBtn = document.getElementById('fb-email-signup-btn');
       if (fbEmailUpBtn) fbEmailUpBtn.addEventListener('click', () => {
-        signInWithEmail(document.getElementById('fb-email-input')?.value, document.getElementById('fb-pass-input')?.value, true);
+        const em = (document.getElementById('fb-email-input')?.value || fbDraftEmail || '').trim();
+        const pw = document.getElementById('fb-pass-input')?.value || fbDraftPass || '';
+        fbDraftEmail = em; fbDraftPass = pw;
+        signInWithEmail(em, pw, true);
       });
 
       const fbSyncBtn = document.getElementById('fb-sync-now-btn');
@@ -3949,6 +4035,134 @@
       }
     });
 
+
+    // ============ CUSTOM AUDIO / MP4 RINGTONE STORAGE (IndexedDB) ============
+    let activeCustomAudio = null;
+    function openToneDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open('meezan_custom_audio_db', 1);
+        req.onupgradeneeded = () => {
+          if (!req.result.objectStoreNames.contains('tones')) req.result.createObjectStore('tones');
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function saveCustomToneBlob(blob, name) {
+      const db = await openToneDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('tones', 'readwrite');
+        tx.objectStore('tones').put({ blob, name }, 'active');
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+    async function loadCustomToneBlob() {
+      try {
+        const db = await openToneDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction('tones', 'readonly');
+          const r = tx.objectStore('tones').get('active');
+          r.onsuccess = () => resolve(r.result || null);
+          r.onerror = () => resolve(null);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+    async function clearCustomToneBlob() {
+      try {
+        const db = await openToneDB();
+        const tx = db.transaction('tones', 'readwrite');
+        tx.objectStore('tones').delete('active');
+      } catch (e) {}
+    }
+    let activeCustomUrl = null;
+    function stopCustomTonePreview() {
+      try {
+        if (activeCustomAudio) {
+          activeCustomAudio.pause();
+          activeCustomAudio.src = '';
+          if (activeCustomAudio.parentNode) activeCustomAudio.parentNode.removeChild(activeCustomAudio);
+          activeCustomAudio = null;
+        }
+        if (activeCustomUrl) {
+          URL.revokeObjectURL(activeCustomUrl);
+          activeCustomUrl = null;
+        }
+      } catch (e) {}
+    }
+    window.stopCustomTonePreview = stopCustomTonePreview;
+
+    async function playCustomTonePreview() {
+      try {
+        // Toggle stop if already playing
+        if (activeCustomAudio) {
+          stopCustomTonePreview();
+          showToast('Preview stopped');
+          return false;
+        }
+        const rec = await loadCustomToneBlob();
+        if (!rec || !rec.blob) {
+          showToast('Choose an audio or MP4 file first');
+          return false;
+        }
+        const url = URL.createObjectURL(rec.blob);
+        activeCustomUrl = url;
+        const isVideo = (rec.blob.type && rec.blob.type.startsWith('video/')) || /\.(mp4|m4v|webm|mov)$/i.test(rec.name || '');
+        const media = document.createElement(isVideo ? 'video' : 'audio');
+        media.src = url;
+        media.volume = 1.0;
+        media.setAttribute('playsinline', '');
+        media.style.display = 'none';
+        document.body.appendChild(media);
+        activeCustomAudio = media;
+        media.onended = () => stopCustomTonePreview();
+        await media.play();
+        showToast('Playing: ' + (rec.name || 'custom file') + ' (tap Preview to stop)');
+        setTimeout(() => {
+          if (activeCustomAudio === media) stopCustomTonePreview();
+        }, 20000);
+        return true;
+      } catch (e) {
+        stopCustomTonePreview();
+        showToast('Could not play file — try MP3, WAV, M4A, or MP4');
+        return false;
+      }
+    }
+    window.playCustomTonePreview = playCustomTonePreview;
+
+    document.addEventListener('change', async (e) => {
+      if (e.target && e.target.id === 'custom-tone-file' && e.target.files && e.target.files[0]) {
+        const file = e.target.files[0];
+        if (file.size > 15 * 1024 * 1024) {
+          showToast('Please pick a file under 15 MB');
+          return;
+        }
+        try {
+          await saveCustomToneBlob(file, file.name);
+          state.customToneName = file.name;
+          state.alarmTone = 'custom';
+          saveState(); render();
+          showToast('Saved custom ringtone: ' + file.name);
+          playCustomTonePreview();
+        } catch (err) {
+          showToast('Could not save audio file on this device');
+        }
+      }
+    });
+
+    document.addEventListener('click', async (e) => {
+      if (e.target.closest('#remove-custom-tone-btn')) {
+        stopCustomTonePreview();
+        await clearCustomToneBlob();
+        state.customToneName = '';
+        if (state.alarmTone === 'custom') state.alarmTone = 'system';
+        saveState(); render();
+        showToast('Custom ringtone removed');
+      }
+    });
+
     // ============ FEATURE INFO & SHIELD POPUPS ============
     const INFO_TOPICS = {
       grace: {
@@ -3993,9 +4207,9 @@
         icon: 'bell-ring',
         color: 'text-amber-400',
         bg: 'bg-amber-400/15',
-        title: 'Alarm & Built-In Ringtones',
-        body: 'Five gentle offline WAV ringtones are bundled inside the Android app. Each tone uses its own high-priority Android notification channel so it rings even when the app is closed.',
-        extra: 'Tap Preview to hear the tone inside the app, or tap Test 5s to fire a real Android notification in 5 seconds (lock your screen to test!).'
+        title: 'Custom Ringtone & System Alarm',
+        body: 'Pick any MP3, WAV, M4A, or MP4 file from your phone for in-app preview & alerts (saved privately on your phone via IndexedDB).',
+        extra: 'For loud background alarms when the app is closed, set Meezan\'s notification channel sound in Android Settings → Apps → Meezan → Notifications → Meezan Prayer Alarm → Sound.'
       },
       hijri_offset: {
         icon: 'calendar',
@@ -4758,12 +4972,9 @@
       const LocalNotifications = cap.Plugins && cap.Plugins.LocalNotifications;
 
       const TONE_CHANNELS = {
-        makkah:  { id: 'meezan_v3_makkah',  name: 'Makkah Call',      sound: 'meezan_makkah',  importance: 5 },
-        madinah: { id: 'meezan_v3_madinah', name: 'Madinah Call',     sound: 'meezan_madinah', importance: 5 },
-        alaqsa:  { id: 'meezan_v3_alaqsa',  name: 'Al-Aqsa Call',     sound: 'meezan_alaqsa',  importance: 5 },
-        chime:   { id: 'meezan_v3_chime',   name: 'Gentle Chime',     sound: 'meezan_chime',   importance: 5 },
-        beep:    { id: 'meezan_v3_beep',    name: 'Soft Beep',        sound: 'meezan_beep',    importance: 5 },
-        silent:  { id: 'meezan_v3_silent',  name: 'Silent / Vibrate', sound: undefined,        importance: 3 }
+        system: { id: 'meezan_v4_alarm',  name: 'Meezan Prayer Alarm', sound: undefined, importance: 5 },
+        custom: { id: 'meezan_v4_alarm',  name: 'Meezan Prayer Alarm', sound: undefined, importance: 5 },
+        silent: { id: 'meezan_v4_silent', name: 'Silent / Vibrate',    sound: undefined, importance: 3 }
       };
 
       async function ensureToneChannels() {
@@ -4806,7 +5017,7 @@
 
       async function scheduleNativePrayerNotifications(force) {
         if (!LocalNotifications || typeof state === 'undefined' || !state.prayers) return;
-        const toneKey = (state.alarmTone && TONE_CHANNELS[state.alarmTone]) ? state.alarmTone : 'makkah';
+        const toneKey = (state.alarmTone && TONE_CHANNELS[state.alarmTone]) ? state.alarmTone : 'system';
         const sig = toneKey + '|' + state.prayers.map(p => p.id + ':' + p.time + ':' + p.bell).join(',');
         if (!force && sig === lastSchedSig) return;
         lastSchedSig = sig;
@@ -4861,7 +5072,7 @@
             }
           }
           await ensureToneChannels();
-          const toneKey = (state.alarmTone && TONE_CHANNELS[state.alarmTone]) ? state.alarmTone : 'makkah';
+          const toneKey = (state.alarmTone && TONE_CHANNELS[state.alarmTone]) ? state.alarmTone : 'system';
           const ch = TONE_CHANNELS[toneKey];
           const at = new Date(Date.now() + 5000);
           const item = {
