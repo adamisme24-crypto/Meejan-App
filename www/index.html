@@ -338,6 +338,7 @@
   <script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-analytics-compat.js"></script>
   <meta name="theme-color" content="#d97706" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -772,6 +773,34 @@
           <span class="tabular-nums font-semibold" id="heading-val">0°</span>
         </div>
         <input id="heading-slider" type="range" min="0" max="359" value="0" class="w-full cursor-pointer opacity-55 hover:opacity-100 transition" style="accent-color: #fbbf24;" />
+      </div>
+    </div>
+
+    <!-- In-App GitHub Update Modal -->
+    <div id="update-modal" class="hidden absolute inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="surface-card rounded-3xl w-full max-w-sm p-5 pop-in shadow-2xl space-y-3 border" style="border-color: rgba(251,191,36,0.35);">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-amber-400/20 text-amber-500 flex items-center justify-center shrink-0">
+              <i data-lucide="download-cloud" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-bold leading-tight">Update Available</h3>
+              <p id="update-version-label" class="text-[11px] font-semibold text-emerald-500 mt-0.5">New version ready</p>
+            </div>
+          </div>
+          <button id="close-update-modal" type="button" aria-label="Close update dialog" class="p-1.5 rounded-xl surface-card-interactive muted-text">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <p id="update-notes-body" class="text-xs muted-text leading-relaxed">A newer version of Meezan is available on GitHub. Your prayers, Qada counts, and streaks stay safe when installing over the old app.</p>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button id="update-later-btn" type="button" class="py-2.5 rounded-xl text-xs font-bold surface-card-interactive muted-text">Later</button>
+          <a id="update-download-link" href="https://github.com/adamisme24-crypto/Meejan-App/releases/latest" target="_blank" rel="noopener" class="py-2.5 rounded-xl text-xs font-extrabold text-center bg-amber-400 text-slate-950 hover:bg-amber-300 transition flex items-center justify-center gap-1">
+            Download
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
       </div>
     </div>
 
@@ -1643,6 +1672,65 @@
     const FIREBASE_CFG_KEY = 'meezan_firebase_config_v1';
     let fbAuth = null;
     let fbDb = null;
+    let fbAnalytics = null;
+    let fbStatsRecorded = false;
+    const ANALYTICS_FIRST_SEEN_KEY = 'meezan_anon_counted_v1';
+    const ANALYTICS_LAST_DAY_KEY = 'meezan_anon_last_day_v1';
+    function getAppPlatform() {
+      const isNative = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+      return isNative ? 'android' : 'web';
+    }
+    function logAnalyticsEvent(name, params) {
+      try { if (fbAnalytics && typeof fbAnalytics.logEvent === 'function') fbAnalytics.logEvent(name, params || {}); } catch (e) {}
+    }
+    async function recordAnonymousAppOpen() {
+      if (fbStatsRecorded || !fbDb || typeof window.firebase === 'undefined' || !window.firebase.firestore || !window.firebase.firestore.FieldValue) return;
+      fbStatsRecorded = true;
+      try {
+        const platform = getAppPlatform();
+        const inc = window.firebase.firestore.FieldValue.increment(1);
+        const serverTs = window.firebase.firestore.FieldValue.serverTimestamp();
+        const todayKey = new Date().toISOString().slice(0, 10);
+        let firstSeen = false;
+        let lastDay = '';
+        try {
+          firstSeen = localStorage.getItem(ANALYTICS_FIRST_SEEN_KEY) === '1';
+          lastDay = localStorage.getItem(ANALYTICS_LAST_DAY_KEY) || '';
+        } catch (storageErr) {}
+
+        const totalsUpdate = {
+          totalOpens: inc,
+          lastOpenAt: serverTs
+        };
+        totalsUpdate[platform === 'android' ? 'androidOpens' : 'webOpens'] = inc;
+        if (!firstSeen) {
+          totalsUpdate.totalUsers = inc;
+          totalsUpdate[platform === 'android' ? 'androidUsers' : 'webUsers'] = inc;
+        }
+
+        const dailyUpdate = {
+          date: todayKey,
+          opens: inc,
+          lastOpenAt: serverTs
+        };
+        if (lastDay !== todayKey) {
+          dailyUpdate.activeUsers = inc;
+          dailyUpdate[platform === 'android' ? 'androidActive' : 'webActive'] = inc;
+        }
+
+        await Promise.all([
+          fbDb.collection('stats').doc('totals').set(totalsUpdate, { merge: true }),
+          fbDb.collection('stats').doc('daily_' + todayKey).set(dailyUpdate, { merge: true })
+        ]);
+
+        try {
+          if (!firstSeen) localStorage.setItem(ANALYTICS_FIRST_SEEN_KEY, '1');
+          if (lastDay !== todayKey) localStorage.setItem(ANALYTICS_LAST_DAY_KEY, todayKey);
+        } catch (storageErr) {}
+      } catch (e) {
+        fbStatsRecorded = false;
+      }
+    }
     let fbUser = null;
     let fbSyncTimer = null;
     let fbLastSynced = null;
@@ -1679,6 +1767,13 @@
         }
         fbAuth = window.firebase.auth();
         fbDb = window.firebase.firestore();
+        if (!fbAnalytics && cfg.measurementId && typeof window.firebase.analytics === 'function') {
+          try {
+            fbAnalytics = window.firebase.analytics();
+            logAnalyticsEvent('app_open', { platform: getAppPlatform() });
+          } catch (anErr) {}
+        }
+        recordAnonymousAppOpen();
         if (!fbInitialized) {
           fbInitialized = true;
           fbAuth.onAuthStateChanged(async (user) => {
@@ -2484,23 +2579,36 @@
             </div>
           </div>
 
-          <!-- Qibla Compass Launch Button -->
-          <button id="open-qibla-btn" data-tour="prayer-qibla" type="button" class="w-full surface-card surface-card-interactive rounded-3xl p-4 flex items-center justify-between text-left transition active:scale-[0.99]">
-            <div class="flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${aligned ? 'bg-emerald-500/15 text-emerald-500' : 'bg-amber-500/15 text-amber-500'}">
-                <i data-lucide="compass" class="w-5 h-5"></i>
+          <!-- Qibla Compass Launch Card (Meezan Emerald & Gold Style) -->
+          <button id="open-qibla-btn" data-tour="prayer-qibla" type="button" class="relative overflow-hidden w-full rounded-3xl p-4 flex items-center justify-between gap-3 text-left transition active:scale-[0.98]" style="background: linear-gradient(135deg, #0f3a31 0%, #071f1b 58%, #041312 100%); border: 1px solid ${aligned ? 'rgba(52,211,153,0.48)' : 'rgba(251,191,36,0.34)'}; box-shadow: 0 12px 28px rgba(4,20,18,0.28), inset 0 1px 0 rgba(255,255,255,0.08);">
+            <!-- Subtle decorative compass arc in background -->
+            <svg viewBox="0 0 120 120" class="absolute -right-6 -bottom-8 w-36 h-36 pointer-events-none opacity-20" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="${aligned ? '#34d399' : '#fbbf24'}" stroke-width="1.2" stroke-dasharray="3 5"/>
+              <circle cx="60" cy="60" r="36" fill="none" stroke="${aligned ? '#34d399' : '#fbbf24'}" stroke-width="0.9"/>
+            </svg>
+            <div class="relative z-10 flex items-center gap-3.5 min-w-0">
+              <!-- Miniature glowing Meezan compass badge -->
+              <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background: rgba(255,255,255,0.06); border: 1px solid ${aligned ? 'rgba(52,211,153,0.4)' : 'rgba(251,191,36,0.32)'}; box-shadow: 0 0 18px ${aligned ? 'rgba(52,211,153,0.24)' : 'rgba(251,191,36,0.18)'};">
+                <svg viewBox="0 0 44 44" class="w-8 h-8" aria-hidden="true">
+                  <circle cx="22" cy="22" r="18" fill="#071e1a" stroke="${aligned ? '#34d399' : '#fbbf24'}" stroke-width="2.2"/>
+                  <g transform="rotate(${Math.round(qibla)} 22 22)">
+                    <circle cx="22" cy="8.5" r="2.6" fill="${aligned ? '#34d399' : '#fbbf24'}"/>
+                  </g>
+                  <path d="M22 12 L26 26 Q26 30 22 31 Q18 30 18 26 Z" fill="${aligned ? '#34d399' : '#f59e0b'}"/>
+                  <circle cx="22" cy="26" r="1.8" fill="#071e1a"/>
+                </svg>
               </div>
-              <div>
-                <h3 class="text-sm font-bold flex items-center gap-1.5">
-                  ${t('qiblaCompass')}
-                  ${aligned ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-500 font-bold">${t('aligned')}</span>` : ''}
+              <div class="min-w-0">
+                <h3 class="text-[15px] font-bold text-white flex items-center gap-1.5 leading-tight">
+                  <span class="truncate">${t('qiblaCompass')}</span>
+                  ${aligned ? `<span class="text-[9.5px] px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 font-bold border border-emerald-400/35 shrink-0">${t('aligned')}</span>` : ''}
                 </h3>
-                <p class="text-[11px] muted-text mt-0.5">${Math.round(qibla)}° ${compassLabel(qibla)} • ${distKm.toLocaleString()} ${t('kmToKaaba')}</p>
+                <p class="text-[11px] text-emerald-100/70 mt-1 tabular-nums truncate">${Math.round(qibla)}° ${compassLabel(qibla)} • ${distKm.toLocaleString()} ${t('kmToKaaba')}</p>
               </div>
             </div>
-            <span class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-amber-400 text-slate-950 shrink-0 flex items-center gap-1">
+            <span class="relative z-10 px-3.5 py-2 rounded-full text-[11px] font-extrabold shrink-0 flex items-center gap-1 shadow-md" style="background: ${aligned ? 'linear-gradient(135deg, #34d399, #10b981)' : 'linear-gradient(135deg, #fde68a, #f59e0b)'}; color: #05201a;">
               ${t('open')}
-              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
             </span>
           </button>
         </div>
@@ -3475,6 +3583,17 @@
               ${t('replayTour')}
             </button>
           </div>
+
+          <div class="surface-card rounded-3xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider muted-text">App Version</h3>
+              <p class="text-[11px] muted-text mt-0.5 tabular-nums">Meezan v${APP_VERSION}</p>
+            </div>
+            <button id="check-update-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold surface-card-interactive text-amber-500 shrink-0 hover:opacity-90 transition flex items-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              Check Updates
+            </button>
+          </div>
         </div>
       `;
     }
@@ -3582,7 +3701,7 @@
 
     function updateCompassDomOnly(instant = false) {
       if (instant) {
-        if (compassRafId) { cancelAnimationFrame(compassRafId); compassRafId = null; }
+        if (compassRafId !== null) { cancelAnimationFrame(compassRafId); compassRafId = null; }
         compassDisplayHeading = ((state.heading % 360) + 360) % 360;
         applyCompassFrame(compassDisplayHeading);
         return;
@@ -3600,6 +3719,7 @@
       if (slider) slider.value = Math.round(state.heading);
       updateCompassDomOnly(true);
       document.getElementById('qibla-modal').classList.remove('hidden');
+      logAnalyticsEvent('qibla_open');
       if (window.lucide) lucide.createIcons();
       // Always start sensor immediately when opening the compass; stops when closed
       if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
@@ -4108,6 +4228,7 @@
       }));
       document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => {
         state.lang = btn.dataset.lang;
+        logAnalyticsEvent('language_change', { lang: state.lang });
         saveState(); render();
       }));
 
@@ -4288,6 +4409,9 @@
         };
         reader.readAsText(file);
       });
+
+      const checkUpdBtn = document.getElementById('check-update-btn');
+      if (checkUpdBtn) checkUpdBtn.addEventListener('click', () => checkForAppUpdates(false));
 
       const replayTourBtn = document.getElementById('replay-tour-btn');
       if (replayTourBtn) replayTourBtn.addEventListener('click', () => {
@@ -4833,7 +4957,7 @@
     }
 
     function isAnyModalOpen() {
-      return ['info-modal', 'history-confirm-modal', 'celebrate-modal', 'location-modal', 'deed-modal', 'qada-timeline-modal', 'reset-streak-modal', 'task-actions-modal', 'qibla-modal', 'cycle-modal', 'qada-info-modal']
+      return ['update-modal', 'info-modal', 'history-confirm-modal', 'celebrate-modal', 'location-modal', 'deed-modal', 'qada-timeline-modal', 'reset-streak-modal', 'task-actions-modal', 'qibla-modal', 'cycle-modal', 'qada-info-modal']
         .some(id => {
           const el = document.getElementById(id);
           return el && !el.classList.contains('hidden');
@@ -5107,6 +5231,7 @@
       if (navEl) navEl.classList.remove('nav-hidden');
       _lastScrollY = 0;
       state.tab = btn.dataset.tab;
+      logAnalyticsEvent('tab_view', { tab: state.tab });
       saveState(); render();
     }));
 
@@ -5128,7 +5253,7 @@
       if (activeTourTab) { closeTour(false); return; }
       const qm = document.getElementById('qibla-modal');
       if (qm && !qm.classList.contains('hidden')) { stopCompassListening(true); qm.classList.add('hidden'); return; }
-      ['info-modal','history-confirm-modal','celebrate-modal','deed-modal','qada-timeline-modal','reset-streak-modal','task-actions-modal','cycle-modal','qada-info-modal'].forEach(id => {
+      ['update-modal','info-modal','history-confirm-modal','celebrate-modal','deed-modal','qada-timeline-modal','reset-streak-modal','task-actions-modal','cycle-modal','qada-info-modal'].forEach(id => {
         const el = document.getElementById(id);
         if (el && !el.classList.contains('hidden')) {
           if (id === 'reset-streak-modal') pendingResetTarget = null;
@@ -5411,7 +5536,78 @@
       closeLocationModal(true);
     });
 
-    window.addEventListener('load', () => { initFirebaseIfReady(); });
+    // ============ IN-APP GITHUB RELEASE UPDATE CHECKER ============
+    const APP_VERSION = '1.0.0';
+    const UPDATE_REPO_API = 'https://api.github.com/repos/adamisme24-crypto/Meejan-App/releases/latest';
+    const UPDATE_FALLBACK_URL = 'https://github.com/adamisme24-crypto/Meejan-App/releases/latest';
+    let updateDismissedThisSession = false;
+
+    function compareVersions(remoteTag, localVer) {
+      const parse = (v) => String(v || '').replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+      const a = parse(remoteTag), b = parse(localVer);
+      for (let i = 0; i < Math.max(a.length, b.length); i++) {
+        const av = a[i] || 0, bv = b[i] || 0;
+        if (av > bv) return 1;
+        if (av < bv) return -1;
+      }
+      return 0;
+    }
+
+    async function checkForAppUpdates(quiet = true) {
+      if (quiet && updateDismissedThisSession) return;
+      try {
+        if (!quiet) showToast('Checking for updates...');
+        const res = await fetch(UPDATE_REPO_API, { headers: { Accept: 'application/vnd.github+json' } });
+        if (!res.ok) throw new Error('status ' + res.status);
+        const data = await res.json();
+        const tag = String((data && data.tag_name) || '').trim();
+        if (!tag || compareVersions(tag, APP_VERSION) <= 0) {
+          if (!quiet) showToast(`You're on the latest version (v${APP_VERSION})`);
+          return;
+        }
+        const apkAsset = Array.isArray(data.assets) ? data.assets.find(a => String(a.name || '').toLowerCase().endsWith('.apk')) : null;
+        const dlUrl = (apkAsset && apkAsset.browser_download_url) || data.html_url || UPDATE_FALLBACK_URL;
+        const modal = document.getElementById('update-modal');
+        const verEl = document.getElementById('update-version-label');
+        const notesEl = document.getElementById('update-notes-body');
+        const linkEl = document.getElementById('update-download-link');
+        if (verEl) verEl.textContent = `v${APP_VERSION} → ${tag}`;
+        if (notesEl) {
+          const cleanBody = String(data.body || '').trim().slice(0, 220);
+          notesEl.textContent = cleanBody
+            ? `${cleanBody}${String(data.body || '').length > 220 ? '…' : ''}`
+            : 'A newer version of Meezan is available on GitHub. Your saved data stays safe when installing over the old app.';
+        }
+        if (linkEl) linkEl.href = dlUrl;
+        if (modal) {
+          modal.classList.remove('hidden');
+          if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons();
+        }
+      } catch (e) {
+        if (!quiet) showToast('Could not check updates — check internet');
+      }
+    }
+
+    ['close-update-modal', 'update-later-btn'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) btn.addEventListener('click', () => {
+        updateDismissedThisSession = true;
+        const m = document.getElementById('update-modal');
+        if (m) m.classList.add('hidden');
+      });
+    });
+    const updModalEl = document.getElementById('update-modal');
+    if (updModalEl) updModalEl.addEventListener('click', (e) => {
+      if (e.target.id === 'update-modal') {
+        updateDismissedThisSession = true;
+        updModalEl.classList.add('hidden');
+      }
+    });
+
+    window.addEventListener('load', () => {
+      initFirebaseIfReady();
+      setTimeout(() => checkForAppUpdates(true), 3500);
+    });
     if (typeof runDailyRolloverIfNeeded === 'function') runDailyRolloverIfNeeded();
     render();
     if (!state.locationPrompted) {
