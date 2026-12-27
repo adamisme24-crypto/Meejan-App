@@ -170,7 +170,7 @@
       opacity: 0 !important;
       transform: translateY(4px) !important;
     }
-    body.theme-dark #tour-card, body.theme-dawn #tour-card {
+    html.dark-theme #tour-card, html.dawn-theme #tour-card {
       background: #131f35;
       color: #f8fafc;
       border-color: rgba(255, 255, 255, 0.14);
@@ -185,7 +185,7 @@
       transform: rotate(45deg);
       pointer-events: none;
     }
-    body.theme-dark #tour-arrow, body.theme-dawn #tour-arrow {
+    html.dark-theme #tour-arrow, html.dawn-theme #tour-arrow {
       border-color: rgba(255, 255, 255, 0.14);
     }
     .app-shell > #bottom-nav { position: absolute; z-index: 30; }
@@ -231,6 +231,10 @@
     html:not(.dark-theme) .text-emerald-300 { color: #047857 !important; }
     html:not(.dark-theme) .text-emerald-400 { color: #059669 !important; }
     html:not(.dark-theme) .text-rose-300 { color: #be123c !important; }
+    html:not(.dark-theme) .text-rose-400 { color: #e11d48 !important; }
+    html.dark-theme .text-emerald-600 { color: #34d399 !important; }
+    html.dark-theme .text-amber-600 { color: #fbbf24 !important; }
+    html.dark-theme .text-sky-600 { color: #38bdf8 !important; }
     html:not(.dark-theme) .text-sky-300 { color: #0369a1 !important; }
     html:not(.dark-theme) .text-sky-400 { color: #0284c7 !important; }
     html:not(.dark-theme) .app-shell #view-container p.text-white,
@@ -248,6 +252,8 @@
     html:not(.dark-theme) .hero-card .text-amber-400 { color: #fde047 !important; }
     html:not(.dark-theme) .hero-card .text-emerald-300,
     html:not(.dark-theme) .hero-card .text-emerald-400 { color: #6ee7b7 !important; }
+    html:not(.dark-theme) .hero-card .text-sky-300,
+    html:not(.dark-theme) .hero-card .text-sky-400 { color: #7dd3fc !important; }
     html:not(.dark-theme) .hero-card .text-slate-300,
     html:not(.dark-theme) .hero-card .text-slate-400 { color: rgba(241, 245, 249, 0.88) !important; }
     .surface-card-interactive:hover { background: var(--bg-card-hover); }
@@ -477,20 +483,20 @@
         <form id="deed-form" class="space-y-3">
           <div data-tour="deed-title">
             <label for="deed-title-input" class="text-[11px] font-medium muted-text block mb-1">Deed Title</label>
-            <input id="deed-title-input" required placeholder="e.g., Recite Surah Al-Kahf" class="w-full rounded-xl px-3 py-2 text-sm bg-slate-900/60 border text-white outline-none focus:border-amber-400" style="border-color: var(--border-subtle);" />
+            <input id="deed-title-input" required placeholder="e.g., Recite Surah Al-Kahf" class="w-full rounded-xl px-3 py-2 text-sm border outline-none focus:border-amber-400" style="background: rgba(148,163,184,0.12); color: var(--text-main); border-color: var(--border-subtle);" />
           </div>
           <div>
             <label for="deed-note-input" class="text-[11px] font-medium muted-text block mb-1">Benefit / Note</label>
-            <input id="deed-note-input" placeholder="e.g., Light between Fridays" class="w-full rounded-xl px-3 py-2 text-sm bg-slate-900/60 border text-white outline-none focus:border-amber-400" style="border-color: var(--border-subtle);" />
+            <input id="deed-note-input" placeholder="e.g., Light between Fridays" class="w-full rounded-xl px-3 py-2 text-sm border outline-none focus:border-amber-400" style="background: rgba(148,163,184,0.12); color: var(--text-main); border-color: var(--border-subtle);" />
           </div>
           <div class="grid grid-cols-2 gap-2.5">
             <div>
               <label for="deed-time-input" class="text-[11px] font-medium muted-text block mb-1">Scheduled Time</label>
-              <input id="deed-time-input" type="time" value="20:30" class="w-full rounded-xl px-3 py-2 text-sm bg-slate-900/60 border text-white outline-none focus:border-amber-400" style="border-color: var(--border-subtle);" />
+              <input id="deed-time-input" type="time" value="20:30" class="w-full rounded-xl px-3 py-2 text-sm border outline-none focus:border-amber-400" style="background: rgba(148,163,184,0.12); color: var(--text-main); border-color: var(--border-subtle);" />
             </div>
             <div>
               <label for="deed-xp-input" class="text-[11px] font-medium muted-text block mb-1">XP Reward</label>
-              <select id="deed-xp-input" class="w-full rounded-xl px-3 py-2 text-sm bg-slate-900/60 border text-white outline-none" style="border-color: var(--border-subtle);">
+              <select id="deed-xp-input" class="w-full rounded-xl px-3 py-2 text-sm border outline-none" style="background: rgba(148,163,184,0.12); color: var(--text-main); border-color: var(--border-subtle);">
                 <option value="15">+15 XP (Quick)</option>
                 <option value="25" selected>+25 XP (Standard)</option>
                 <option value="40">+40 XP (Deep)</option>
@@ -501,7 +507,7 @@
           <div class="grid grid-cols-2 gap-2.5">
             <div data-tour="deed-rule">
               <label for="deed-rule-input" class="text-[11px] font-medium muted-text block mb-1">Auto Rule</label>
-              <select id="deed-rule-input" class="w-full rounded-xl px-3 py-2 text-sm bg-slate-900/60 border text-white outline-none" style="border-color: var(--border-subtle);">
+              <select id="deed-rule-input" class="w-full rounded-xl px-3 py-2 text-sm border outline-none" style="background: rgba(148,163,184,0.12); color: var(--text-main); border-color: var(--border-subtle);">
                 <option value="global">Global Rule</option>
                 <option value="autofill">Auto Fill</option>
                 <option value="autocross">Auto Miss</option>
@@ -509,7 +515,7 @@
             </div>
             <div data-tour="deed-target">
               <label for="deed-target-input" class="text-[11px] font-medium muted-text block mb-1">Count Target</label>
-              <select id="deed-target-input" class="w-full rounded-xl px-3 py-2 text-sm bg-slate-900/60 border text-white outline-none" style="border-color: var(--border-subtle);">
+              <select id="deed-target-input" class="w-full rounded-xl px-3 py-2 text-sm border outline-none" style="background: rgba(148,163,184,0.12); color: var(--text-main); border-color: var(--border-subtle);">
                 <option value="1">1x (Simple)</option>
                 <option value="3">3x</option>
                 <option value="33">33x (Tasbih)</option>
@@ -603,58 +609,169 @@
     </div>
 
     <!-- Qibla Compass Modal -->
-    <div id="qibla-modal" dir="ltr" class="hidden absolute inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
-      <div class="surface-card rounded-3xl w-full p-5 pop-in shadow-2xl">
-        <div class="flex items-start justify-between mb-3">
-          <div>
-            <h3 class="text-base font-bold flex items-center gap-2">
-              Qibla Compass
-              <span id="qibla-modal-badge" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-500 font-bold">Aligned!</span>
-            </h3>
-            <p id="qibla-modal-subtitle" class="text-[11px] muted-text mt-0.5">—</p>
+    <div id="qibla-modal" dir="ltr" class="hidden absolute inset-0 z-50 flex flex-col justify-between p-5 pt-7 pb-6 select-none" style="background: radial-gradient(circle at 50% 42%, #0e332b 0%, #071e1a 56%, #041010 100%);">
+      <!-- Top Bar (Clean Location Pill + Close Only — Sensor starts automatically) -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-amber-300/75 pl-1 mb-1">
+            <span>QIBLA</span>
+            <span class="w-1 h-1 rounded-full bg-amber-400/70"></span>
+            <span class="text-emerald-200/70">LOCATION</span>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button id="enable-compass-btn" type="button" class="px-2.5 py-1.5 rounded-xl text-[10px] font-semibold surface-card-interactive text-amber-400">
-              Use Sensor
-            </button>
-            <button id="close-qibla-modal" type="button" aria-label="Close compass" class="p-1.5 rounded-xl surface-card-interactive muted-text">
-              <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full max-w-[230px]" style="background: rgba(16,185,129,0.12); border: 1px solid rgba(251,191,36,0.28);">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" style="box-shadow: 0 0 8px rgba(52,211,153,0.75);"></span>
+            <span id="qibla-city-pill" class="text-base font-bold tracking-tight text-white truncate">Dhaka</span>
           </div>
+        </div>
+        <button id="close-qibla-modal" type="button" aria-label="Close compass" class="w-10 h-10 rounded-full flex items-center justify-center text-white/90 hover:text-white transition active:scale-95 shrink-0" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Center Meezan Emerald & Gold Compass Dial -->
+      <div class="flex-1 flex flex-col items-center justify-center my-2">
+        <div id="qibla-dial-shell" class="relative w-[286px] h-[286px] rounded-full flex items-center justify-center transition-shadow duration-300" style="box-shadow: 0 26px 65px rgba(0,0,0,0.52), 0 0 40px rgba(217,164,65,0.12);">
+          <div id="qibla-dial" class="w-full h-full will-change-transform" style="transform: rotate(0deg);">
+            <svg viewBox="0 0 280 280" class="w-full h-full block" aria-hidden="true">
+              <defs>
+                <radialGradient id="mzDialFace" cx="50%" cy="46%" r="58%">
+                  <stop offset="0%" stop-color="#133a32"/>
+                  <stop offset="72%" stop-color="#0b241f"/>
+                  <stop offset="100%" stop-color="#061714"/>
+                </radialGradient>
+                <linearGradient id="mzBezelGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f3c969"/>
+                  <stop offset="50%" stop-color="#b9832a"/>
+                  <stop offset="100%" stop-color="#e5b34c"/>
+                </linearGradient>
+                <linearGradient id="mzPointerGold" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="#fde68a"/>
+                  <stop offset="55%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#b45309"/>
+                </linearGradient>
+              </defs>
+              <!-- Outer gold bezel ring (switches to emerald when aligned) -->
+              <circle id="qibla-ring-outer" cx="140" cy="140" r="131" fill="url(#mzBezelGold)" style="transition: fill 260ms ease;"/>
+              <!-- Inner obsidian-emerald face -->
+              <circle cx="140" cy="140" r="121" fill="url(#mzDialFace)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <!-- Subtle geometric inner rings -->
+              <circle cx="140" cy="140" r="92" fill="none" stroke="rgba(251,191,36,0.12)" stroke-width="1" stroke-dasharray="3 5"/>
+              <circle cx="140" cy="140" r="56" fill="none" stroke="rgba(52,211,153,0.12)" stroke-width="1"/>
+              <!-- Fine radial ticks -->
+              <line x1="140" y1="26" x2="140" y2="38" stroke="rgba(251,191,36,0.72)" stroke-width="2.0" stroke-linecap="round" transform="rotate(0 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(5 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(10 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="34" stroke="rgba(148,163,184,0.45)" stroke-width="1.3" stroke-linecap="round" transform="rotate(15 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(20 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(25 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="38" stroke="rgba(251,191,36,0.72)" stroke-width="2.0" stroke-linecap="round" transform="rotate(30 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(35 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(40 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="34" stroke="rgba(148,163,184,0.45)" stroke-width="1.3" stroke-linecap="round" transform="rotate(45 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(50 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(55 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="38" stroke="rgba(251,191,36,0.72)" stroke-width="2.0" stroke-linecap="round" transform="rotate(60 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(65 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(70 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="34" stroke="rgba(148,163,184,0.45)" stroke-width="1.3" stroke-linecap="round" transform="rotate(75 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(80 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(85 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="38" stroke="rgba(251,191,36,0.72)" stroke-width="2.0" stroke-linecap="round" transform="rotate(90 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(95 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(100 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="34" stroke="rgba(148,163,184,0.45)" stroke-width="1.3" stroke-linecap="round" transform="rotate(105 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(110 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(115 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="38" stroke="rgba(251,191,36,0.72)" stroke-width="2.0" stroke-linecap="round" transform="rotate(120 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(125 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(130 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="34" stroke="rgba(148,163,184,0.45)" stroke-width="1.3" stroke-linecap="round" transform="rotate(135 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(140 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(145 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="38" stroke="rgba(251,191,36,0.72)" stroke-width="2.0" stroke-linecap="round" transform="rotate(150 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(155 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(160 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="34" stroke="rgba(148,163,184,0.45)" stroke-width="1.3" stroke-linecap="round" transform="rotate(165 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(170 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(175 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="38" stroke="rgba(251,191,36,0.72)" stroke-width="2.0" stroke-linecap="round" transform="rotate(180 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(185 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(190 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="34" stroke="rgba(148,163,184,0.45)" stroke-width="1.3" stroke-linecap="round" transform="rotate(195 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(200 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(205 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="38" stroke="rgba(251,191,36,0.72)" stroke-width="2.0" stroke-linecap="round" transform="rotate(210 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(215 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(220 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="34" stroke="rgba(148,163,184,0.45)" stroke-width="1.3" stroke-linecap="round" transform="rotate(225 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(230 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(235 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="38" stroke="rgba(251,191,36,0.72)" stroke-width="2.0" stroke-linecap="round" transform="rotate(240 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(245 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(250 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="34" stroke="rgba(148,163,184,0.45)" stroke-width="1.3" stroke-linecap="round" transform="rotate(255 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(260 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(265 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="38" stroke="rgba(251,191,36,0.72)" stroke-width="2.0" stroke-linecap="round" transform="rotate(270 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(275 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(280 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="34" stroke="rgba(148,163,184,0.45)" stroke-width="1.3" stroke-linecap="round" transform="rotate(285 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(290 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(295 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="38" stroke="rgba(251,191,36,0.72)" stroke-width="2.0" stroke-linecap="round" transform="rotate(300 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(305 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(310 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="34" stroke="rgba(148,163,184,0.45)" stroke-width="1.3" stroke-linecap="round" transform="rotate(315 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(320 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(325 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="38" stroke="rgba(251,191,36,0.72)" stroke-width="2.0" stroke-linecap="round" transform="rotate(330 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(335 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(340 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="34" stroke="rgba(148,163,184,0.45)" stroke-width="1.3" stroke-linecap="round" transform="rotate(345 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(350 140 140)"/>
+              <line x1="140" y1="26" x2="140" y2="30" stroke="rgba(148,163,184,0.22)" stroke-width="0.9" stroke-linecap="round" transform="rotate(355 140 140)"/>
+              <!-- Cardinal letters (inset at r=68px so Kaaba badge never overlaps N/E/S/W) -->
+              <text x="140" y="72" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="800" fill="#fbbf24" letter-spacing="0.06em">N</text>
+              <text x="208" y="140" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="700" fill="rgba(226,232,240,0.68)" transform="rotate(90 208 140)">E</text>
+              <text x="140" y="208" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="700" fill="rgba(226,232,240,0.68)" transform="rotate(180 140 208)">S</text>
+              <text x="72" y="140" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="700" fill="rgba(226,232,240,0.68)" transform="rotate(-90 72 140)">W</text>
+              <!-- Kaaba marker rotating inside dial at exact Qibla bearing -->
+              <g id="qibla-needle-wrap" transform="rotate(0 140 140)">
+                <g transform="translate(140, 42)">
+                  <rect id="qibla-kaaba-halo" x="-17" y="-17" width="34" height="34" rx="10" fill="rgba(251,191,36,0.16)" style="transition: fill 240ms ease;"/>
+                  <rect id="qibla-kaaba-badge" x="-12" y="-12" width="24" height="24" rx="5.5" fill="#0f172a" stroke="#fbbf24" stroke-width="1.2"/>
+                  <rect x="-12" y="-6" width="24" height="4.2" fill="#fbbf24"/>
+                  <rect x="-12" y="-1.8" width="24" height="0.8" fill="#fef08a" opacity="0.75"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Fixed center faceted Meezan needle pointing straight up -->
+          <svg viewBox="0 0 80 120" class="absolute w-[58px] h-[88px] pointer-events-none" style="top: 50%; left: 50%; transform: translate(-50%, -56%);" aria-hidden="true">
+            <path id="qibla-pointer" d="M40 6 L57 76 Q57 96 40 100 Q23 96 23 76 Z" fill="url(#mzPointerGold)" style="transition: fill 240ms ease, filter 240ms ease;"/>
+            <path d="M40 10 L40 96" stroke="rgba(255,255,255,0.32)" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="40" cy="79" r="5" fill="#071e1a" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+          </svg>
         </div>
 
-        <div class="relative w-56 h-56 mx-auto my-4 flex items-center justify-center">
-          <div id="qibla-dial" class="absolute inset-0 rounded-full border-2 transition-transform duration-150" style="transform: rotate(0deg); border-color: var(--border-subtle); background: radial-gradient(circle, rgba(217,119,6,0.11) 0%, transparent 72%);">
-            <span class="absolute top-2.5 left-1/2 -translate-x-1/2 text-[11px] font-extrabold text-amber-400">N</span>
-            <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 text-[11px] font-bold muted-text">S</span>
-            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[11px] font-bold muted-text">W</span>
-            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold muted-text">E</span>
-            <div id="qibla-needle-wrap" class="absolute inset-0 flex justify-center pt-7" style="transform: rotate(0deg);">
-              <div class="flex flex-col items-center">
-                <div id="qibla-kaaba-badge" class="w-5 h-5 rounded-sm bg-amber-400 shadow flex items-center justify-center text-[10px] font-black text-slate-950">K</div>
-                <div id="qibla-needle-line" class="w-1 h-16 bg-amber-400 rounded-full mt-0.5 opacity-90"></div>
-              </div>
-            </div>
-          </div>
-          <div id="qibla-pointer" class="w-0 h-0 border-l-[8px] border-r-[8px] border-b-[12px] border-l-transparent border-r-transparent absolute -top-2.5 left-1/2 -translate-x-1/2 transition-colors" style="border-bottom-color: var(--text-main);"></div>
-          <div id="qibla-center-dot" class="w-3.5 h-3.5 rounded-full z-10 shadow border-2 border-white" style="background: var(--accent);"></div>
+        <!-- Clean Directional Prompt -->
+        <div class="text-center mt-8 px-2">
+          <p id="qibla-turn-hint" class="text-[26px] font-medium tracking-tight text-emerald-100/80 leading-tight transition-colors duration-200">
+            Turn to your <strong class="font-bold text-amber-300">right</strong>
+          </p>
+          <p id="qibla-modal-subtitle" class="text-xs text-emerald-100/55 mt-2 tabular-nums">—</p>
+          <span id="qibla-modal-badge" class="hidden inline-flex items-center gap-1 mt-2.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold border border-emerald-400/40">Aligned!</span>
         </div>
+      </div>
 
-        <div class="pt-1">
-          <div class="flex items-center justify-between text-[11px] muted-text mb-1.5">
-            <span id="qibla-turn-hint">Rotate toward Qibla</span>
-            <span class="tabular-nums font-semibold">Heading: <span id="heading-val">0°</span></span>
-          </div>
-          <input id="heading-slider" type="range" min="0" max="359" value="0" class="w-full accent-amber-400 cursor-pointer" />
-          <p class="text-[10px] muted-text mt-2 text-center">Drag the slider to test alignment on any device.</p>
-          <div id="ar-qibla-banner" class="hidden mt-2.5 p-2.5 rounded-xl border text-[10px] leading-relaxed" style="background: rgba(16,185,129,0.10); border-color: rgba(16,185,129,0.3); color: var(--text-main);">
-            <strong>AR Camera Mode (Mobile App):</strong> Uses your phone camera to overlay a floating Kaaba pin straight ahead — more reliable indoors around steel and magnets.
-          </div>
-          <button id="toggle-ar-preview" type="button" class="w-full mt-2.5 py-2 rounded-xl text-[11px] font-bold surface-card-interactive flex items-center justify-center gap-1.5">
-            <i data-lucide="camera" class="w-3.5 h-3.5 text-emerald-500"></i>
-            AR Qibla Preview
-          </button>
+      <!-- Subtle Bottom Calibration / Test Strip -->
+      <div class="pt-3 px-2">
+        <div class="flex items-center justify-between text-[10px] text-emerald-100/45 mb-1.5">
+          <span>Hold phone flat • figure-8 to calibrate</span>
+          <span class="tabular-nums font-semibold" id="heading-val">0°</span>
         </div>
+        <input id="heading-slider" type="range" min="0" max="359" value="0" class="w-full cursor-pointer opacity-55 hover:opacity-100 transition" style="accent-color: #fbbf24;" />
       </div>
     </div>
 
@@ -836,11 +953,11 @@
     const RANKS = [
       { level: 1, name: 'Seeker',     minXP: 0,      icon: 'compass',      bg: 'linear-gradient(135deg, rgba(56,189,248,0.28), rgba(15,23,42,0.9))',  border: 'rgba(56,189,248,0.45)',  color: '#38bdf8', perk: 'Default Night & Light themes' },
       { level: 2, name: 'Beginner',   minXP: 750,    icon: 'sprout',       bg: 'linear-gradient(135deg, rgba(16,185,129,0.28), rgba(15,23,42,0.9))',  border: 'rgba(16,185,129,0.45)',  color: '#34d399', perk: 'Unlocks Dawn Dusk theme' },
-      { level: 3, name: 'Steady',     minXP: 3000,   icon: 'anchor',       bg: 'linear-gradient(135deg, rgba(20,184,166,0.28), rgba(15,23,42,0.9))',  border: 'rgba(20,184,166,0.45)',  color: '#2dd4bf', perk: 'Custom streak badge' },
-      { level: 4, name: 'Consistent', minXP: 10000,  icon: 'flame',        bg: 'linear-gradient(135deg, rgba(249,115,22,0.30), rgba(15,23,42,0.9))',  border: 'rgba(249,115,22,0.48)',  color: '#fb923c', perk: 'Rank & streak widget' },
-      { level: 5, name: 'Steadfast',  minXP: 30000,  icon: 'shield-check', bg: 'linear-gradient(135deg, rgba(99,102,241,0.30), rgba(15,23,42,0.9))',  border: 'rgba(99,102,241,0.48)',  color: '#818cf8', perk: 'Geometric theme pack' },
-      { level: 6, name: 'Devoted',    minXP: 75000,  icon: 'moon-star',    bg: 'linear-gradient(135deg, rgba(168,85,247,0.32), rgba(15,23,42,0.9))',  border: 'rgba(168,85,247,0.50)',  color: '#c084fc', perk: 'Seasonal sky themes' },
-      { level: 7, name: 'Anchored',   minXP: 150000, icon: 'crown',        bg: 'linear-gradient(135deg, rgba(234,179,8,0.38), rgba(180,83,9,0.28))', border: 'rgba(250,204,21,0.65)',  color: '#fde047', perk: 'Minimal emblem badge' }
+      { level: 3, name: 'Steady',     minXP: 3000,   icon: 'anchor',       bg: 'linear-gradient(135deg, rgba(20,184,166,0.28), rgba(15,23,42,0.9))',  border: 'rgba(20,184,166,0.45)',  color: '#2dd4bf', perk: 'Steady consistency milestone' },
+      { level: 4, name: 'Consistent', minXP: 10000,  icon: 'flame',        bg: 'linear-gradient(135deg, rgba(249,115,22,0.30), rgba(15,23,42,0.9))',  border: 'rgba(249,115,22,0.48)',  color: '#fb923c', perk: 'Consistent devotion milestone' },
+      { level: 5, name: 'Steadfast',  minXP: 30000,  icon: 'shield-check', bg: 'linear-gradient(135deg, rgba(99,102,241,0.30), rgba(15,23,42,0.9))',  border: 'rgba(99,102,241,0.48)',  color: '#818cf8', perk: 'Steadfast discipline milestone' },
+      { level: 6, name: 'Devoted',    minXP: 75000,  icon: 'moon-star',    bg: 'linear-gradient(135deg, rgba(168,85,247,0.32), rgba(15,23,42,0.9))',  border: 'rgba(168,85,247,0.50)',  color: '#c084fc', perk: 'Devoted worship milestone' },
+      { level: 7, name: 'Anchored',   minXP: 150000, icon: 'crown',        bg: 'linear-gradient(135deg, rgba(234,179,8,0.38), rgba(180,83,9,0.28))', border: 'rgba(250,204,21,0.65)',  color: '#fde047', perk: 'Highest rank emblem' }
     ];
 
     function rankBadgeIcon(r, unlocked = true, size = 'w-10 h-10', iconSize = 'w-5 h-5') {
@@ -883,7 +1000,7 @@
         prayer: 'Prayer', track: 'Track', qada: 'Qada', progress: 'Progress', settings: 'Settings',
         prayers: { fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' },
         dir: 'ltr',
-        nextPrayer: 'Next Prayer', endsAt: 'Ends at', ends: 'Ends', minLeft: '54 min left', localSample: 'Calculated live',
+        nextPrayer: 'Next Prayer', endsAt: 'Ends at', ends: 'Ends', localSample: 'Calculated live',
         gps: 'GPS', qiblaCompass: 'Qibla Compass', open: 'Open', aligned: 'Aligned!', kmToKaaba: 'km to Kaaba',
         dailyTrack: 'Daily Track', loggedHint: 'logged • Hold any task for options', today: 'Today', history: 'History',
         autoRuleBar: 'Auto Rule when time ends', autoFill: 'Auto Fill', autoMiss: 'Auto Miss', manual: 'Manual',
@@ -908,13 +1025,20 @@
         backupNote: 'Your data stays on this device. Export a JSON backup anytime.',
         exportJson: 'Export JSON', importJson: 'Import JSON',
         appWalkthrough: 'App Walkthrough', walkthroughSub: 'See the guided tips for every tab again.', replayTour: 'Replay Tour',
-        skip: 'Skip', next: 'Next', gotIt: 'Got it'
+        skip: 'Skip', next: 'Next', gotIt: 'Got it',
+        fullSummary: 'Full Summary', daySingular: 'Day', dayPlural: 'Days',
+        dailyPrayers: 'Daily Prayers', qadaDone: 'Qada Done',
+        histBreakdown: 'Day-by-day breakdown of prayers, deeds, and Qada:',
+        clearHistory: 'Clear History', noHistoryYet: 'No past history yet',
+        noHistorySub: 'Completed days will show up here starting tomorrow.',
+        deedsLbl: 'Deeds', qadaMadeUp: 'Qada made up',
+        noQadaLeft: 'No Qada prayers remaining', noDailyPlan: 'No daily plan yet'
       },
       bn: {
         prayer: 'নামাজ', track: 'ট্র্যাক', qada: 'কাজা', progress: 'অগ্রগতি', settings: 'সেটিংস',
         prayers: { fajr: 'ফজর', dhuhr: 'যোহর', asr: 'আসর', maghrib: 'মাগরিব', isha: 'এশা' },
         dir: 'ltr',
-        nextPrayer: 'পরবর্তী নামাজ', endsAt: 'শেষ হবে', ends: 'শেষ', minLeft: '৫৪ মিনিট বাকি', localSample: 'লাইভ হিসাবকৃত সময়',
+        nextPrayer: 'পরবর্তী নামাজ', endsAt: 'শেষ হবে', ends: 'শেষ', localSample: 'লাইভ হিসাবকৃত সময়',
         gps: 'জিপিএস', qiblaCompass: 'কিবলা কম্পাস', open: 'খুলুন', aligned: 'সঠিক দিক!', kmToKaaba: 'কিমি দূরে কাবা',
         dailyTrack: 'দৈনিক ট্র্যাক', loggedHint: 'সম্পন্ন • আরও অপশনের জন্য ধরে রাখুন', today: 'আজ', history: 'ইতিহাস',
         autoRuleBar: 'সময় শেষ হলে অটো নিয়ম', autoFill: 'অটো ফিল', autoMiss: 'অটো মিস', manual: 'ম্যানুয়াল',
@@ -939,13 +1063,20 @@
         backupNote: 'আপনার তথ্য ফোনেই থাকে। যেকোনো সময় JSON ব্যাকআপ নিন।',
         exportJson: 'JSON এক্সপোর্ট', importJson: 'JSON ইমপোর্ট',
         appWalkthrough: 'অ্যাপ নির্দেশিকা', walkthroughSub: 'প্রতিটি ট্যাবের গাইড আবার দেখুন।', replayTour: 'ট্যুর আবার দেখুন',
-        skip: 'বাদ দিন', next: 'পরবর্তী', gotIt: 'বুঝেছি'
+        skip: 'বাদ দিন', next: 'পরবর্তী', gotIt: 'বুঝেছি',
+        fullSummary: 'সম্পূর্ণ সারসংক্ষেপ', daySingular: 'দিন', dayPlural: 'দিন',
+        dailyPrayers: 'দৈনিক নামাজ', qadaDone: 'কাজা আদায়',
+        histBreakdown: 'নামাজ, আমল ও কাজার দিনভিত্তিক বিবরণ:',
+        clearHistory: 'ইতিহাস মুছুন', noHistoryYet: 'এখনো কোনো ইতিহাস নেই',
+        noHistorySub: 'সম্পন্ন দিনগুলো আগামীকাল থেকে এখানে দেখা যাবে।',
+        deedsLbl: 'আমল', qadaMadeUp: 'কাজা আদায়',
+        noQadaLeft: 'কোনো কাজা নামাজ বাকি নেই', noDailyPlan: 'দৈনিক পরিকল্পনা এখনো হয়নি'
       },
       ar: {
         prayer: 'الصلاة', track: 'المتابعة', qada: 'القضاء', progress: 'التقدم', settings: 'الإعدادات',
         prayers: { fajr: 'الفجر', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' },
         dir: 'rtl',
-        nextPrayer: 'الصلاة القادمة', endsAt: 'ينتهي في', ends: 'ينتهي', minLeft: 'متبقي 54 د', localSample: 'محسوبة مباشرة',
+        nextPrayer: 'الصلاة القادمة', endsAt: 'ينتهي في', ends: 'ينتهي', localSample: 'محسوبة مباشرة',
         gps: 'الموقع', qiblaCompass: 'بوصلة القبلة', open: 'فتح', aligned: 'اتجاه صحيح!', kmToKaaba: 'كم إلى الكعبة',
         dailyTrack: 'المتابعة اليومية', loggedHint: 'مسجل • اضغط مطولاً لخيارات إضافية', today: 'اليوم', history: 'السجل',
         autoRuleBar: 'قاعدة تلقائية عند انتهاء الوقت', autoFill: 'إكمال تلقائي', autoMiss: 'تسجيل فائت', manual: 'يدوي',
@@ -970,7 +1101,14 @@
         backupNote: 'تبقى بياناتك على هذا الجهاز. يمكنك تصدير نسخة JSON.',
         exportJson: 'تصدير JSON', importJson: 'استيراد JSON',
         appWalkthrough: 'جولة التطبيق', walkthroughSub: 'شاهد الإرشادات لكل تبويب مرة أخرى.', replayTour: 'إعادة الجولة',
-        skip: 'تخطي', next: 'التالي', gotIt: 'حسناً'
+        skip: 'تخطي', next: 'التالي', gotIt: 'حسناً',
+        fullSummary: 'الملخص الكامل', daySingular: 'يوم', dayPlural: 'أيام',
+        dailyPrayers: 'الصلوات اليومية', qadaDone: 'القضاء المنجز',
+        histBreakdown: 'تفصيل يومي للصلوات والأعمال والقضاء:',
+        clearHistory: 'مسح السجل', noHistoryYet: 'لا يوجد سجل بعد',
+        noHistorySub: 'ستظهر الأيام المكتملة هنا ابتداءً من الغد.',
+        deedsLbl: 'الأعمال', qadaMadeUp: 'قضاء منجز',
+        noQadaLeft: 'لا توجد صلوات قضاء متبقية', noDailyPlan: 'لا توجد خطة يومية بعد'
       }
     };
 
@@ -989,22 +1127,51 @@
       return (lang.prayers && lang.prayers[id]) || PRAYER_LABELS[id] || id;
     }
 
+    function escHtml(v) {
+      return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
     function formatDisplayDate() {
+      const now = new Date();
+      const city = CITIES[state.locationKey];
+      const tz = state.gpsLive
+        ? (typeof state.gpsTzOffset === 'number' ? state.gpsTzOffset : -(now.getTimezoneOffset() / 60))
+        : (city ? city.tzOffset : -(now.getTimezoneOffset() / 60));
+      const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+      const cityNow = new Date(utcMs + tz * 3600000);
+      const locale = state.lang === 'bn' ? 'bn-BD' : state.lang === 'ar' ? 'ar-SA' : 'en-US';
       const offset = Number(state.hijriOffset) || 0;
-      const baseHijriDay = 14 + offset;
-      const clampedDay = Math.max(1, Math.min(30, baseHijriDay));
+      const weekday = cityNow.toLocaleDateString(locale, { weekday: 'long' });
+      const gregStr = `${cityNow.getDate()} ${cityNow.toLocaleDateString(locale, { month: 'short' })} ${cityNow.getFullYear()}`;
       if (state.dateFormat === 'gregorian') {
-        return '25 Dec 2026 • Thursday';
+        return `${gregStr} • ${weekday}`;
       }
-      return `${clampedDay} Rajab 1448 • Thursday${offset ? ` (${offset > 0 ? '+' : ''}${offset}d)` : ''}`;
+      try {
+        const shifted = new Date(cityNow.getTime() + offset * 86400000);
+        const hijriLocale = state.lang === 'bn' ? 'bn-u-ca-islamic-umalqura' : state.lang === 'ar' ? 'ar-u-ca-islamic-umalqura' : 'en-u-ca-islamic-umalqura';
+        const parts = new Intl.DateTimeFormat(hijriLocale, {
+          day: 'numeric', month: 'long', year: 'numeric'
+        }).formatToParts(shifted);
+        const d = parts.find(p => p.type === 'day')?.value;
+        const m = parts.find(p => p.type === 'month')?.value;
+        const y = parts.find(p => p.type === 'year')?.value;
+        if (d && m && y) {
+          return `${d} ${m} ${y} • ${weekday}${offset ? ` (${offset > 0 ? '+' : ''}${offset}d)` : ''}`;
+        }
+      } catch (e) {}
+      return `${gregStr} • ${weekday}`;
     }
 
     function getCycleDayInfo() {
       if (state.pauseMode !== 'menstruation' || !state.cycleStartDate) return null;
-      const start = new Date(state.cycleStartDate + 'T00:00:00');
+      const sp = String(state.cycleStartDate).split('-').map(Number);
+      if (sp.length !== 3 || sp.some(Number.isNaN)) return null;
       const now = new Date();
-      const diff = Math.floor((now - start) / 86400000) + 1;
-      const len = Math.max(1, Number(state.cycleLengthDays) || 6);
+      const startUtc = Date.UTC(sp[0], sp[1] - 1, sp[2]);
+      const nowUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const diff = Math.floor((nowUtc - startUtc) / 86400000) + 1;
+      if (diff < 1) return null;
+      const len = Math.max(1, Math.floor(Number(state.cycleLengthDays) || 6));
       const day = Math.max(1, Math.min(len, diff));
       return { day, len, left: Math.max(0, len - day) };
     }
@@ -1061,6 +1228,17 @@
       const period = hh >= 12 ? 'PM' : 'AM';
       const h12 = hh % 12 === 0 ? 12 : hh % 12;
       return `${h12}:${String(mm).padStart(2, '0')} ${period}`;
+    }
+
+    function fmtClockString(str) {
+      const m = String(str || '').trim().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
+      if (!m) return str;
+      let hh = parseInt(m[1], 10);
+      const mm = parseInt(m[2], 10);
+      const mer = m[3] ? m[3].toUpperCase() : null;
+      if (mer === 'PM' && hh !== 12) hh += 12;
+      if (mer === 'AM' && hh === 12) hh = 0;
+      return fmtHHMM(hh + mm / 60);
     }
 
     function suggestCalcMethod(lat, lon) {
@@ -1158,13 +1336,18 @@
       const tz = state.gpsLive
         ? (typeof state.gpsTzOffset === 'number' ? state.gpsTzOffset : -(new Date().getTimezoneOffset() / 60))
         : (city ? city.tzOffset : -(new Date().getTimezoneOffset() / 60));
+      if (state.calcMethod === 'Karachi (18° / 18°)') state.calcMethod = 'Karachi (Hanafi)';
       const cfg = CALC_ANGLES[state.calcMethod] || CALC_ANGLES['Karachi (Hanafi)'];
       const asrFactor = state.madhab === 'Hanafi' ? 2 : 1;
 
       const now = new Date();
-      const startOfYear = new Date(now.getFullYear(), 0, 0);
-      const dayOfYear = Math.floor((now - startOfYear) / 86400000);
-      const gamma = (2 * Math.PI / 365) * (dayOfYear - 1);
+      const cityNowMs = now.getTime() + now.getTimezoneOffset() * 60000 + tz * 3600000;
+      const cityNow = new Date(cityNowMs);
+      const y = cityNow.getFullYear();
+      const isLeap = (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+      const daysInYear = isLeap ? 366 : 365;
+      const dayOfYear = Math.floor((Date.UTC(y, cityNow.getMonth(), cityNow.getDate()) - Date.UTC(y, 0, 0)) / 86400000);
+      const gamma = (2 * Math.PI / daysInYear) * (dayOfYear - 1);
 
       // Equation of time (minutes) and solar declination (radians)
       const eqTime = 229.18 * (0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma) - 0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
@@ -1180,32 +1363,99 @@
         return Math.acos(clamped) * 180 / Math.PI / 15;
       };
 
+      const rawCosH = (angleDeg) => {
+        const alt = angleDeg * Math.PI / 180;
+        return (Math.sin(alt) - Math.sin(latRad) * Math.sin(decl)) / (Math.cos(latRad) * Math.cos(decl));
+      };
       const sunriseHA = hourAngleDeg(-0.833);
-      const fajrHA = hourAngleDeg(-cfg.fajr);
       const sunrise = noon - sunriseHA;
       const sunset = noon + sunriseHA;
-      const fajr = noon - fajrHA;
+      const nightHours = ((sunrise + 24) - sunset) % 24;
+      const hlRule = state.highLatRule || 'Middle of Night';
+      const hlPortion = (angleDeg) => {
+        if (hlRule === '1/7th of Night') return 1 / 7;
+        if (hlRule === 'Angle-Based') return Math.max(1 / 7, Math.min(0.5, angleDeg / 60));
+        return 0.5;
+      };
+      const fajrCos = rawCosH(-cfg.fajr);
+      const fajr = Math.abs(fajrCos) > 0.98
+        ? sunrise - nightHours * hlPortion(cfg.fajr)
+        : noon - hourAngleDeg(-cfg.fajr);
       const dhuhr = noon + 2 / 60;
 
       const asrAlt = Math.atan(1 / (asrFactor + Math.tan(Math.abs(latRad - decl))));
       const asrHA = hourAngleDeg(asrAlt * 180 / Math.PI);
       const asr = noon + asrHA;
       const maghrib = sunset + 2 / 60;
-      const isha = cfg.ishaMin > 0 ? maghrib + cfg.ishaMin / 60 : noon + hourAngleDeg(-cfg.isha);
+      const ishaCos = cfg.ishaMin > 0 ? 0 : rawCosH(-cfg.isha);
+      const isha = cfg.ishaMin > 0
+        ? maghrib + cfg.ishaMin / 60
+        : (Math.abs(ishaCos) > 0.98 ? sunset + nightHours * hlPortion(cfg.isha) : noon + hourAngleDeg(-cfg.isha));
+
+      const nightLen = ((fajr - maghrib) % 24 + 24) % 24;
+      const tahajjud = (maghrib + nightLen * (2 / 3)) % 24;
+      const duha = (sunrise + 20 / 60) % 24;
+      state.sunTimes = { sunrise, duha, tahajjud };
 
       const times = {
-        fajr:    { time: fmtHHMM(fajr),    ends: fmtHHMM(sunrise) },
-        dhuhr:   { time: fmtHHMM(dhuhr),   ends: fmtHHMM(asr) },
-        asr:     { time: fmtHHMM(asr),     ends: fmtHHMM(maghrib) },
-        maghrib: { time: fmtHHMM(maghrib), ends: fmtHHMM(isha) },
-        isha:    { time: fmtHHMM(isha),    ends: fmtHHMM(fajr) }
+        fajr:    { time: fmtHHMM(fajr),    ends: fmtHHMM(sunrise), startHour: ((fajr % 24) + 24) % 24 },
+        dhuhr:   { time: fmtHHMM(dhuhr),   ends: fmtHHMM(asr),     startHour: ((dhuhr % 24) + 24) % 24 },
+        asr:     { time: fmtHHMM(asr),     ends: fmtHHMM(maghrib), startHour: ((asr % 24) + 24) % 24 },
+        maghrib: { time: fmtHHMM(maghrib), ends: fmtHHMM(isha),    startHour: ((maghrib % 24) + 24) % 24 },
+        isha:    { time: fmtHHMM(isha),    ends: fmtHHMM(fajr),    startHour: ((isha % 24) + 24) % 24 }
       };
       state.prayers.forEach(p => {
         if (times[p.id]) {
           p.time = times[p.id].time;
           p.ends = times[p.id].ends;
+          p.startHour = times[p.id].startHour;
         }
       });
+    }
+
+    function getLocalHourNow() {
+      const now = new Date();
+      const city = CITIES[state.locationKey];
+      const tz = state.gpsLive
+        ? (typeof state.gpsTzOffset === 'number' ? state.gpsTzOffset : -(now.getTimezoneOffset() / 60))
+        : (city ? city.tzOffset : -(now.getTimezoneOffset() / 60));
+      const utcH = now.getUTCHours() + now.getUTCMinutes() / 60 + now.getUTCSeconds() / 3600;
+      return ((utcH + tz) % 24 + 24) % 24;
+    }
+
+    function formatTimeLeft(mins) {
+      const mTotal = Math.max(1, Math.round(mins));
+      const hh = Math.floor(mTotal / 60);
+      const mm = mTotal % 60;
+      if (state.lang === 'bn') {
+        return hh > 0 ? (mm > 0 ? `${hh} ঘণ্টা ${mm} মি. বাকি` : `${hh} ঘণ্টা বাকি`) : `${mm} মিনিট বাকি`;
+      }
+      if (state.lang === 'ar') {
+        return hh > 0 ? (mm > 0 ? `متبقي ${hh} س ${mm} د` : `متبقي ${hh} س`) : `متبقي ${mm} د`;
+      }
+      return hh > 0 ? (mm > 0 ? `${hh}h ${mm}m left` : `${hh}h left`) : `${mm} min left`;
+    }
+
+    function getNextPrayerInfo() {
+      const nowH = getLocalHourNow();
+      const list = state.prayers || [];
+      let nextP = list[0];
+      let minsLeft = 60;
+      let found = false;
+      for (const p of list) {
+        if (typeof p.startHour === 'number' && p.startHour > nowH) {
+          nextP = p;
+          minsLeft = (p.startHour - nowH) * 60;
+          found = true;
+          break;
+        }
+      }
+      if (!found && list.length > 0) {
+        nextP = list[0];
+        const firstH = typeof nextP.startHour === 'number' ? nextP.startHour : 5.3;
+        minsLeft = (24 - nowH + firstH) * 60;
+      }
+      return { nextP, minsLeft, label: formatTimeLeft(minsLeft) };
     }
 
     function compassLabel(deg) {
@@ -1263,7 +1513,7 @@
         dateFormat: 'hijri',
         hijriOffset: 0,
         highLatRule: 'Middle of Night',
-        cycleStartDate: new Date().toISOString().slice(0, 10),
+        cycleStartDate: (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; })(),
         cycleLengthDays: 6,
         qadaFastsRemaining: 0,
         qadaFastsDone: 0,
@@ -1287,20 +1537,20 @@
         alarmTone: 'system',
         theme: 'light',
         madhab: 'Hanafi',
-        calcMethod: 'Karachi (18° / 18°)',
+        calcMethod: 'Karachi (Hanafi)',
         qadaEditorOpen: false,
         qadaCalcMode: 'choose',
         qadaCalMode: 'solar',
         qadaApplyMode: 'replace', // 'replace' | 'add'
         qadaPlanEvents: [],
-        qadaEstYears: 1,
-        qadaEstMonths: 7,
+        qadaEstYears: 0,
+        qadaEstMonths: 0,
         qadaEstDays: 0,
         qadaGoalYears: 1,
         qadaGoalMonths: 0,
         qadaGoalDays: 0,
-        qadaDailyPace: 5,
-        qadaDailyTarget: { fajr: 1, dhuhr: 1, asr: 1, maghrib: 1, isha: 1 },
+        qadaDailyPace: 0,
+        qadaDailyTarget: { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 },
         qadaLoggedToday: { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 },
         qadaAutoFilledToday: { fajr: false, dhuhr: false, asr: false, maghrib: false, isha: false },
         qadaBacklog: { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 },
@@ -1308,7 +1558,7 @@
           { id: 'fajr', name: 'Fajr', time: '05:19', ends: '06:39', status: 'pending', source: 'none', rule: 'global', bell: 'athan', xp: 50 },
           { id: 'dhuhr', name: 'Dhuhr', time: '12:01', ends: '15:18', status: 'pending', source: 'none', rule: 'global', bell: 'notif', xp: 50 },
           { id: 'asr', name: 'Asr', time: '15:18', ends: '17:18', status: 'pending', source: 'none', rule: 'global', bell: 'athan', xp: 50 },
-          { id: 'maghrib', name: 'Maghrib', time: '17:18', ends: '18:38', status: 'pending', source: 'none', rule: 'autocross', bell: 'athan', xp: 50 },
+          { id: 'maghrib', name: 'Maghrib', time: '17:18', ends: '18:38', status: 'pending', source: 'none', rule: 'global', bell: 'athan', xp: 50 },
           { id: 'isha', name: 'Isha', time: '18:38', ends: '23:59', status: 'pending', source: 'none', rule: 'global', bell: 'notif', xp: 50 }
         ],
         deeds: [],
@@ -1326,6 +1576,21 @@
       };
     }
 
+    function safeMergeState(base, incoming) {
+      if (!incoming || typeof incoming !== 'object') return base;
+      const out = Object.assign({}, base, incoming);
+      ['qadaBacklog', 'qadaDailyTarget', 'qadaLoggedToday', 'qadaAutoFilledToday', 'seenTours', 'celebratedKeys'].forEach(k => {
+        if (base[k] && typeof base[k] === 'object') {
+          out[k] = Object.assign({}, base[k], (incoming[k] && typeof incoming[k] === 'object') ? incoming[k] : {});
+        }
+      });
+      if (!Array.isArray(out.prayers) || out.prayers.length !== 5) out.prayers = base.prayers;
+      if (!Array.isArray(out.deeds)) out.deeds = [];
+      if (!Array.isArray(out.history)) out.history = [];
+      if (!Array.isArray(out.weekTrend) || out.weekTrend.length !== 7) out.weekTrend = base.weekTrend;
+      return out;
+    }
+
     function loadState() {
       const base = defaultState();
       const perm = loadPermanentDefaultLocation();
@@ -1334,7 +1599,7 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          loaded = Object.assign(base, JSON.parse(raw));
+          loaded = safeMergeState(base, JSON.parse(raw));
           hadSavedState = true;
         }
       } catch (e) {}
@@ -1360,6 +1625,7 @@
     }
 
     function saveState() {
+      state.updatedAt = new Date().toISOString();
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       if (typeof scheduleCloudSync === 'function') scheduleCloudSync();
     }
@@ -1449,7 +1715,7 @@
         fbStatusMsg = '';
         if (!quiet) {
           render();
-          showToast('Synced to your Google account');
+          showToast('Synced to your Meezan account');
         }
       } catch (e) {
         if (!quiet) showToast('Sync failed — check internet or Firestore rules');
@@ -1469,20 +1735,30 @@
         if (snap.exists) {
           const remote = snap.data();
           if (remote && typeof remote === 'object') {
-            state = Object.assign(defaultState(), state, remote);
+            const localTs = state.updatedAt ? Date.parse(state.updatedAt) : 0;
+            const remoteTs = remote.updatedAt ? Date.parse(remote.updatedAt) : 0;
+            if (localTs && remoteTs && localTs > remoteTs) {
+              await pushCloudState(true);
+              render();
+              showToast('Kept your newer local data and updated cloud');
+              return;
+            }
+            state = safeMergeState(safeMergeState(defaultState(), state), remote);
             state.compassLive = false;
             if (state.permanentDefaultLocation && !loadPermanentDefaultLocation()) {
               try { localStorage.setItem(PERM_LOC_KEY, JSON.stringify(state.permanentDefaultLocation)); } catch (e) {}
             }
+            if (typeof runDailyRolloverIfNeeded === 'function') runDailyRolloverIfNeeded();
             computePrayerTimesForState();
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            if (typeof window.scheduleNativePrayerNotifications === 'function') window.scheduleNativePrayerNotifications(true);
             fbLastSynced = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
             render();
             showToast('Loaded your synced Meezan data');
           }
         } else if (mergeIfEmpty) {
           await pushCloudState(true);
-          showToast('Backup saved to your Google account');
+          showToast('Backup saved to your Meezan account');
         }
       } catch (e) {
         fbStatusMsg = 'Could not load cloud backup — check Firestore rules.';
@@ -1543,10 +1819,10 @@
         fbStatusMsg = '';
         if (isCreate) {
           await fbAuth.createUserWithEmailAndPassword(email, password);
-          showToast('Account created & synced!');
+          showToast('Account created!');
         } else {
           await fbAuth.signInWithEmailAndPassword(email, password);
-          showToast('Signed in & synced!');
+          showToast('Signed in!');
         }
       } catch (e) {
         const code = e && e.code ? e.code : '';
@@ -1565,10 +1841,13 @@
 
     async function signOutGoogle() {
       if (!fbAuth) return;
+      clearTimeout(fbSyncTimer);
       try {
         await fbAuth.signOut();
         fbUser = null;
         fbLastSynced = null;
+        fbStatusMsg = '';
+        fbDraftPass = '';
         render();
         showToast('Signed out (local data kept safe)');
       } catch (e) {}
@@ -1616,14 +1895,113 @@
           next = RANKS[i + 1] || null;
         }
       }
-      const progress = next ? Math.min(100, Math.round(((xp - current.minXP) / (next.minXP - current.minXP)) * 100)) : 100;
+      const progress = next ? Math.max(0, Math.min(100, Math.round(((xp - current.minXP) / (next.minXP - current.minXP)) * 100))) : 100;
       const multiplier = state.streakSalah >= 30 ? 1.25 : state.streakSalah >= 14 ? 1.15 : state.streakSalah >= 7 ? 1.1 : 1.0;
       return { current, next, progress, multiplier };
     }
 
     function updateTodayTrend() {
-      const done = state.prayers.filter(p => p.status === 'done' || p.status === 'late' || p.status === 'excused').length;
+      const done = state.prayers.filter(p => p.status === 'done' || p.status === 'auto_fill' || p.status === 'late' || p.status === 'excused').length;
       state.weekTrend[state.weekTrend.length - 1].pct = Math.round((done / state.prayers.length) * 100);
+    }
+
+    function getLocalDayKey(d = new Date()) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function runDailyRolloverIfNeeded() {
+      const todayKey = getLocalDayKey();
+      if (!state.lastActiveDay) {
+        state.lastActiveDay = todayKey;
+        return false;
+      }
+      if (state.lastActiveDay === todayKey) return false;
+
+      // Archive previous day into history
+      const prevParts = state.lastActiveDay.split('-').map(Number);
+      const prevDate = (prevParts.length === 3) ? new Date(prevParts[0], prevParts[1] - 1, prevParts[2]) : new Date(Date.now() - 86400000);
+      const prevLabel = prevDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      const prayerMap = {};
+      let prayersDoneCount = 0;
+      let dayXP = 0;
+      (state.prayers || []).forEach(p => {
+        prayerMap[p.id] = p.status === 'auto_fill' ? 'auto_fill' : (p.source === 'auto_fill' && p.status === 'done' ? 'auto_fill' : p.status);
+        if (p.status === 'done' || p.status === 'auto_fill' || p.status === 'late' || p.status === 'excused') {
+          prayersDoneCount += 1;
+          if (p.status !== 'excused') dayXP += (p.status === 'late' ? 20 : 50);
+        }
+      });
+      const doneDeedsList = (state.deeds || []).filter(d => d.status === 'done' || d.status === 'excused');
+      const deedsDoneCount = doneDeedsList.length;
+      const deedsTotalCount = (state.deeds || []).length;
+      const qadaDoneCount = Object.values(state.qadaLoggedToday || {}).reduce((a, b) => a + b, 0);
+      dayXP += doneDeedsList.filter(d => d.status !== 'excused').reduce((s, d) => s + (Number(d.xp) || 0), 0) + qadaDoneCount * 35;
+
+      if (prayersDoneCount > 0 || deedsDoneCount > 0 || qadaDoneCount > 0) {
+        state.history = Array.isArray(state.history) ? state.history : [];
+        state.history.unshift({
+          date: prevLabel,
+          prayers: prayerMap,
+          deedsDone: deedsDoneCount,
+          deedsTotal: deedsTotalCount,
+          qadaDone: qadaDoneCount,
+          xp: dayXP
+        });
+        if (state.history.length > 90) state.history = state.history.slice(0, 90);
+      }
+
+      // Update Salah Streak (protect with Grace Shield if available)
+      let shieldUsed = null;
+      if (prayersDoneCount === 5) {
+        state.streakSalah = (state.streakSalah || 0) + 1;
+        if (state.streakSalah % 7 === 0 && (state.graceTokens || 0) < 2) {
+          state.graceTokens = Math.min(2, (state.graceTokens || 0) + 1);
+        }
+      } else if (state.pauseMode === 'none' && (state.streakSalah || 0) > 0) {
+        if ((state.graceTokens || 0) > 0) {
+          state.graceTokens -= 1;
+          shieldUsed = 'Salah';
+        } else {
+          state.streakSalah = 0;
+        }
+      }
+
+      // Update Deed Streak
+      if (deedsTotalCount > 0) {
+        if (deedsDoneCount === deedsTotalCount) {
+          state.streakDeed = (state.streakDeed || 0) + 1;
+        } else if (state.pauseMode === 'none') {
+          state.streakDeed = 0;
+        }
+      }
+
+      // Roll 7-day trend forward by actual days elapsed (handles multi-day gaps)
+      if (Array.isArray(state.weekTrend) && state.weekTrend.length === 7) {
+        const nowDay = new Date();
+        nowDay.setHours(0, 0, 0, 0);
+        const prevDay0 = new Date(prevDate.getFullYear(), prevDate.getMonth(), prevDate.getDate());
+        const gap = Math.max(1, Math.min(7, Math.round((nowDay - prevDay0) / 86400000)));
+        const dayLetters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+        for (let g = 0; g < gap; g++) {
+          const dRoll = new Date(nowDay.getTime() - (gap - 1 - g) * 86400000);
+          state.weekTrend.shift();
+          state.weekTrend.push({ day: dayLetters[dRoll.getDay()], pct: 0, today: false });
+        }
+        state.weekTrend.forEach((w, idx) => { w.today = idx === state.weekTrend.length - 1; });
+      }
+
+      // Reset daily items for the new day
+      (state.prayers || []).forEach(p => { p.status = 'pending'; p.source = 'none'; });
+      (state.deeds || []).forEach(d => { d.status = 'pending'; d.source = 'none'; d.count = 0; });
+      state.qadaLoggedToday = { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 };
+      state.qadaAutoFilledToday = { fajr: false, dhuhr: false, asr: false, maghrib: false, isha: false };
+      state.lastActiveDay = todayKey;
+
+      saveState();
+      if (shieldUsed && typeof showShieldSavedPopup === 'function') {
+        setTimeout(() => showShieldSavedPopup(shieldUsed), 600);
+      }
+      return true;
     }
 
     function awardXP(amount, label) {
@@ -1636,6 +2014,7 @@
       } else if (label) {
         showToast(`${label} (${adjusted >= 0 ? '+' : ''}${adjusted} XP)`);
       }
+      return adjusted;
     }
 
     function cyclePrayerStatus(id) {
@@ -1651,19 +2030,19 @@
       const prevSt = p.status; const prevSrc = p.source;
       if (p.status === 'pending' || p.status === 'excused') {
         p.status = 'done'; p.source = 'manual';
-        awardXP(50);
-        showToast(`${tPrayer(p.id)} marked done (+50 XP)`, () => { p.status = prevSt; p.source = prevSrc; awardXP(-50); updateTodayTrend(); saveState(); render(); });
+        const got = awardXP(50);
+        showToast(`${tPrayer(p.id)} marked done (+${got} XP)`, () => { p.status = prevSt; p.source = prevSrc; awardXP(-50); updateTodayTrend(); saveState(); render(); });
       } else if (p.status === 'done') {
         p.status = 'late'; p.source = 'manual';
-        awardXP(-30, `${p.name} marked late`);
+        awardXP(-30, `${tPrayer(p.id)} marked late`);
       } else if (p.status === 'late') {
         p.status = 'missed'; p.source = 'manual';
-        awardXP(-20, `${p.name} missed`);
+        awardXP(-20, `${tPrayer(p.id)} missed`);
         if (state.autoAddQada) state.qadaBacklog[p.id] += 1;
       } else {
         p.status = 'pending'; p.source = 'none';
-        if (state.autoAddQada && state.qadaBacklog[p.id] > 0) state.qadaBacklog[p.id] -= 1;
-        showToast(`${p.name} reset`);
+        if (prevSt === 'missed' && state.autoAddQada && state.qadaBacklog[p.id] > 0) state.qadaBacklog[p.id] -= 1;
+        showToast(`${tPrayer(p.id)} reset`);
       }
       updateTodayTrend(); saveState(); render();
       checkDailyMilestones();
@@ -1711,7 +2090,7 @@
     }
 
     function checkDailyMilestones() {
-      const todayKey = new Date().toISOString().slice(0, 10);
+      const _td = new Date(); const todayKey = `${_td.getFullYear()}-${String(_td.getMonth()+1).padStart(2,'0')}-${String(_td.getDate()).padStart(2,'0')}`;
       const donePrayers = state.prayers.filter(p => p.status === 'done' || p.status === 'late' || p.status === 'excused').length;
       if (donePrayers === 5) {
         triggerCelebration({
@@ -1743,7 +2122,8 @@
       const totalQadaLeft = Object.values(state.qadaBacklog).reduce((a, b) => a + b, 0);
       const qadaDoneToday = Object.values(state.qadaLoggedToday).reduce((a, b) => a + b, 0);
       const qadaDailyGoal = Math.max(0, state.qadaDailyPace || 0);
-      if (totalQadaLeft === 0) {
+      const hadQadaActivity = qadaDoneToday > 0 || (Array.isArray(state.history) && state.history.some(h => (Number(h.qadaDone) || 0) > 0));
+      if (totalQadaLeft === 0 && hadQadaActivity) {
         triggerCelebration({
           key: 'all_qada_done',
           badge: 'Backlog Cleared',
@@ -1777,15 +2157,24 @@
       e.stopPropagation();
       const d = state.deeds.find(x => x.id === id);
       if (!d) return;
-      const eff = getEffectiveRule(d);
-      d.rule = eff === 'autofill' ? 'autocross' : 'autofill';
+      const order = ['global', 'autofill', 'autocross'];
+      const cur = order.indexOf(d.rule);
+      d.rule = order[(cur + 1) % order.length];
       saveState(); render();
-      showToast(`${d.title} → ${d.rule === 'autofill' ? 'Auto Fill' : 'Auto Miss'}`);
+      showToast(`${d.title} → ${d.rule === 'global' ? `Global (${state.globalAutoRule === 'autofill' ? t('autoFill') : t('autoMiss')})` : (d.rule === 'autofill' ? t('autoFill') : t('autoMiss'))}`);
     }
 
     function toggleDeed(id) {
       const d = state.deeds.find(x => x.id === id);
       if (!d) return;
+      if (state.pauseMode !== 'none') {
+        d.status = d.status === 'excused' ? 'done' : 'excused';
+        d.source = 'manual';
+        d.count = d.status === 'done' ? d.target : 0;
+        saveState(); render();
+        showToast(`${d.title}: ${d.status === 'excused' ? 'Paused' : 'Done'}`);
+        return;
+      }
       const prev = { status: d.status, source: d.source, count: d.count, streak: d.streak };
       const undoDeed = (xpDiff) => () => {
         Object.assign(d, prev);
@@ -1796,19 +2185,20 @@
         d.count = Math.min(d.target, d.count + 1);
         if (d.count >= d.target) {
           d.status = 'done'; d.source = 'manual'; d.streak += 1;
-          awardXP(d.xp);
-          showToast(`${d.title} done (+${d.xp} XP)`, undoDeed(d.xp));
+          const got = awardXP(d.xp);
+          showToast(`${d.title} done (+${got} XP)`, undoDeed(d.xp));
         } else {
           showToast(`${d.title}: ${d.count}/${d.target}`, undoDeed(0));
         }
       } else if (d.status === 'done') {
         d.status = 'missed'; d.source = 'manual'; d.count = 0;
+        if (prev.source !== 'auto_fill') d.streak = Math.max(0, (d.streak || 0) - 1);
         awardXP(-d.xp);
         showToast(`${d.title} marked missed`, undoDeed(-d.xp));
       } else {
         d.status = 'done'; d.source = 'manual'; d.count = d.target; d.streak += 1;
-        awardXP(d.xp);
-        showToast(`${d.title} done (+${d.xp} XP)`, undoDeed(d.xp));
+        const got = awardXP(d.xp);
+        showToast(`${d.title} done (+${got} XP)`, undoDeed(d.xp));
       }
       saveState(); render();
       checkDailyMilestones();
@@ -1819,8 +2209,8 @@
         state.qadaBacklog[prayerId] -= 1;
         state.qadaLoggedToday[prayerId] += 1;
         state.qadaAutoFilledToday[prayerId] = false;
-        awardXP(35);
-        showToast(`Qada ${tPrayer(prayerId)} logged (+35 XP)`, () => {
+        const got = awardXP(35);
+        showToast(`Qada ${tPrayer(prayerId)} logged (+${got} XP)`, () => {
           state.qadaBacklog[prayerId] += 1;
           state.qadaLoggedToday[prayerId] = Math.max(0, state.qadaLoggedToday[prayerId] - 1);
           awardXP(-35);
@@ -1841,8 +2231,8 @@
       if (delta > 0 && state.qadaFastsRemaining > 0) {
         state.qadaFastsRemaining -= 1;
         state.qadaFastsDone = (state.qadaFastsDone || 0) + 1;
-        awardXP(35);
-        showToast('Qada fast logged (+35 XP)', () => {
+        const got = awardXP(35);
+        showToast(`Qada fast logged (+${got} XP)`, () => {
           state.qadaFastsRemaining += 1;
           state.qadaFastsDone = Math.max(0, (state.qadaFastsDone || 0) - 1);
           awardXP(-35);
@@ -1898,20 +2288,23 @@
       if (nextP) {
         const res = applyAutoRuleToItem(nextP, true);
         updateTodayTrend(); saveState(); render();
-        showToast(res === 'auto_fill' ? `${nextP.name} auto-filled` : res === 'excused' ? `${nextP.name} paused` : `${nextP.name} auto-missed`);
+        showToast(res === 'auto_fill' ? `${tPrayer(nextP.id)} auto-filled` : res === 'excused' ? `${tPrayer(nextP.id)} paused` : `${tPrayer(nextP.id)} auto-missed`);
+        checkDailyMilestones();
         return;
       }
       const nextD = state.deeds.find(d => d.status === 'pending');
       if (nextD) {
         const res = applyAutoRuleToItem(nextD, false);
         saveState(); render();
-        showToast(res === 'auto_fill' ? `${nextD.title} auto-filled` : `${nextD.title} auto-missed`);
+        showToast(res === 'auto_fill' ? `${nextD.title} auto-filled` : res === 'excused' ? `${nextD.title} paused` : `${nextD.title} auto-missed`);
+        checkDailyMilestones();
         return;
       }
       const qAuto = applyQadaAutoCatchUp();
       if (qAuto > 0) {
         saveState(); render();
         showToast(`${qAuto} daily Qada tasks auto-filled`);
+        checkDailyMilestones();
         return;
       }
       showToast('All tasks resolved for today');
@@ -1988,7 +2381,8 @@
     // ============ TAB 1: PRAYER TIMES + WORKING QIBLA COMPASS ============
     function renderPrayerTab() {
       computePrayerTimesForState();
-      const nextP = state.prayers.find(p => p.status === 'pending') || state.prayers[2];
+      const nextInfo = getNextPrayerInfo();
+      const nextP = nextInfo.nextP || state.prayers[0];
       const qibla = computeQiblaBearing(state.lat, state.lon);
       const distKm = computeDistanceKm(state.lat, state.lon);
       const relAngle = ((qibla - state.heading) % 360 + 360) % 360;
@@ -2001,33 +2395,42 @@
       return `
         <div class="space-y-4">
           <!-- Location Selector Header -->
-          <div data-tour="prayer-location" class="flex items-center justify-between pt-1">
-            <div>
-              <p class="text-[11px] font-medium muted-text">${formatDisplayDate()}</p>
-              <div class="flex items-center gap-2 mt-0.5">
-                <select id="city-select" class="bg-transparent text-xl font-bold tracking-tight outline-none cursor-pointer pr-1">
-                  ${Object.entries(CITIES).map(([k, c]) => `<option value="${k}" class="bg-slate-900 text-white" ${state.locationKey === k && !state.gpsLive ? 'selected' : ''}>${c.name}</option>`).join('')}
-                  ${state.gpsLive ? `<option value="gps" class="bg-slate-900 text-white" selected>${state.locationName}</option>` : ''}
+          <div data-tour="prayer-location" class="flex items-center justify-between gap-2 pt-1">
+            <div class="min-w-0 flex-1">
+              <p class="text-[11px] font-medium muted-text truncate">${formatDisplayDate()}</p>
+              <div class="flex items-center gap-1.5 mt-0.5 min-w-0">
+                <select id="city-select" class="bg-transparent text-lg sm:text-xl font-bold tracking-tight outline-none cursor-pointer pr-1 w-full min-w-0 max-w-full truncate">
+                  ${Object.entries(CITIES).map(([k, c]) => `<option value="${k}" style="background:var(--bg-card);color:var(--text-main);" ${state.locationKey === k && !state.gpsLive ? 'selected' : ''}>${c.name}</option>`).join('')}
+                  ${state.gpsLive ? `<option value="gps" style="background:var(--bg-card);color:var(--text-main);" selected>${escHtml(state.locationName || 'My Location')} (GPS)</option>` : ''}
                 </select>
-                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full surface-card muted-text">${state.madhab}</span>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full surface-card muted-text shrink-0 whitespace-nowrap">${state.madhab}</span>
               </div>
             </div>
-            <button id="gps-btn" class="surface-card-interactive px-3 py-2 rounded-xl flex items-center gap-1.5 text-xs font-semibold">
+            <button id="gps-btn" class="surface-card-interactive px-3 py-2 rounded-xl flex items-center gap-1.5 text-xs font-semibold shrink-0 whitespace-nowrap">
               <i data-lucide="locate-fixed" class="w-3.5 h-3.5 ${state.gpsLive ? 'text-emerald-400' : 'text-amber-400'}"></i>
               ${t('gps')}
             </button>
           </div>
+
+          ${state.pauseMode !== 'none' ? `
+          <div class="surface-card rounded-2xl px-3.5 py-2 flex items-center justify-between text-xs border" style="border-color: rgba(56,189,248,0.35); background: rgba(56,189,248,0.08);">
+            <span class="flex items-center gap-1.5 font-semibold" style="color: var(--sky);">
+              <i data-lucide="pause-circle" class="w-3.5 h-3.5"></i>
+              ${state.lang === 'bn' ? 'বিরতি চালু' : state.lang === 'ar' ? 'التوقف مفعّل' : 'Paused'}: <span class="capitalize">${state.pauseMode}</span>
+            </span>
+            <span class="text-[10px] muted-text">${state.lang === 'bn' ? 'স্ট্রিক সুরক্ষিত' : state.lang === 'ar' ? 'السلسلة محفوظة' : 'Streaks protected'}</span>
+          </div>` : ''}
 
           <!-- Next Prayer Card -->
           <div data-tour="prayer-hero" class="hero-card rounded-3xl p-5">
             <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-400">${t('nextPrayer')} • ${tPrayer(nextP.id)}</span>
             <div class="flex items-end justify-between mt-2">
               <div>
-                <p class="text-4xl font-extrabold tracking-tight text-white tabular-nums">${nextP.time}</p>
-                <p class="text-xs text-slate-300 mt-1">${t('endsAt')} ${nextP.ends}</p>
+                <p dir="ltr" class="text-4xl font-extrabold tracking-tight text-white tabular-nums">${nextP.time}</p>
+                <p class="text-xs text-slate-300 mt-1">${t('endsAt')} <span dir="ltr" class="tabular-nums">${nextP.ends}</span></p>
               </div>
               <div class="text-right">
-                <p class="text-xs font-semibold text-emerald-400">${t('minLeft')}</p>
+                <p class="text-xs font-semibold text-emerald-400" id="prayer-countdown">${nextInfo.label}</p>
                 <p class="text-[10px] text-slate-400 mt-0.5">${t('localSample')}</p>
               </div>
             </div>
@@ -2040,14 +2443,25 @@
                 <div class="flex items-center gap-3.5">
                   ${prayerIconChip(p.id)}
                   <div>
-                    <p class="text-sm font-semibold leading-snug">${tPrayer(p.id)}</p>
-                    <p class="text-[11px] muted-text mt-0.5">${t('ends')} ${p.ends}</p>
+                    <p class="text-sm font-semibold leading-snug flex items-center gap-1.5">
+                      ${tPrayer(p.id)}
+                      ${p.status === 'done' || p.status === 'auto_fill'
+                        ? `<span class="inline-flex items-center justify-center w-4 h-4 rounded-full text-[9px] font-bold" style="background: var(--emerald-soft); color: var(--emerald);" title="Logged">✓</span>`
+                        : p.status === 'late'
+                          ? `<span class="w-2 h-2 rounded-full bg-amber-400" title="Late"></span>`
+                          : p.status === 'missed'
+                            ? `<span class="w-2 h-2 rounded-full bg-rose-400" title="Missed"></span>`
+                            : p.status === 'excused'
+                              ? `<span class="w-2 h-2 rounded-full bg-sky-400" title="Paused"></span>`
+                              : ''}
+                    </p>
+                    <p class="text-[11px] muted-text mt-0.5">${t('ends')} <span dir="ltr" class="tabular-nums">${p.ends}</span></p>
                   </div>
                 </div>
                 <div class="flex items-center gap-3">
-                  <span class="text-sm font-bold tabular-nums">${p.time}</span>
+                  <span dir="ltr" class="text-sm font-bold tabular-nums">${p.time}</span>
                   <button data-bell-id="${p.id}" class="p-2 rounded-xl surface-card-interactive" title="Toggle alert">
-                    <i data-lucide="${p.bell === 'athan' ? 'volume-2' : p.bell === 'notif' ? 'bell' : 'bell-off'}" class="w-4 h-4 ${p.bell === 'silent' ? 'muted-text' : 'text-amber-400'}"></i>
+                    <i data-lucide="${(p.bell === 'silent' || state.alarmTone === 'silent') ? 'bell-off' : (p.bell === 'athan' ? 'volume-2' : 'bell')}" class="w-4 h-4 ${(p.bell === 'silent' || state.alarmTone === 'silent') ? 'muted-text' : 'text-amber-400'}"></i>
                   </button>
                 </div>
               </div>
@@ -2057,16 +2471,16 @@
           <!-- Sunnah Times Strip -->
           <div class="grid grid-cols-3 gap-2">
             <div class="surface-card rounded-2xl p-2.5 text-center">
-              <p class="text-[10px] muted-text">Sunrise</p>
-              <p class="text-sm font-bold mt-0.5 tabular-nums">06:39</p>
+              <p class="text-[10px] muted-text">${state.lang === 'bn' ? 'সূর্যোদয়' : state.lang === 'ar' ? 'الشروق' : 'Sunrise'}</p>
+              <p dir="ltr" class="text-sm font-bold mt-0.5 tabular-nums">${fmtHHMM(state.sunTimes && typeof state.sunTimes.sunrise === 'number' ? state.sunTimes.sunrise : 6.65)}</p>
             </div>
             <div class="surface-card rounded-2xl p-2.5 text-center">
-              <p class="text-[10px] muted-text">Duha</p>
-              <p class="text-sm font-bold mt-0.5 tabular-nums">07:00</p>
+              <p class="text-[10px] muted-text">${state.lang === 'bn' ? 'চাশত' : state.lang === 'ar' ? 'الضحى' : 'Duha'}</p>
+              <p dir="ltr" class="text-sm font-bold mt-0.5 tabular-nums">${fmtHHMM(state.sunTimes && typeof state.sunTimes.duha === 'number' ? state.sunTimes.duha : 6.98)}</p>
             </div>
             <div class="surface-card rounded-2xl p-2.5 text-center">
-              <p class="text-[10px] muted-text">Tahajjud</p>
-              <p class="text-sm font-bold mt-0.5 tabular-nums">01:36</p>
+              <p class="text-[10px] muted-text">${state.lang === 'bn' ? 'তাহাজ্জুদ' : state.lang === 'ar' ? 'التهجد' : 'Tahajjud'}</p>
+              <p dir="ltr" class="text-sm font-bold mt-0.5 tabular-nums">${fmtHHMM(state.sunTimes && typeof state.sunTimes.tahajjud === 'number' ? state.sunTimes.tahajjud : 1.32)}</p>
             </div>
           </div>
 
@@ -2079,7 +2493,7 @@
               <div>
                 <h3 class="text-sm font-bold flex items-center gap-1.5">
                   ${t('qiblaCompass')}
-                  ${aligned ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-500 font-bold">Aligned!</span>' : ''}
+                  ${aligned ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-500 font-bold">${t('aligned')}</span>` : ''}
                 </h3>
                 <p class="text-[11px] muted-text mt-0.5">${Math.round(qibla)}° ${compassLabel(qibla)} • ${distKm.toLocaleString()} ${t('kmToKaaba')}</p>
               </div>
@@ -2095,7 +2509,8 @@
 
     // ============ TAB 2: DAILY TRACKING + HISTORY ============
     function renderTrackTab() {
-      const donePrayers = state.prayers.filter(p => p.status === 'done' || p.status === 'late' || p.status === 'excused').length;
+      computePrayerTimesForState();
+      const donePrayers = state.prayers.filter(p => p.status === 'done' || p.status === 'auto_fill' || p.status === 'late' || p.status === 'excused').length;
 
       return `
         <div class="space-y-5">
@@ -2118,7 +2533,7 @@
                 <i data-lucide="award" class="w-5 h-5 text-emerald-500"></i>
               </div>
               <div class="min-w-0">
-                <p class="text-xs font-extrabold text-emerald-600">MashaAllah! All 5 daily prayers done</p>
+                <p class="text-xs font-extrabold" style="color: var(--emerald);">MashaAllah! All 5 daily prayers done</p>
                 <p class="text-[10px] muted-text">May Allah accept your Salah today.</p>
               </div>
             </div>` : ''}
@@ -2131,7 +2546,7 @@
                   <button type="button" data-info="global_auto" class="info-btn p-0.5 rounded-full muted-text hover:text-amber-400 transition" aria-label="Info about Global Auto Rule"><i data-lucide="info" class="w-3.5 h-3.5"></i></button>
                 </div>
                 <button id="toggle-global-auto" class="flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide border transition ${state.globalAutoRule === 'autofill' ? 'bg-sky-500/15 text-sky-400 border-sky-500/40' : 'bg-rose-500/15 text-rose-400 border-rose-500/40'}">
-                  <i data-lucide="${state.globalAutoRule === 'autofill' ? 'globe' : 'x-circle'}" class="w-3 h-3"></i>
+                  <i data-lucide="globe" class="w-3 h-3"></i>
                   ${state.globalAutoRule === 'autofill' ? 'Global: Fill' : 'Global: Miss'}
                 </button>
               </div>
@@ -2148,11 +2563,11 @@
 
             ${state.pauseMode !== 'none' ? `
               <div class="rounded-2xl px-3.5 py-2.5 flex items-center justify-between border" style="background: var(--sky-soft); border-color: rgba(56,189,248,0.3);">
-                <div class="flex items-center gap-2 text-xs font-semibold text-sky-600">
+                <div class="flex items-center gap-2 text-xs font-semibold" style="color: var(--sky);">
                   <i data-lucide="pause-circle" class="w-4 h-4"></i>
                   Paused: <span class="capitalize">${state.pauseMode}</span>
                 </div>
-                <button id="clear-pause-btn" class="text-[10px] font-bold underline text-sky-700">${t('resume')}</button>
+                <button id="clear-pause-btn" class="text-[10px] font-bold underline" style="color: var(--sky);">${t('resume')}</button>
               </div>
             ` : ''}
 
@@ -2168,15 +2583,15 @@
                       ${prayerIconChip(p.id, 'w-8 h-8', 'w-4 h-4')}
                       <div class="min-w-0">
                         <div class="flex items-center gap-2">
-                          <span class="text-sm font-semibold leading-snug">${p.name}</span>
+                          <span class="text-sm font-semibold leading-snug">${tPrayer(p.id)}</span>
                           ${renderSourceTag(p)}
                         </div>
-                        <p class="text-[11px] muted-text mt-0.5 tabular-nums">${p.time} – ${p.ends}</p>
+                        <p dir="ltr" class="text-[11px] muted-text mt-0.5 tabular-nums">${p.time} – ${p.ends}</p>
                       </div>
                     </div>
                     <button data-rule-id="${p.id}" class="rule-pill flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1.5 rounded-xl border shrink-0 ${p.rule === 'global' ? 'border-dashed border-sky-400/50 text-sky-400 bg-sky-500/10' : eff === 'autofill' ? 'border-emerald-500/35 text-emerald-400 bg-emerald-500/10' : 'border-rose-500/35 text-rose-400 bg-rose-500/10'}" title="${p.rule === 'global' ? 'Follows Global Auto Rule' : 'Custom override for this prayer'}">
                       <i data-lucide="${p.rule === 'global' ? 'globe' : eff === 'autofill' ? 'check-check' : 'x-circle'}" class="w-3 h-3"></i>
-                      ${p.rule === 'global' ? 'Global' : eff === 'autofill' ? 'Auto Fill' : 'Auto Miss'}
+                      ${p.rule === 'global' ? 'Global' : eff === 'autofill' ? t('autoFill') : t('autoMiss')}
                     </button>
                   </div>
                 `;
@@ -2201,18 +2616,18 @@
                         ${deedIconChip(d, 'w-8 h-8', 'w-4 h-4')}
                         <div class="min-w-0">
                           <div class="flex items-center gap-1.5">
-                            <span class="text-sm font-semibold truncate leading-snug">${d.title}</span>
+                            <span class="text-sm font-semibold truncate leading-snug">${escHtml(d.title)}</span>
                             ${renderSourceTag(d)}
                           </div>
-                          <p class="text-[11px] muted-text truncate mt-0.5">${d.time} • +${d.xp} XP</p>
+                          <p class="text-[11px] muted-text truncate mt-0.5 tabular-nums"><span dir="ltr">${fmtClockString(d.time)}</span> • +${d.xp} XP</p>
                         </div>
                       </div>
                       <div class="flex items-center gap-1.5 shrink-0 ml-2">
                         <div class="flex flex-col items-end gap-1">
-                          ${d.target > 1 ? `<span class="text-[10px] font-bold text-amber-400 tabular-nums whitespace-nowrap">${d.count}/${d.target} done</span>` : `<button data-reset-deed-streak="${d.id}" class="reset-deed-streak-btn text-[10px] font-semibold text-amber-400 hover:text-rose-300 whitespace-nowrap flex items-center gap-0.5 transition" title="Tap to reset this deed streak"><i data-lucide="flame" class="w-3 h-3"></i>${d.streak}d streak</button>`}
-                          <button data-deed-rule-id="${d.id}" class="deed-rule-pill flex items-center gap-1 text-[9px] font-semibold px-2 py-0.5 rounded-lg border transition ${eff === 'autofill' ? 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10' : 'border-rose-500/30 text-rose-400 bg-rose-500/10'}" title="Tap to toggle Auto Fill / Auto Miss">
-                            <i data-lucide="${eff === 'autofill' ? 'check-check' : 'x-circle'}" class="w-2.5 h-2.5"></i>
-                            ${eff === 'autofill' ? 'Auto Fill' : 'Auto Miss'}
+                          ${d.target > 1 ? `<span class="text-[10px] font-bold text-amber-400 tabular-nums whitespace-nowrap">${d.count}/${d.target}${d.streak > 0 ? ` • ${d.streak}d` : ' done'}</span>` : `${(d.streak || 0) > 0 ? `<button data-reset-deed-streak="${d.id}" class="reset-deed-streak-btn text-[10px] font-semibold text-amber-400 hover:text-rose-300 whitespace-nowrap flex items-center gap-0.5 transition" title="Tap to reset this deed streak"><i data-lucide="flame" class="w-3 h-3"></i>${d.streak}d streak</button>` : `<span class="text-[10px] muted-text whitespace-nowrap flex items-center gap-0.5"><i data-lucide="flame" class="w-3 h-3 opacity-50"></i>0d</span>`}`}
+                          <button data-deed-rule-id="${d.id}" class="deed-rule-pill flex items-center gap-1 text-[9px] font-semibold px-2 py-0.5 rounded-lg border transition ${d.rule === 'global' ? 'border-dashed border-sky-400/50 text-sky-400 bg-sky-500/10' : eff === 'autofill' ? 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10' : 'border-rose-500/30 text-rose-400 bg-rose-500/10'}" title="${d.rule === 'global' ? 'Follows Global Auto Rule' : 'Custom override for this deed'}">
+                            <i data-lucide="${d.rule === 'global' ? 'globe' : eff === 'autofill' ? 'check-check' : 'x-circle'}" class="w-2.5 h-2.5"></i>
+                            ${d.rule === 'global' ? 'Global' : eff === 'autofill' ? t('autoFill') : t('autoMiss')}
                           </button>
                         </div>
                         <button data-remove-deed="${d.id}" class="remove-deed-btn p-1.5 rounded-lg muted-text hover:text-rose-400 transition" title="Remove from daily tasks">
@@ -2233,7 +2648,7 @@
                   <p class="text-[10px] muted-text">${t('addDeedsSub')}</p>
                 </div>
                 ${state.deeds.length === 0 ? `
-                  <button id="open-deed-modal" class="text-xs font-bold text-amber-400 flex items-center gap-0.5 shrink-0">
+                  <button id="open-deed-modal" data-tour="track-deeds" class="text-xs font-bold text-amber-400 flex items-center gap-0.5 shrink-0">
                     <i data-lucide="plus" class="w-3.5 h-3.5"></i> Custom
                   </button>
                 ` : ''}
@@ -2245,7 +2660,7 @@
                       ${deedIconChip(p)}
                       <div class="min-w-0">
                         <p class="text-sm font-semibold truncate leading-snug">${p.title}</p>
-                        <p class="text-[11px] muted-text truncate mt-0.5">${p.note} • +${p.xp} XP</p>
+                        <p class="text-[11px] muted-text truncate mt-0.5">${escHtml(p.note)} • +${p.xp} XP</p>
                         ${p.source ? `<p class="text-[9.5px] font-medium text-emerald-500 truncate mt-0.5">${p.source}</p>` : ''}
                       </div>
                     </div>
@@ -2260,85 +2675,90 @@
             <!-- Tracking History View -->
             <div class="space-y-4">
               ${(() => {
-                const todayPrayersDone = state.prayers.filter(p => p.status === 'done' || p.status === 'late' || p.status === 'excused').length;
-                const histPrayersDone = state.history.reduce((s, h) => s + Object.values(h.prayers).filter(st => st === 'done' || st === 'auto_fill' || st === 'late').length, 0);
+                const todayPrayersDone = state.prayers.filter(p => p.status === 'done' || p.status === 'auto_fill' || p.status === 'late' || p.status === 'excused').length;
+                const histPrayersDone = state.history.reduce((s, h) => s + Object.values(h.prayers || {}).filter(st => st === 'done' || st === 'auto_fill' || st === 'late' || st === 'excused').length, 0);
                 const totalPrayersDone = todayPrayersDone + histPrayersDone;
                 const totalPrayersPossible = 5 + state.history.length * 5;
 
-                const todayDeedsDone = state.deeds.filter(d => d.status === 'done').length;
-                const histDeedsDone = state.history.reduce((s, h) => s + h.deedsDone, 0);
+                const todayDeedsDone = state.deeds.filter(d => d.status === 'done' || d.status === 'excused').length;
+                const histDeedsDone = state.history.reduce((s, h) => s + (Number(h.deedsDone) || 0), 0);
                 const totalDeedsDone = todayDeedsDone + histDeedsDone;
-                const totalDeedsPossible = state.deeds.length + state.history.reduce((s, h) => s + h.deedsTotal, 0);
+                const totalDeedsPossible = state.deeds.length + state.history.reduce((s, h) => s + (Number(h.deedsTotal) || 0), 0);
 
                 const todayQadaDone = Object.values(state.qadaLoggedToday).reduce((a, b) => a + b, 0);
-                const totalQadaDone = todayQadaDone + state.history.reduce((s, h) => s + h.qadaDone, 0);
+                const totalQadaDone = todayQadaDone + state.history.reduce((s, h) => s + (Number(h.qadaDone) || 0), 0);
                 const qadaRemaining = Object.values(state.qadaBacklog).reduce((a, b) => a + b, 0);
+                const totalDays = state.history.length + 1;
 
                 return `
                   <div class="hero-card rounded-3xl p-4 space-y-3">
                     <div class="flex items-center justify-between">
-                      <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Full Summary (${state.history.length + 1} Days)</span>
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">${t('fullSummary')} (${totalDays} ${totalDays === 1 ? t('daySingular') : t('dayPlural')})</span>
                       <span class="text-xs font-bold text-white">${state.xp.toLocaleString()} XP</span>
                     </div>
                     <div class="grid grid-cols-3 gap-2 text-center">
                       <div class="rounded-2xl py-2.5 px-1 bg-slate-900/55">
                         <p class="text-base font-extrabold text-emerald-400">${totalPrayersDone}/${totalPrayersPossible}</p>
-                        <p class="text-[10px] muted-text mt-0.5">Daily Prayers</p>
+                        <p class="text-[10px] text-slate-300 mt-0.5">${t('dailyPrayers')}</p>
                       </div>
                       <div class="rounded-2xl py-2.5 px-1 bg-slate-900/55">
                         <p class="text-base font-extrabold text-sky-400">${totalDeedsDone}/${totalDeedsPossible}</p>
-                        <p class="text-[10px] muted-text mt-0.5">Custom Deeds</p>
+                        <p class="text-[10px] text-slate-300 mt-0.5">${t('customDeeds')}</p>
                       </div>
                       <div class="rounded-2xl py-2.5 px-1 bg-slate-900/55">
                         <p class="text-base font-extrabold text-amber-400">${totalQadaDone}</p>
-                        <p class="text-[10px] muted-text mt-0.5">Qada Done</p>
+                        <p class="text-[10px] text-slate-300 mt-0.5">${t('qadaDone')}</p>
                       </div>
                     </div>
-                    <p class="text-[11px] text-slate-300 text-center">${qadaRemaining.toLocaleString()} Qada prayers remaining • Pace: ${state.qadaDailyPace}/day</p>
+                    <p class="text-[11px] text-slate-300 text-center">${qadaRemaining > 0 ? `${qadaRemaining.toLocaleString()} ${t('remaining')}${state.qadaDailyPace > 0 ? ` • ${state.qadaDailyPace}/d` : ` • ${t('noDailyPlan')}`}` : t('noQadaLeft')}</p>
                   </div>
                 `;
               })()}
               <div class="flex items-center justify-between px-1">
-                <p class="text-xs muted-text">Day-by-day breakdown of prayers, deeds, and Qada:</p>
-                ${state.history.length > 0 ? `<button id="clear-history-btn" type="button" class="flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30 hover:bg-rose-500/25 transition shrink-0"><i data-lucide="trash-2" class="w-3 h-3"></i> Clear History</button>` : ''}
+                <p class="text-xs muted-text">${t('histBreakdown')}</p>
+                ${state.history.length > 0 ? `<button id="clear-history-btn" type="button" class="flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30 hover:bg-rose-500/25 transition shrink-0"><i data-lucide="trash-2" class="w-3 h-3"></i> ${t('clearHistory')}</button>` : ''}
               </div>
               ${state.history.length === 0 ? `
                 <div class="surface-card rounded-2xl p-5 text-center space-y-1">
                   <i data-lucide="calendar-clock" class="w-6 h-6 muted-text mx-auto"></i>
-                  <p class="text-xs font-semibold">No past history yet</p>
-                  <p class="text-[11px] muted-text">Completed days will show up here starting tomorrow.</p>
+                  <p class="text-xs font-semibold">${t('noHistoryYet')}</p>
+                  <p class="text-[11px] muted-text">${t('noHistorySub')}</p>
                 </div>
               ` : state.history.map((h, idx) => `
                 <div class="surface-card rounded-2xl p-4">
                   <div class="flex items-center justify-between mb-3">
                     <span class="text-sm font-bold">${h.date}</span>
                     <div class="flex items-center gap-2">
-                      <span class="text-xs font-semibold text-amber-400">+${h.xp} XP</span>
+                      <span class="text-xs font-semibold text-amber-400">+${Number(h.xp) || 0} XP</span>
                       <button type="button" data-del-history="${idx}" class="del-history-btn p-1 rounded-lg muted-text hover:text-rose-400 hover:bg-rose-500/10 transition" title="Delete ${h.date}" aria-label="Delete ${h.date}"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                     </div>
                   </div>
                   <div class="grid grid-cols-5 gap-1.5 mb-2.5">
                     ${['fajr','dhuhr','asr','maghrib','isha'].map(id => {
-                      const st = h.prayers[id];
+                      const st = (h.prayers || {})[id];
                       const style = st === 'done'
                         ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
                         : st === 'auto_fill'
                         ? 'border-dashed border-emerald-400/60 text-emerald-300 bg-emerald-500/10'
                         : st === 'late'
                         ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
+                        : st === 'excused'
+                        ? 'bg-sky-500/15 text-sky-400 border-sky-500/30'
+                        : st === 'pending' || !st
+                        ? 'bg-slate-500/10 muted-text border-slate-500/20'
                         : 'border-dashed border-rose-400/60 text-rose-300 bg-rose-500/10';
-                      const icon = st === 'done' ? '✓' : st === 'auto_fill' ? '✓ᵃ' : st === 'late' ? '◷' : '×';
+                      const icon = st === 'done' ? '✓' : st === 'auto_fill' ? '✓<span class="text-[8px] font-bold align-top ml-px">a</span>' : st === 'late' ? '◷' : st === 'excused' ? '⏸' : (st === 'pending' || !st) ? '—' : '×';
                       return `
                         <div class="rounded-xl py-1.5 text-center border ${style}">
-                          <span class="block text-[9px] font-bold opacity-90 tracking-tight truncate">${PRAYER_LABELS[id]}</span>
+                          <span class="block text-[9px] font-bold opacity-90 tracking-tight truncate">${tPrayer(id)}</span>
                           <span class="block text-xs font-bold mt-0.5">${icon}</span>
                         </div>
                       `;
                     }).join('')}
                   </div>
                   <div class="flex items-center justify-between text-[11px] muted-text pt-1 border-t" style="border-color: var(--border-subtle);">
-                    <span>Deeds: ${h.deedsDone}/${h.deedsTotal}</span>
-                    <span>Qada made up: ${h.qadaDone}</span>
+                    <span>${t('deedsLbl')}: ${Number(h.deedsDone) || 0}/${Number(h.deedsTotal) || 0}</span>
+                    <span>${t('qadaMadeUp')}: ${Number(h.qadaDone) || 0}</span>
                   </div>
                 </div>
               `).join('')}
@@ -2368,7 +2788,12 @@
       const totalLeft = Object.values(state.qadaBacklog).reduce((a, b) => a + b, 0);
       const doneToday = Object.values(state.qadaLoggedToday).reduce((a, b) => a + b, 0);
       const dailyGoalSum = Math.max(0, state.qadaDailyPace);
-      const estDaysLeft = dailyGoalSum > 0 ? Math.ceil(totalLeft / dailyGoalSum) : 0;
+      const _qMaxDays = ['fajr','dhuhr','asr','maghrib','isha'].reduce((mx, id) => {
+        const l = state.qadaBacklog[id] || 0;
+        const t = state.qadaDailyTarget[id] || 0;
+        return (l > 0 && t > 0) ? Math.max(mx, Math.ceil(l / t)) : mx;
+      }, 0);
+      const estDaysLeft = _qMaxDays > 0 ? _qMaxDays : (dailyGoalSum > 0 ? Math.ceil(totalLeft / dailyGoalSum) : 0);
       const pctToday = dailyGoalSum > 0 ? Math.min(100, Math.round((doneToday / dailyGoalSum) * 100)) : 0;
       const estPerPrayer = calcEstimateDays();
       const goalDays = calcGoalDays();
@@ -2384,7 +2809,7 @@
 
       return `
         <div class="space-y-4">
-          ${totalLeft === 0 ? `
+          ${(totalLeft === 0 && (doneToday > 0 || state.history.some(h => (Number(h.qadaDone) || 0) > 0))) ? `
           <div class="rounded-2xl px-4 py-3 flex items-center gap-3 border border-amber-400/40" style="background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(16,185,129,0.12));">
             <div class="w-9 h-9 rounded-xl bg-amber-400/25 flex items-center justify-center shrink-0">
               <i data-lucide="trophy" class="w-5 h-5 text-amber-500"></i>
@@ -2427,12 +2852,12 @@
               </span>
               <span class="text-xs font-bold text-white">${doneToday} / ${dailyGoalSum}</span>
             </div>
-            <div class="h-2.5 rounded-full bg-slate-900 overflow-hidden mb-2">
+            <div class="h-2.5 rounded-full bg-black/35 overflow-hidden mb-2">
               <div class="h-full rounded-full transition-all duration-300 bg-emerald-400" style="width: ${pctToday}%;"></div>
             </div>
             <p class="text-[10px] text-slate-400 mb-2.5">${t('qadaTapHint')}</p>
             <div class="flex items-center justify-between text-xs">
-              <span class="text-slate-300">ETA: <strong>~${estDaysLeft.toLocaleString()} days</strong> at ${dailyGoalSum}/day</span>
+              <span class="text-slate-300">${totalLeft === 0 ? 'No missed prayers pending' : (dailyGoalSum > 0 ? `ETA: <strong>~${estDaysLeft.toLocaleString()} days</strong> at ${dailyGoalSum}/day` : 'Set a plan in Calculator')}</span>
               <button id="toggle-qada-autofill" data-tour="qada-autofill" class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide border transition ${state.qadaAutoRule === 'autofill' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40' : 'bg-slate-800 text-slate-300 border-slate-600'}">
                 Auto: ${state.qadaAutoRule === 'autofill' ? t('autoFill') : t('manual')}
               </button>
@@ -2462,12 +2887,12 @@
                   </div>
                   <div class="min-w-0">
                     <p class="text-xs font-bold leading-tight truncate">${t('missedFastsTitle')}</p>
-                    <p class="text-[10px] muted-text mt-0.5">${state.qadaFastsRemaining} ${t('left')} • ${state.qadaFastsDone || 0} ${t('madeUp')} • ~${state.fastWeeklyPace || 1}/wk</p>
+                    <p class="text-[10px] muted-text mt-0.5">${state.qadaFastsRemaining} ${t('left')} • ${state.qadaFastsDone || 0} ${t('madeUp')}${state.qadaFastsRemaining > 0 && state.fastWeeklyPace > 0 ? ` • ~${state.fastWeeklyPace}/wk` : ''}</p>
                   </div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button id="qada-fast-minus" type="button" class="w-7 h-7 rounded-lg surface-card-interactive text-xs font-bold flex items-center justify-center">−</button>
-                  <button id="qada-fast-plus" type="button" class="px-2.5 h-7 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-bold hover:bg-amber-300 transition">${t('plusFast')}</button>
+                  ${(state.qadaFastsDone || 0) > 0 ? '<button id="qada-fast-minus" type="button" class="w-7 h-7 rounded-lg surface-card-interactive text-xs font-bold flex items-center justify-center">−</button>' : ''}
+                  <button id="qada-fast-plus" type="button" ${state.qadaFastsRemaining > 0 ? '' : 'disabled'} class="px-2.5 h-7 rounded-lg text-[11px] font-bold transition ${state.qadaFastsRemaining > 0 ? 'bg-amber-400 text-slate-950 hover:bg-amber-300' : 'opacity-40 bg-slate-500/15 muted-text cursor-not-allowed'}">${t('plusFast')}</button>
                 </div>
               </div>
 
@@ -2499,7 +2924,7 @@
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
                     ${doneT > 0 ? `<button data-qada-minus="${id}" class="qada-minus w-7 h-7 rounded-lg surface-card-interactive text-xs font-bold">−</button>` : ''}
-                    <button data-qada-plus="${id}" class="qada-btn px-2.5 h-8 rounded-xl text-[11px] font-bold transition ${leftT === 0 ? 'opacity-40 bg-slate-800' : hit ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-400/20 text-amber-300 border border-amber-400/30'}">+1</button>
+                    <button data-qada-plus="${id}" ${leftT === 0 ? 'disabled' : ''} class="qada-btn px-2.5 h-8 rounded-xl text-[11px] font-bold transition ${leftT === 0 ? 'opacity-40 bg-slate-500/15 muted-text cursor-not-allowed' : hit ? 'bg-emerald-500/20 text-emerald-500' : 'bg-amber-400/20 text-amber-500 border border-amber-400/30'}">+1</button>
                   </div>
                 </div>
               `;
@@ -2508,11 +2933,11 @@
 
           <!-- Integrated Expandable Calculator -->
           ${state.qadaEditorOpen ? (() => {
-            const fcRam = Math.max(0, Number(state.fastCalcRamadans) || 0);
-            const fcDays = Math.max(0, Number(state.fastCalcDaysPer) || 0);
-            const fcExtra = Math.max(0, Number(state.fastCalcExtra) || 0);
+            const fcRam = Math.max(0, Math.floor(Number(state.fastCalcRamadans) || 0));
+            const fcDays = Math.max(0, Math.floor(Number(state.fastCalcDaysPer) || 0));
+            const fcExtra = Math.max(0, Math.floor(Number(state.fastCalcExtra) || 0));
             const fcEstTotal = fcRam * fcDays + fcExtra;
-            const fcGoalMonths = Math.max(1, Number(state.fastCalcGoalMonths) || 3);
+            const fcGoalMonths = Math.max(1, Math.floor(Number(state.fastCalcGoalMonths) || 3));
             const fcWeeks = Math.max(1, Math.round(fcGoalMonths * 4.33));
             const projectedLeft = state.fastCalcApplyMode === 'replace' ? fcEstTotal : (state.qadaFastsRemaining + fcEstTotal);
             const pacePerWeek = projectedLeft > 0 ? Math.max(1, Math.ceil(projectedLeft / fcWeeks)) : 0;
@@ -2601,40 +3026,40 @@
               ` : mode === 'prayers' ? `
               <div data-tour="qcalc-duration" class="flex items-center justify-between pt-2 border-t" style="border-color: var(--border-subtle);">
                 <h3 class="text-sm font-bold">1. How long did you miss?</h3>
-                <div class="flex rounded-lg p-0.5 bg-slate-900/70 border" style="border-color: var(--border-subtle);">
-                  <button data-qada-cal="solar" class="qada-cal-btn px-2 py-0.5 rounded-md text-[10px] font-semibold ${state.qadaCalMode === 'solar' ? 'bg-amber-400/20 text-amber-300' : 'muted-text'}">Solar</button>
-                  <button data-qada-cal="lunar" class="qada-cal-btn px-2 py-0.5 rounded-md text-[10px] font-semibold ${state.qadaCalMode === 'lunar' ? 'bg-amber-400/20 text-amber-300' : 'muted-text'}">Lunar</button>
+                <div class="flex rounded-lg p-0.5 border" style="background: rgba(148,163,184,0.12); border-color: var(--border-subtle);">
+                  <button data-qada-cal="solar" class="qada-cal-btn px-2 py-0.5 rounded-md text-[10px] font-semibold ${state.qadaCalMode === 'solar' ? 'bg-amber-400/25 text-amber-500' : 'muted-text'}">Solar</button>
+                  <button data-qada-cal="lunar" class="qada-cal-btn px-2 py-0.5 rounded-md text-[10px] font-semibold ${state.qadaCalMode === 'lunar' ? 'bg-amber-400/25 text-amber-500' : 'muted-text'}">Lunar</button>
                 </div>
               </div>
 
               <div class="grid grid-cols-3 gap-2">
                 <div>
                   <label class="text-[9px] uppercase font-semibold muted-text block mb-0.5">Years</label>
-                  <input id="qada-est-y" type="number" min="0" max="100" value="${state.qadaEstYears}" class="w-full rounded-xl py-1.5 text-sm font-bold text-center bg-slate-900/70 border text-white outline-none focus:border-amber-400" style="border-color: var(--border-subtle);" />
+                  <input id="qada-est-y" type="number" min="0" max="100" value="${state.qadaEstYears}" class="w-full rounded-xl py-1.5 text-sm font-bold text-center border outline-none focus:border-amber-400" style="background: rgba(148,163,184,0.12); color: var(--text-main); border-color: var(--border-subtle);" />
                 </div>
                 <div>
                   <label class="text-[9px] uppercase font-semibold muted-text block mb-0.5">Months</label>
-                  <input id="qada-est-m" type="number" min="0" max="1200" value="${state.qadaEstMonths}" class="w-full rounded-xl py-1.5 text-sm font-bold text-center bg-slate-900/70 border text-white outline-none focus:border-amber-400" style="border-color: var(--border-subtle);" />
+                  <input id="qada-est-m" type="number" min="0" max="1200" value="${state.qadaEstMonths}" class="w-full rounded-xl py-1.5 text-sm font-bold text-center border outline-none focus:border-amber-400" style="background: rgba(148,163,184,0.12); color: var(--text-main); border-color: var(--border-subtle);" />
                 </div>
                 <div>
                   <label class="text-[9px] uppercase font-semibold muted-text block mb-0.5">Days</label>
-                  <input id="qada-est-d" type="number" min="0" max="36500" value="${state.qadaEstDays}" class="w-full rounded-xl py-1.5 text-sm font-bold text-center bg-slate-900/70 border text-white outline-none focus:border-amber-400" style="border-color: var(--border-subtle);" />
+                  <input id="qada-est-d" type="number" min="0" max="36500" value="${state.qadaEstDays}" class="w-full rounded-xl py-1.5 text-sm font-bold text-center border outline-none focus:border-amber-400" style="background: rgba(148,163,184,0.12); color: var(--text-main); border-color: var(--border-subtle);" />
                 </div>
               </div>
 
               <div class="rounded-2xl p-3 border" style="background: var(--accent-soft); border-color: rgba(234,179,8,0.3);">
-                <p id="qada-missed-banner" class="text-xs font-bold text-amber-300">
+                <p id="qada-missed-banner" class="text-xs font-bold text-amber-500">
                   You missed ${estPerPrayer.toLocaleString()} ${estPerPrayer === 1 ? 'day' : 'days'} (${(estPerPrayer * 5).toLocaleString()} prayers total)
                 </p>
                 <div data-tour="qcalc-mode" class="grid grid-cols-2 gap-1.5 mt-2.5 mb-2">
-                  <button type="button" data-qada-apply-mode="replace" class="qada-apply-mode-btn py-1.5 rounded-lg text-[10px] font-bold border transition ${state.qadaApplyMode === 'replace' ? 'bg-amber-400 text-slate-950 border-amber-400' : 'bg-slate-900/50 muted-text border-transparent'}">
+                  <button type="button" data-qada-apply-mode="replace" class="qada-apply-mode-btn py-1.5 rounded-lg text-[10px] font-bold border transition ${state.qadaApplyMode === 'replace' ? 'bg-amber-400 text-slate-950 border-amber-400' : 'bg-slate-500/10 muted-text border-transparent'}">
                     Replace Remaining
                   </button>
-                  <button type="button" data-qada-apply-mode="add" class="qada-apply-mode-btn py-1.5 rounded-lg text-[10px] font-bold border transition ${state.qadaApplyMode === 'add' ? 'bg-amber-400 text-slate-950 border-amber-400' : 'bg-slate-900/50 muted-text border-transparent'}">
+                  <button type="button" data-qada-apply-mode="add" class="qada-apply-mode-btn py-1.5 rounded-lg text-[10px] font-bold border transition ${state.qadaApplyMode === 'add' ? 'bg-amber-400 text-slate-950 border-amber-400' : 'bg-slate-500/10 muted-text border-transparent'}">
                     Add to Current
                   </button>
                 </div>
-                <p class="text-[10px] text-slate-300">${state.qadaApplyMode === 'replace' ? 'Sets each prayer to this new count (past Qadas stay safe).' : 'Adds this new count on top of your current remaining prayers.'}</p>
+                <p class="text-[10px] muted-text">${state.qadaApplyMode === 'replace' ? 'Sets each prayer to this new count (past Qadas stay safe).' : 'Adds this new count on top of your current remaining prayers.'}</p>
                 <button id="qada-fill-all-btn" class="w-full mt-2 py-2 rounded-xl text-xs font-bold bg-amber-400 text-slate-950 hover:bg-amber-300 transition">
                   ${state.qadaApplyMode === 'replace' ? `Set all 5 to ${estPerPrayer.toLocaleString()} each` : `Add ${estPerPrayer.toLocaleString()} prayers to each`}
                 </button>
@@ -2647,9 +3072,9 @@
                   <span class="text-[11px] font-bold text-amber-400">Sum: ${totalLeft.toLocaleString()}</span>
                 </div>
                 ${['fajr','dhuhr','asr','maghrib','isha'].map(id => `
-                  <div class="flex items-center justify-between bg-slate-900/40 rounded-xl px-3 py-1.5">
-                    <span class="text-xs font-semibold capitalize">${id}</span>
-                    <input data-qada-direct="${id}" type="number" min="0" max="50000" value="${state.qadaBacklog[id]}" class="qada-direct-inp w-24 rounded-lg px-2 py-1 text-sm font-bold text-center bg-slate-950/70 border text-white outline-none focus:border-amber-400 tabular-nums" style="border-color: var(--border-subtle);" />
+                  <div class="flex items-center justify-between rounded-xl px-3 py-1.5" style="background: rgba(148,163,184,0.10);">
+                    <span class="text-xs font-semibold">${tPrayer(id)}</span>
+                    <input data-qada-direct="${id}" type="number" min="0" max="50000" value="${state.qadaBacklog[id]}" class="qada-direct-inp w-24 rounded-lg px-2 py-1 text-sm font-bold text-center border outline-none focus:border-amber-400 tabular-nums" style="background: rgba(148,163,184,0.14); color: var(--text-main); border-color: var(--border-subtle);" />
                   </div>
                 `).join('')}
               </div>
@@ -2660,27 +3085,27 @@
                 <div class="grid grid-cols-3 gap-2">
                   <div>
                     <label class="text-[9px] uppercase font-semibold muted-text block mb-0.5">Years</label>
-                    <input id="qada-goal-y" type="number" min="0" max="50" value="${state.qadaGoalYears}" class="w-full rounded-xl py-1.5 text-sm font-bold text-center bg-slate-900/70 border text-white outline-none focus:border-emerald-400" style="border-color: var(--border-subtle);" />
+                    <input id="qada-goal-y" type="number" min="0" max="50" value="${state.qadaGoalYears}" class="w-full rounded-xl py-1.5 text-sm font-bold text-center border outline-none focus:border-emerald-400" style="background: rgba(148,163,184,0.12); color: var(--text-main); border-color: var(--border-subtle);" />
                   </div>
                   <div>
                     <label class="text-[9px] uppercase font-semibold muted-text block mb-0.5">Months</label>
-                    <input id="qada-goal-m" type="number" min="0" max="600" value="${state.qadaGoalMonths}" class="w-full rounded-xl py-1.5 text-sm font-bold text-center bg-slate-900/70 border text-white outline-none focus:border-emerald-400" style="border-color: var(--border-subtle);" />
+                    <input id="qada-goal-m" type="number" min="0" max="600" value="${state.qadaGoalMonths}" class="w-full rounded-xl py-1.5 text-sm font-bold text-center border outline-none focus:border-emerald-400" style="background: rgba(148,163,184,0.12); color: var(--text-main); border-color: var(--border-subtle);" />
                   </div>
                   <div>
                     <label class="text-[9px] uppercase font-semibold muted-text block mb-0.5">Days</label>
-                    <input id="qada-goal-d" type="number" min="0" max="18250" value="${state.qadaGoalDays}" class="w-full rounded-xl py-1.5 text-sm font-bold text-center bg-slate-900/70 border text-white outline-none focus:border-emerald-400" style="border-color: var(--border-subtle);" />
+                    <input id="qada-goal-d" type="number" min="0" max="18250" value="${state.qadaGoalDays}" class="w-full rounded-xl py-1.5 text-sm font-bold text-center border outline-none focus:border-emerald-400" style="background: rgba(148,163,184,0.12); color: var(--text-main); border-color: var(--border-subtle);" />
                   </div>
                 </div>
                 <div class="rounded-2xl p-3 border" style="background: var(--emerald-soft); border-color: rgba(16,185,129,0.3);">
                   <div class="flex justify-between items-center text-xs mb-1.5">
-                    <span class="font-bold text-emerald-300">Calculated Daily Plan</span>
-                    <span class="font-extrabold text-white">${previewSum} / day</span>
+                    <span class="font-bold text-emerald-500">Calculated Daily Plan</span>
+                    <span class="font-extrabold" style="color: var(--text-main);">${previewSum} / day</span>
                   </div>
                   <div class="grid grid-cols-5 gap-1 text-center text-[10px]">
                     ${['fajr','dhuhr','asr','maghrib','isha'].map(id => `
-                      <div class="rounded-lg py-1 bg-slate-950/40">
-                        <span class="block font-bold muted-text text-[9px] tracking-tight truncate">${PRAYER_LABELS[id]}</span>
-                        <span class="font-bold text-emerald-300">${previewTargets[id]}/d</span>
+                      <div class="rounded-lg py-1" style="background: rgba(148,163,184,0.12);">
+                        <span class="block font-bold muted-text text-[9px] tracking-tight truncate">${tPrayer(id)}</span>
+                        <span class="font-bold text-emerald-500">${previewTargets[id]}/d</span>
                       </div>
                     `).join('')}
                   </div>
@@ -2716,7 +3141,7 @@
                 <span>${state.xp.toLocaleString()} ${t('xpTotal')}</span>
                 <span>${next ? `${next.minXP.toLocaleString()} XP → ${next.name}` : 'Max Rank'}</span>
               </div>
-              <div class="h-2.5 rounded-full bg-slate-900 overflow-hidden">
+              <div class="h-2.5 rounded-full bg-black/35 overflow-hidden">
                 <div class="h-full rounded-full transition-all duration-300" style="width: ${progress}%; background: linear-gradient(90deg, #eab308, #10b981);"></div>
               </div>
               <p class="text-[11px] text-slate-400 mt-2">${t('comboBoost')}: <strong class="text-amber-400">${multiplier}x</strong> • ${t('privateMetric')}</p>
@@ -2728,13 +3153,13 @@
               <i data-lucide="flame" class="w-4 h-4 text-amber-400 mb-1"></i>
               <p class="text-lg font-extrabold">${state.streakSalah}d</p>
               <p class="text-[10px] muted-text">${t('salahStreak')}</p>
-              <button data-reset-streak="salah" class="reset-streak-trigger mt-1 text-[10px] font-semibold text-rose-400/90 hover:text-rose-300 underline">${t('reset')}</button>
+              ${state.streakSalah > 0 ? `<button data-reset-streak="salah" class="reset-streak-trigger mt-1 text-[10px] font-semibold text-rose-400/90 hover:text-rose-300 underline">${t('reset')}</button>` : ''}
             </div>
             <div class="surface-card rounded-2xl p-3 text-center flex flex-col items-center">
               <i data-lucide="book-open" class="w-4 h-4 text-emerald-400 mb-1"></i>
               <p class="text-lg font-extrabold">${state.streakDeed}d</p>
               <p class="text-[10px] muted-text">${t('deedStreak')}</p>
-              <button data-reset-streak="deed" class="reset-streak-trigger mt-1 text-[10px] font-semibold text-rose-400/90 hover:text-rose-300 underline">Reset</button>
+              ${state.streakDeed > 0 ? `<button data-reset-streak="deed" class="reset-streak-trigger mt-1 text-[10px] font-semibold text-rose-400/90 hover:text-rose-300 underline">${t('reset')}</button>` : ''}
             </div>
             <button type="button" data-info="grace" class="info-btn surface-card surface-card-interactive rounded-2xl p-3 text-center relative w-full transition">
               <span class="absolute top-1.5 right-1.5 muted-text"><i data-lucide="info" class="w-3 h-3"></i></span>
@@ -2750,14 +3175,21 @@
               <span class="text-xs font-semibold text-emerald-400">${state.weekTrend[6].pct}% ${t('todayPct')}</span>
             </div>
             <div class="flex items-center justify-between">
-              ${state.weekTrend.map(w => `
+              ${(() => {
+                const letters = ['S','M','T','W','T','F','S'];
+                const todayDow = new Date().getDay();
+                return state.weekTrend.map((w, idx) => {
+                  const isToday = idx === state.weekTrend.length - 1;
+                  const lbl = letters[(todayDow - (state.weekTrend.length - 1 - idx) + 7) % 7];
+                  return `
                 <div class="flex flex-col items-center gap-1.5">
-                  <div class="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold ${w.today ? 'ring-2 ring-amber-400' : ''}" style="background: ${w.pct === 100 ? 'var(--emerald-soft)' : w.pct >= 60 ? 'var(--accent-soft)' : 'rgba(148,163,184,0.1)'}; color: ${w.pct === 100 ? 'var(--emerald)' : w.pct >= 60 ? 'var(--accent)' : 'var(--text-muted)'};">
-                    ${w.day}
+                  <div class="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold ${isToday ? 'ring-2 ring-amber-400' : ''}" style="background: ${w.pct === 100 ? 'var(--emerald-soft)' : w.pct >= 60 ? 'var(--accent-soft)' : 'rgba(148,163,184,0.1)'}; color: ${w.pct === 100 ? 'var(--emerald)' : w.pct >= 60 ? 'var(--accent)' : 'var(--text-muted)'};">
+                    ${lbl}
                   </div>
                   <span class="text-[9px] muted-text tabular-nums">${w.pct}%</span>
-                </div>
-              `).join('')}
+                </div>`;
+                }).join('');
+              })()}
             </div>
           </div>
 
@@ -2773,12 +3205,12 @@
                       <div>
                         <p class="text-xs font-bold flex items-center gap-1.5">
                           <span>Lvl ${r.level} • ${r.name}</span>
-                          ${r.level === current.level ? `<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-600 font-bold">${t('you')}</span>` : ''}
+                          ${r.level === current.level ? `<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-500 font-bold">${t('you')}</span>` : ''}
                         </p>
                         <p class="text-[10px] muted-text mt-0.5">${r.perk}</p>
                       </div>
                     </div>
-                    <span class="text-[11px] font-bold tabular-nums ${unlocked ? 'text-emerald-600' : 'muted-text'}">${r.minXP.toLocaleString()} XP</span>
+                    <span class="text-[11px] font-bold tabular-nums ${unlocked ? 'text-emerald-500' : 'muted-text'}">${r.minXP.toLocaleString()} XP</span>
                   </div>
                 `;
               }).join('')}
@@ -2798,11 +3230,11 @@
             <h3 class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider muted-text">${t('timeFormat')} <button type="button" data-info="time_format" class="info-btn p-0.5 rounded-full hover:text-amber-400 transition" aria-label="Info"><i data-lucide="info" class="w-3.5 h-3.5"></i></button></h3>
             <div class="grid grid-cols-2 gap-2">
               <button type="button" data-set-time-fmt="12h" class="set-time-fmt-btn rounded-2xl p-3 text-left border transition ${state.timeFormat !== '24h' ? 'border-amber-400 bg-amber-400/15' : 'border-transparent bg-slate-500/10'}">
-                <p class="text-xs font-bold ${state.timeFormat !== '24h' ? 'text-amber-600' : ''}">12-hour</p>
+                <p class="text-xs font-bold ${state.timeFormat !== '24h' ? 'text-amber-500' : ''}">12-hour</p>
                 <p class="text-[10px] muted-text mt-0.5 tabular-nums">5:17 AM · 3:42 PM</p>
               </button>
               <button type="button" data-set-time-fmt="24h" class="set-time-fmt-btn rounded-2xl p-3 text-left border transition ${state.timeFormat === '24h' ? 'border-amber-400 bg-amber-400/15' : 'border-transparent bg-slate-500/10'}">
-                <p class="text-xs font-bold ${state.timeFormat === '24h' ? 'text-amber-600' : ''}">24-hour</p>
+                <p class="text-xs font-bold ${state.timeFormat === '24h' ? 'text-amber-500' : ''}">24-hour</p>
                 <p class="text-[10px] muted-text mt-0.5 tabular-nums">05:17 · 15:42</p>
               </button>
             </div>
@@ -2819,8 +3251,8 @@
                   ? `<img src="${fbUser.photoURL}" alt="" class="w-10 h-10 rounded-full object-cover border border-amber-400/40" />`
                   : `<div class="w-10 h-10 rounded-full bg-amber-400/20 flex items-center justify-center text-amber-500 font-bold text-sm">${(fbUser.displayName || fbUser.email || 'M')[0].toUpperCase()}</div>`}
                 <div class="min-w-0 flex-1">
-                  <p class="text-xs font-bold truncate">${fbUser.displayName || 'Google Account'}</p>
-                  <p class="text-[10px] muted-text truncate">${fbUser.email || ''}</p>
+                  <p class="text-xs font-bold truncate">${escHtml(fbUser.displayName || 'Meezan Account')}</p>
+                  <p class="text-[10px] muted-text truncate">${escHtml(fbUser.email || '')}</p>
                   ${fbLastSynced ? `<p class="text-[10px] text-emerald-500 mt-0.5">Last synced ${fbLastSynced}</p>` : ''}
                 </div>
               </div>
@@ -2842,7 +3274,7 @@
                 <i data-lucide="cloud" class="w-3.5 h-3.5"></i>
                 Continue with Google (Web browser)
               </button>
-              <p id="fb-status-msg" class="text-[10px] text-rose-400 ${fbStatusMsg ? '' : 'hidden'}">${fbStatusMsg || ''}</p>
+              <p id="fb-status-msg" class="text-[10px] text-rose-400 ${fbStatusMsg ? '' : 'hidden'}">${escHtml(fbStatusMsg || '')}</p>
               ${!isFirebaseConfigured() ? `
                 <details class="pt-1">
                   <summary class="text-[11px] font-semibold text-amber-500 cursor-pointer">Firebase Setup (paste web config)</summary>
@@ -2851,9 +3283,9 @@
                     <button id="fb-save-config-btn" type="button" class="w-full py-1.5 rounded-xl bg-slate-500/15 text-xs font-semibold">Save Firebase Config</button>
                   </div>
                 </details>
-              ` : `
-                <button id="fb-clear-config-btn" type="button" class="text-[10px] muted-text underline">Reset Firebase config</button>
-              `}
+              ` : ((() => { try { return localStorage.getItem(FIREBASE_CFG_KEY); } catch (e) { return null; } })() ? `
+                <button id="fb-clear-config-btn" type="button" class="text-[10px] muted-text underline">Reset custom Firebase config</button>
+              ` : '')}
             `}
           </div>
 
@@ -2883,7 +3315,7 @@
             <div class="flex items-center justify-between">
               <h3 class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider muted-text">Alarm &amp; Ringtone <button type="button" data-info="alarm_tones" class="info-btn p-0.5 rounded-full hover:text-amber-400 transition" aria-label="Info"><i data-lucide="info" class="w-3.5 h-3.5"></i></button></h3>
               <div class="flex items-center gap-1.5">
-                <button id="preview-tone-btn" type="button" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-600 flex items-center gap-1 hover:bg-amber-400/30 transition">
+                <button id="preview-tone-btn" type="button" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-500 flex items-center gap-1 hover:bg-amber-400/30 transition">
                   <i data-lucide="volume-2" class="w-3 h-3"></i> Preview
                 </button>
                 <button id="test-alarm-btn" type="button" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center gap-1 hover:bg-emerald-500/30 transition">
@@ -2913,7 +3345,7 @@
             <div class="grid grid-cols-2 gap-2">
               ${['none','menstruation','travel','illness'].map(m => `
                 <button data-pause="${m}" class="pause-btn rounded-xl py-2 px-3 text-xs font-semibold capitalize border transition ${state.pauseMode === m ? 'border-sky-500 bg-sky-500/15 text-sky-600' : 'border-transparent bg-slate-500/10 muted-text'}">
-                  ${m === 'none' ? t('activeNormal') : m}
+                  ${m === 'none' ? t('activeNormal') : state.lang === 'bn' ? (m === 'menstruation' ? 'মাসিক' : m === 'travel' ? 'সফর' : 'অসুস্থতা') : state.lang === 'ar' ? (m === 'menstruation' ? 'الحيض' : m === 'travel' ? 'سفر' : 'مرض') : m}
                 </button>
               `).join('')}
             </div>
@@ -2923,8 +3355,8 @@
             <h3 class="text-xs font-bold uppercase tracking-wider muted-text">${t('appearance')}</h3>
             <div class="grid grid-cols-3 gap-2">
               ${[{ id: 'light', label: t('light') }, { id: 'dark', label: t('night') }, { id: 'dawn', label: t('dawn') }].map(t => `
-                <button data-theme="${t.id}" class="theme-btn rounded-xl py-2 px-2 text-xs font-semibold border transition ${state.theme === t.id ? 'border-amber-400 bg-amber-400/15 text-amber-400' : 'border-transparent bg-slate-800/40 muted-text'}">
-                  ${t.label}
+                <button data-theme="${t.id}" class="theme-btn rounded-xl py-2 px-2 text-xs font-semibold border transition ${state.theme === t.id ? 'border-amber-400 bg-amber-400/15 text-amber-500' : 'border-transparent bg-slate-500/10 muted-text'}">
+                  ${t.label}${t.id === 'dawn' && state.xp < 750 ? ' <i data-lucide="lock" class="w-3 h-3 inline -mt-0.5 ml-0.5 opacity-70"></i>' : ''}
                 </button>
               `).join('')}
             </div>
@@ -2946,18 +3378,18 @@
             <div class="flex items-center justify-between text-xs gap-2">
               <span class="muted-text shrink-0">${t('method')}</span>
               <select id="calc-method-select" class="rounded-lg px-2 py-1 text-[11px] font-semibold bg-slate-500/15 outline-none max-w-[60%]" style="color: var(--text-main);">
-                ${['Karachi (Hanafi)', 'Muslim World League', 'ISNA', 'Umm al-Qura', 'Egyptian'].map(m => `<option value="${m}" ${state.calcMethod === m ? 'selected' : ''}>${m}</option>`).join('')}
+                ${['Karachi (Hanafi)', 'Muslim World League', 'ISNA', 'Umm al-Qura', 'Egyptian'].map(m => `<option value="${m}" style="background:var(--bg-card);color:var(--text-main);" ${state.calcMethod === m ? 'selected' : ''}>${m}</option>`).join('')}
               </select>
             </div>
             <div class="flex items-center justify-between text-xs gap-2">
               <span class="muted-text shrink-0">${t('highLat')}</span>
               <select id="high-lat-select" class="rounded-lg px-2 py-1 text-[11px] font-semibold bg-slate-500/15 outline-none" style="color: var(--text-main);">
-                ${['Middle of Night', '1/7th of Night', 'Angle-Based'].map(r => `<option value="${r}" ${state.highLatRule === r ? 'selected' : ''}>${r}</option>`).join('')}
+                ${['Middle of Night', '1/7th of Night', 'Angle-Based'].map(r => `<option value="${r}" style="background:var(--bg-card);color:var(--text-main);" ${state.highLatRule === r ? 'selected' : ''}>${r}</option>`).join('')}
               </select>
             </div>
             <div class="flex items-center justify-between text-xs">
               <span class="muted-text">${t('asrMadhab')}</span>
-              <button id="toggle-madhab" class="font-semibold px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-600">${state.madhab}</button>
+              <button id="toggle-madhab" class="font-semibold px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-500">${state.madhab}</button>
             </div>
             ${state.permanentDefaultLocation ? `
             <div class="flex items-center justify-between text-xs gap-2">
@@ -2986,34 +3418,22 @@
           <div class="surface-card rounded-3xl p-4 space-y-2.5">
             <h3 class="text-xs font-bold uppercase tracking-wider muted-text">${t('widgetPreview')}</h3>
             ${(() => {
+              if (typeof computePrayerTimesForState === 'function') computePrayerTimesForState();
               const now = new Date();
-              const nowMins = now.getHours() * 60 + now.getMinutes();
-              const toMins = (str) => {
-                const m = String(str || '').trim().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
-                if (!m) return 0;
-                let hh = parseInt(m[1], 10);
-                const mm = parseInt(m[2], 10);
-                const mer = m[3] ? m[3].toUpperCase() : null;
-                if (mer === 'PM' && hh !== 12) hh += 12;
-                if (mer === 'AM' && hh === 12) hh = 0;
-                return hh * 60 + mm;
-              };
+              const cityObj = CITIES[state.locationKey];
+              const tzOff = state.gpsLive
+                ? (typeof state.gpsTzOffset === 'number' ? state.gpsTzOffset : -(now.getTimezoneOffset() / 60))
+                : (cityObj ? cityObj.tzOffset : -(now.getTimezoneOffset() / 60));
+              const cityNow = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + tzOff * 3600000);
               const shortTime = (str) => String(str || '').replace(/\s*(AM|PM)$/i, '');
               const pList = state.prayers || [];
-              let nextP = pList[0] || { id: 'fajr', name: 'Fajr', time: '5:18 AM' };
-              let diff = 0;
-              let found = false;
-              for (const p of pList) {
-                const pm = toMins(p.time);
-                if (pm > nowMins) { nextP = p; diff = pm - nowMins; found = true; break; }
-              }
-              if (!found && pList[0]) {
-                nextP = pList[0];
-                diff = (1440 - nowMins) + toMins(pList[0].time);
-              }
+              const nextInfo = (typeof getNextPrayerInfo === 'function') ? getNextPrayerInfo() : { nextP: pList[0], minsLeft: 60 };
+              const nextP = nextInfo.nextP || pList[0] || { id: 'fajr', name: 'Fajr', time: '5:18 AM' };
+              const diff = Math.max(1, Math.round(nextInfo.minsLeft || 0));
               const dH = Math.floor(diff / 60), dM = diff % 60;
-              const cd = dH > 0 ? 'in ' + dH + 'h ' + dM + 'm' : 'in ' + dM + 'm';
-              const dateStr = now.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).toUpperCase();
+              const cd = dH > 0 ? (dM > 0 ? 'in ' + dH + 'h ' + dM + 'm' : 'in ' + dH + 'h') : 'in ' + dM + 'm';
+              const wLoc = state.lang === 'bn' ? 'bn-BD' : state.lang === 'ar' ? 'ar-SA' : 'en-GB';
+              const dateStr = cityNow.toLocaleDateString(wLoc, { weekday: 'short', day: 'numeric', month: 'short' }).toUpperCase();
               const letters = ['F','D','A','M','I'];
               const strip = pList.slice(0, 5).map((p, i) => letters[i] + ' ' + shortTime(p.time)).join('  •  ');
               return `
@@ -3059,71 +3479,138 @@
       `;
     }
 
-    function updateCompassDomOnly() {
+    let compassDisplayHeading = 0;
+    let compassRafId = null;
+    let compassWasAligned = false;
+    let compassHasFirstReading = false;
+
+    function triggerQiblaVibrate() {
+      try {
+        const cap = window.Capacitor;
+        if (cap && cap.Plugins && cap.Plugins.Haptics && typeof cap.Plugins.Haptics.notification === 'function') {
+          cap.Plugins.Haptics.notification({ type: 'SUCCESS' }).catch(() => {});
+          return;
+        }
+      } catch (e) {}
+      try {
+        if (navigator && typeof navigator.vibrate === 'function') {
+          navigator.vibrate([45, 35, 45]);
+        }
+      } catch (e) {}
+    }
+
+    function applyCompassFrame(headingDeg) {
       const dial = document.getElementById('qibla-dial');
+      const shell = document.getElementById('qibla-dial-shell');
+      const ringOuter = document.getElementById('qibla-ring-outer');
       const needleWrap = document.getElementById('qibla-needle-wrap');
-      const kaabaBadge = document.getElementById('qibla-kaaba-badge');
-      const needleLine = document.getElementById('qibla-needle-line');
+      const kaabaHalo = document.getElementById('qibla-kaaba-halo');
+      const ptr = document.getElementById('qibla-pointer');
       const val = document.getElementById('heading-val');
       const hint = document.getElementById('qibla-turn-hint');
-      const ptr = document.getElementById('qibla-pointer');
-      const dot = document.getElementById('qibla-center-dot');
       const badge = document.getElementById('qibla-modal-badge');
       const sub = document.getElementById('qibla-modal-subtitle');
-      const sensorBtn = document.getElementById('enable-compass-btn');
+      const cityPill = document.getElementById('qibla-city-pill');
       if (!dial) return;
+
       const qibla = computeQiblaBearing(state.lat, state.lon);
       const distKm = Math.round(computeDistanceKm(state.lat, state.lon));
-      const rel = ((qibla - state.heading) % 360 + 360) % 360;
-      const aligned = Math.min(rel, 360 - rel) <= 6;
-      dial.style.transform = `rotate(${-state.heading}deg)`;
-      if (needleWrap) needleWrap.style.transform = `rotate(${qibla}deg)`;
-      dial.style.borderColor = aligned ? 'var(--emerald)' : 'var(--border-subtle)';
-      dial.style.background = aligned
-        ? 'radial-gradient(circle, rgba(16,185,129,0.18) 0%, transparent 72%)'
-        : 'radial-gradient(circle, rgba(217,119,6,0.11) 0%, transparent 72%)';
-      if (kaabaBadge) {
-        kaabaBadge.classList.toggle('bg-emerald-400', aligned);
-        kaabaBadge.classList.toggle('bg-amber-400', !aligned);
+      const normH = ((headingDeg % 360) + 360) % 360;
+      const rel = ((qibla - normH) % 360 + 360) % 360;
+      const diff = Math.min(rel, 360 - rel);
+      // Hysteresis: enter aligned <= 5 deg, leave > 9 deg (prevents jitter buzz)
+      const aligned = compassWasAligned ? (diff <= 9) : (diff <= 5);
+      if (aligned && !compassWasAligned) {
+        triggerQiblaVibrate();
       }
-      if (needleLine) {
-        needleLine.classList.toggle('bg-emerald-400', aligned);
-        needleLine.classList.toggle('bg-amber-400', !aligned);
+      compassWasAligned = aligned;
+
+      dial.style.transform = `rotate(${-headingDeg}deg)`;
+      if (needleWrap) needleWrap.setAttribute('transform', `rotate(${qibla} 140 140)`);
+      if (ringOuter) ringOuter.setAttribute('fill', aligned ? '#10b981' : 'url(#mzBezelGold)');
+      if (kaabaHalo) kaabaHalo.setAttribute('fill', aligned ? 'rgba(16,185,129,0.34)' : 'rgba(251,191,36,0.16)');
+      if (shell) {
+        shell.style.boxShadow = aligned
+          ? '0 0 0 8px rgba(16,185,129,0.22), 0 0 58px rgba(16,185,129,0.46), 0 26px 65px rgba(0,0,0,0.52)'
+          : '0 26px 65px rgba(0,0,0,0.52), 0 0 40px rgba(217,164,65,0.12)';
       }
-      if (ptr) ptr.style.borderBottomColor = aligned ? 'var(--emerald)' : 'var(--text-main)';
-      if (dot) dot.style.background = aligned ? 'var(--emerald)' : 'var(--accent)';
+      if (ptr) {
+        ptr.setAttribute('fill', aligned ? '#34d399' : 'url(#mzPointerGold)');
+        ptr.style.filter = aligned ? 'drop-shadow(0 0 12px rgba(52,211,153,0.6))' : 'none';
+      }
+      if (cityPill) cityPill.textContent = state.locationName || 'My Location';
       if (badge) { badge.textContent = t('aligned'); badge.classList.toggle('hidden', !aligned); }
-      if (sub) sub.textContent = `${state.locationName} • ${Math.round(qibla)}° ${compassLabel(qibla)} • ${distKm.toLocaleString()} ${t('kmToKaaba')}`;
-      if (val) val.textContent = `${Math.round(state.heading)}°`;
-      if (sensorBtn) {
-        sensorBtn.textContent = state.compassLive ? 'Sensor On' : 'Use Sensor';
-        sensorBtn.classList.toggle('text-emerald-400', state.compassLive);
-        sensorBtn.classList.toggle('border-emerald-400/40', state.compassLive);
-        sensorBtn.classList.toggle('text-amber-400', !state.compassLive);
-      }
+      if (sub) sub.textContent = `${Math.round(qibla)}° ${compassLabel(qibla)} • ${distKm.toLocaleString()} ${t('kmToKaaba')}`;
+      if (val) val.textContent = `${Math.round(normH)}°`;
       if (hint) {
-        hint.textContent = aligned
-          ? 'Aligned! Facing Qibla ✓'
-          : rel <= 180 ? `Turn right ${Math.round(rel)}°` : `Turn left ${Math.round(360 - rel)}°`;
-        hint.style.color = aligned ? 'var(--emerald)' : 'var(--text-muted)';
-        hint.style.fontWeight = aligned ? '700' : '500';
+        if (aligned) {
+          hint.innerHTML = state.lang === 'bn'
+            ? '<strong class="font-bold text-emerald-300">সঠিক দিক! কিবলামুখী</strong>'
+            : state.lang === 'ar'
+              ? '<strong class="font-bold text-emerald-300">أنت باتجاه القبلة</strong>'
+              : '<strong class="font-bold text-emerald-300">Facing Qibla</strong>';
+        } else if (rel <= 180) {
+          hint.innerHTML = state.lang === 'bn'
+            ? 'ডান দিকে <strong class="font-bold text-white">ঘুরুন</strong>'
+            : state.lang === 'ar'
+              ? 'أدر إلى <strong class="font-bold text-white">اليمين</strong>'
+              : 'Turn to your <strong class="font-bold text-amber-300">right</strong>';
+        } else {
+          hint.innerHTML = state.lang === 'bn'
+            ? 'বাম দিকে <strong class="font-bold text-white">ঘুরুন</strong>'
+            : state.lang === 'ar'
+              ? 'أدر إلى <strong class="font-bold text-white">اليسار</strong>'
+              : 'Turn to your <strong class="font-bold text-amber-300">left</strong>';
+        }
+      }
+    }
+
+    function stepCompassAnimation() {
+      const target = ((state.heading % 360) + 360) % 360;
+      const curNorm = ((compassDisplayHeading % 360) + 360) % 360;
+      const delta = ((target - curNorm + 540) % 360) - 180;
+      if (Math.abs(delta) < 0.08) {
+        compassDisplayHeading += delta;
+        applyCompassFrame(compassDisplayHeading);
+        compassRafId = null;
+        return;
+      }
+      compassDisplayHeading += delta * 0.22;
+      applyCompassFrame(compassDisplayHeading);
+      compassRafId = requestAnimationFrame(stepCompassAnimation);
+    }
+
+    function updateCompassDomOnly(instant = false) {
+      if (instant) {
+        if (compassRafId) { cancelAnimationFrame(compassRafId); compassRafId = null; }
+        compassDisplayHeading = ((state.heading % 360) + 360) % 360;
+        applyCompassFrame(compassDisplayHeading);
+        return;
+      }
+      if (!compassRafId) {
+        compassRafId = requestAnimationFrame(stepCompassAnimation);
       }
     }
 
     let compassGotAbsolute = false;
+    let compassFallbackTimer = null;
     function openQiblaModal() {
+      compassWasAligned = false;
       const slider = document.getElementById('heading-slider');
       if (slider) slider.value = Math.round(state.heading);
-      updateCompassDomOnly();
+      updateCompassDomOnly(true);
       document.getElementById('qibla-modal').classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
-      // Auto-start real compass sensor on Android / browsers without permission prompt
-      if (!state.compassLive && typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission !== 'function') {
+      // Always start sensor immediately when opening the compass; stops when closed
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        DeviceOrientationEvent.requestPermission().then(res => {
+          if (res === 'granted') startCompassListening(true);
+        }).catch(() => {});
+      } else {
         startCompassListening(true);
       }
     }
 
-    let compassHasFirstReading = false;
     function getScreenOrientationAngle() {
       if (typeof screen !== 'undefined' && screen.orientation && typeof screen.orientation.angle === 'number') {
         return screen.orientation.angle;
@@ -3145,10 +3632,9 @@
         const hasWebkit = typeof e.webkitCompassHeading === 'number' && !Number.isNaN(e.webkitCompassHeading);
         const isAbs = hasWebkit || e.type === 'deviceorientationabsolute' || e.absolute === true;
 
-        // On Android Chrome, ignore non-absolute relative readings completely
-        if (supportsAbs && !isAbs) return;
-        if (isAbs) compassGotAbsolute = true;
+        // Ignore relative readings once absolute compass data is arriving
         if (compassGotAbsolute && !isAbs) return;
+        if (isAbs) compassGotAbsolute = true;
 
         let rawHeading = null;
         if (hasWebkit) {
@@ -3172,14 +3658,21 @@
           compassHasFirstReading = true;
         }
 
+        const isFirst = !compassHasFirstReading;
         state.heading = nextHeading;
         const slider = document.getElementById('heading-slider');
         if (slider) slider.value = Math.round(nextHeading);
-        updateCompassDomOnly();
+        updateCompassDomOnly(isFirst);
       };
 
       if (supportsAbs) {
         window.addEventListener('deviceorientationabsolute', orientationHandler, true);
+        clearTimeout(compassFallbackTimer);
+        compassFallbackTimer = setTimeout(() => {
+          if (state.compassLive && !compassGotAbsolute && !compassHasFirstReading && orientationHandler) {
+            window.addEventListener('deviceorientation', orientationHandler, true);
+          }
+        }, 1500);
       } else {
         window.addEventListener('deviceorientation', orientationHandler, true);
       }
@@ -3188,30 +3681,22 @@
       if (!quiet) showToast('Hold phone flat & move in a figure-8 to calibrate');
     }
 
-    function requestDeviceCompass() {
-      if (state.compassLive) {
-        if (orientationHandler) {
-          window.removeEventListener('deviceorientationabsolute', orientationHandler, true);
-          window.removeEventListener('deviceorientation', orientationHandler, true);
-          orientationHandler = null;
-        }
-        state.compassLive = false;
-        compassGotAbsolute = false;
-        updateCompassDomOnly();
-        showToast('Compass sensor paused');
-        return;
+    function stopCompassListening(silent = false) {
+      clearTimeout(compassFallbackTimer);
+      compassFallbackTimer = null;
+      if (compassRafId) { cancelAnimationFrame(compassRafId); compassRafId = null; }
+      if (orientationHandler) {
+        window.removeEventListener('deviceorientationabsolute', orientationHandler, true);
+        window.removeEventListener('deviceorientation', orientationHandler, true);
+        orientationHandler = null;
       }
-
-      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-        DeviceOrientationEvent.requestPermission()
-          .then(res => res === 'granted' ? startCompassListening(false) : showToast('Compass permission denied — use slider to test'))
-          .catch(() => showToast('Sensor unavailable — use slider to test'));
-      } else if (typeof DeviceOrientationEvent !== 'undefined') {
-        startCompassListening(false);
-      } else {
-        showToast('No compass sensor on this device — use the slider to test');
-      }
+      const wasLive = state.compassLive;
+      state.compassLive = false;
+      compassGotAbsolute = false;
+      compassHasFirstReading = false;
+      if (wasLive && !silent) showToast('Compass sensor paused');
     }
+
 
     function bindViewEvents() {
       // Prayer tab
@@ -3223,6 +3708,9 @@
         state.locationName = c.name;
         state.lat = c.lat; state.lon = c.lon;
         state.gpsLive = false;
+        state.gpsTzOffset = null;
+        state.calcMethod = suggestCalcMethod(c.lat, c.lon);
+        computePrayerTimesForState();
         saveState(); render();
         showToast(`Location set to ${c.name}`);
       });
@@ -3250,7 +3738,7 @@
           const order = ['athan', 'notif', 'silent'];
           p.bell = order[(order.indexOf(p.bell) + 1) % order.length];
           saveState(); render();
-          showToast(`${p.name} alert → ${p.bell}`);
+          showToast(`${tPrayer(p.id)} alert → ${p.bell === 'athan' ? 'Alarm' : p.bell === 'notif' ? 'Notification' : 'Muted'}${state.alarmTone === 'silent' && p.bell !== 'silent' ? ' (Silent mode is on in Settings)' : ''}`);
         });
       });
 
@@ -3270,7 +3758,7 @@
       });
 
       const openCycleModal = () => {
-        document.getElementById('cycle-start-input').value = state.cycleStartDate || new Date().toISOString().slice(0, 10);
+        const _cd = new Date(); document.getElementById('cycle-start-input').value = state.cycleStartDate || `${_cd.getFullYear()}-${String(_cd.getMonth()+1).padStart(2,'0')}-${String(_cd.getDate()).padStart(2,'0')}`;
         document.getElementById('cycle-days-input').value = state.cycleLengthDays || 6;
         document.getElementById('cycle-modal').classList.remove('hidden');
         if (window.lucide) lucide.createIcons();
@@ -3289,8 +3777,13 @@
 
       const bindFcNum = (id, key, minVal) => {
         const el = document.getElementById(id);
-        if (el) el.addEventListener('change', (e) => {
-          state[key] = Math.max(minVal, Number(e.target.value) || 0);
+        if (!el) return;
+        el.addEventListener('input', (e) => {
+          state[key] = Math.max(minVal, Math.floor(Number(e.target.value) || 0));
+          saveState();
+        });
+        el.addEventListener('change', (e) => {
+          state[key] = Math.max(minVal, Math.floor(Number(e.target.value) || 0));
           saveState(); render();
         });
       };
@@ -3306,7 +3799,11 @@
 
       const fcApplyBtn = document.getElementById('fc-apply-count-btn');
       if (fcApplyBtn) fcApplyBtn.addEventListener('click', () => {
-        const est = Math.max(0, Number(state.fastCalcRamadans) || 0) * Math.max(0, Number(state.fastCalcDaysPer) || 0) + Math.max(0, Number(state.fastCalcExtra) || 0);
+        const est = Math.max(0, Math.floor(Number(state.fastCalcRamadans) || 0)) * Math.max(0, Math.floor(Number(state.fastCalcDaysPer) || 0)) + Math.max(0, Math.floor(Number(state.fastCalcExtra) || 0));
+        if (est === 0 && state.fastCalcApplyMode !== 'replace') {
+          showToast('Enter missed Ramadans, days, or extra fasts first');
+          return;
+        }
         const prev = state.qadaFastsRemaining;
         state.qadaFastsRemaining = state.fastCalcApplyMode === 'replace' ? est : (state.qadaFastsRemaining + est);
         saveState(); render();
@@ -3317,9 +3814,17 @@
 
       const fcSavePaceBtn = document.getElementById('fc-save-pace-btn');
       if (fcSavePaceBtn) fcSavePaceBtn.addEventListener('click', () => {
-        const months = Math.max(1, Number(state.fastCalcGoalMonths) || 3);
+        const est = Math.max(0, Math.floor(Number(state.fastCalcRamadans) || 0)) * Math.max(0, Math.floor(Number(state.fastCalcDaysPer) || 0)) + Math.max(0, Math.floor(Number(state.fastCalcExtra) || 0));
+        if ((state.qadaFastsRemaining || 0) === 0 && est > 0) {
+          state.qadaFastsRemaining = est;
+        }
+        if ((state.qadaFastsRemaining || 0) === 0) {
+          showToast('Add missed fasts first before saving a fasting plan');
+          return;
+        }
+        const months = Math.max(1, Math.floor(Number(state.fastCalcGoalMonths) || 3));
         const weeks = Math.max(1, Math.round(months * 4.33));
-        const pace = state.qadaFastsRemaining > 0 ? Math.max(1, Math.ceil(state.qadaFastsRemaining / weeks)) : 0;
+        const pace = Math.max(1, Math.ceil(state.qadaFastsRemaining / weeks));
         state.fastWeeklyPace = pace;
         state.qadaEditorOpen = false;
         saveState(); render();
@@ -3392,10 +3897,17 @@
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           const id = btn.dataset.removeDeed;
-          const target = state.deeds.find(d => d.id === id);
-          state.deeds = state.deeds.filter(d => d.id !== id);
+          const idx = state.deeds.findIndex(d => d.id === id);
+          if (idx === -1) return;
+          const target = state.deeds[idx];
+          state.deeds.splice(idx, 1);
           saveState(); render();
-          if (target) showToast(`Removed "${target.title}"`);
+          showToast(`Removed "${target.title}"`, () => {
+            if (!state.deeds.some(d => d.id === target.id)) {
+              state.deeds.splice(Math.min(idx, state.deeds.length), 0, target);
+              saveState(); render();
+            }
+          });
         });
       });
 
@@ -3460,7 +3972,7 @@
         const el = document.getElementById(elId);
         if (el) {
           el.addEventListener('input', (e) => {
-            state[key] = Math.max(0, Number(e.target.value) || 0);
+            state[key] = Math.max(0, Math.floor(Number(e.target.value) || 0));
             const days = calcEstimateDays();
             const banner = document.getElementById('qada-missed-banner');
             const fillBtn = document.getElementById('qada-fill-all-btn');
@@ -3472,8 +3984,13 @@
       });
       [['qada-goal-y','qadaGoalYears'],['qada-goal-m','qadaGoalMonths'],['qada-goal-d','qadaGoalDays']].forEach(([elId, key]) => {
         const el = document.getElementById(elId);
-        if (el) el.addEventListener('change', (e) => {
-          state[key] = Math.max(0, Number(e.target.value) || 0);
+        if (!el) return;
+        el.addEventListener('input', (e) => {
+          state[key] = Math.max(0, Math.floor(Number(e.target.value) || 0));
+          saveState();
+        });
+        el.addEventListener('change', (e) => {
+          state[key] = Math.max(0, Math.floor(Number(e.target.value) || 0));
           saveState(); render();
         });
       });
@@ -3488,6 +4005,7 @@
       const fillAll = document.getElementById('qada-fill-all-btn');
       if (fillAll) fillAll.addEventListener('click', () => {
         const n = calcEstimateDays();
+        if (n === 0 && state.qadaApplyMode === 'add') { showToast('Enter years, months, or days first'); return; }
         ['fajr','dhuhr','asr','maghrib','isha'].forEach(id => {
           state.qadaBacklog[id] = state.qadaApplyMode === 'add'
             ? (state.qadaBacklog[id] || 0) + n
@@ -3496,16 +4014,24 @@
         saveState(); render();
         showToast(state.qadaApplyMode === 'add'
           ? `Added ${n.toLocaleString()} to each prayer`
-          : `Replaced remaining with ${n.toLocaleString()} each`);
+          : (n === 0 ? 'Cleared all missed prayers to 0' : `Replaced remaining with ${n.toLocaleString()} each`));
       });
 
-      document.querySelectorAll('.qada-direct-inp').forEach(inp => inp.addEventListener('change', (e) => {
-        state.qadaBacklog[e.target.dataset.qadaDirect] = Math.max(0, Number(e.target.value) || 0);
-        saveState(); render();
-      }));
+      document.querySelectorAll('.qada-direct-inp').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          state.qadaBacklog[e.target.dataset.qadaDirect] = Math.max(0, Math.floor(Number(e.target.value) || 0));
+          saveState();
+        });
+        inp.addEventListener('change', (e) => {
+          state.qadaBacklog[e.target.dataset.qadaDirect] = Math.max(0, Math.floor(Number(e.target.value) || 0));
+          saveState(); render();
+        });
+      });
 
       const applyPlan = document.getElementById('qada-apply-plan-btn');
       if (applyPlan) applyPlan.addEventListener('click', () => {
+        const totalRemaining = Object.values(state.qadaBacklog).reduce((a, b) => a + b, 0);
+        if (totalRemaining === 0) { showToast('Add missed prayers first before saving a plan'); return; }
         const gDays = calcGoalDays();
         let sum = 0;
         ['fajr','dhuhr','asr','maghrib','isha'].forEach(id => {
@@ -3514,13 +4040,15 @@
           sum += state.qadaDailyTarget[id];
         });
         state.qadaDailyPace = sum;
-        const pastCompleted = state.history.reduce((s, h) => s + h.qadaDone, 0) + Object.values(state.qadaLoggedToday).reduce((a, b) => a + b, 0);
+        const pastCompleted = state.history.reduce((s, h) => s + (Number(h.qadaDone) || 0), 0) + Object.values(state.qadaLoggedToday).reduce((a, b) => a + b, 0);
+        state.qadaPlanEvents = Array.isArray(state.qadaPlanEvents) ? state.qadaPlanEvents : [];
         state.qadaPlanEvents.unshift({
-          date: 'Today (Dec 25)',
+          date: `Today (${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })})`,
           mode: state.qadaApplyMode === 'add' ? 'Added to current' : 'Replaced remaining',
           pace: sum,
           keptCount: pastCompleted
         });
+        if (state.qadaPlanEvents.length > 30) state.qadaPlanEvents = state.qadaPlanEvents.slice(0, 30);
         state.qadaEditorOpen = false;
         saveState(); render();
         showToast(`New Qada plan active: ${sum}/day (past ${pastCompleted} kept)`);
@@ -3564,7 +4092,12 @@
       const eod = document.getElementById('toggle-eod-digest');
       if (eod) eod.addEventListener('change', (e) => { state.eodDigest = e.target.checked; saveState(); });
       document.querySelectorAll('.pause-btn').forEach(btn => btn.addEventListener('click', () => {
-        state.pauseMode = btn.dataset.pause; saveState(); render();
+        state.pauseMode = btn.dataset.pause;
+        if (state.pauseMode === 'menstruation' && !state.cycleStartDate) {
+          const d = new Date();
+          state.cycleStartDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+        saveState(); render();
       }));
       document.querySelectorAll('.theme-btn').forEach(btn => btn.addEventListener('click', () => {
         if (btn.dataset.theme === 'dawn' && state.xp < 750) {
@@ -3580,18 +4113,18 @@
 
       const calcSel = document.getElementById('calc-method-select');
       if (calcSel) calcSel.addEventListener('change', (e) => {
-        state.calcMethod = e.target.value; saveState(); showToast(`Method: ${state.calcMethod}`);
+        state.calcMethod = e.target.value; computePrayerTimesForState(); saveState(); render(); showToast(`Method: ${state.calcMethod}`);
       });
 
       const hlSel = document.getElementById('high-lat-select');
       if (hlSel) hlSel.addEventListener('change', (e) => {
-        state.highLatRule = e.target.value; saveState(); showToast(`High-lat: ${state.highLatRule}`);
+        state.highLatRule = e.target.value; computePrayerTimesForState(); saveState(); render(); showToast(`High-lat: ${state.highLatRule}`);
       });
 
       const restorePermBtn = document.getElementById('restore-perm-loc-btn');
       if (restorePermBtn) restorePermBtn.addEventListener('click', () => {
         if (applyPermanentDefaultToState()) {
-          saveState(); render();
+          computePrayerTimesForState(); saveState(); render();
           showToast(`Restored permanent default: ${state.locationName}`);
         }
       });
@@ -3602,6 +4135,17 @@
       const fbPassEl = document.getElementById('fb-pass-input');
       if (fbEmailEl) fbEmailEl.addEventListener('input', (ev) => { fbDraftEmail = ev.target.value; });
       if (fbPassEl) fbPassEl.addEventListener('input', (ev) => { fbDraftPass = ev.target.value; });
+      [fbEmailEl, fbPassEl].forEach(el => {
+        if (el) el.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter') {
+            ev.preventDefault();
+            const em = (document.getElementById('fb-email-input')?.value || fbDraftEmail || '').trim();
+            const pw = document.getElementById('fb-pass-input')?.value || fbDraftPass || '';
+            fbDraftEmail = em; fbDraftPass = pw;
+            signInWithEmail(em, pw, false);
+          }
+        });
+      });
       const fbEmailInBtn = document.getElementById('fb-email-signin-btn');
       if (fbEmailInBtn) fbEmailInBtn.addEventListener('click', () => {
         const em = (document.getElementById('fb-email-input')?.value || fbDraftEmail || '').trim();
@@ -3633,11 +4177,11 @@
             showToast('Config must include apiKey and projectId');
             return;
           }
-          localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(parsed));
+          try { localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(parsed)); } catch (storageErr) {}
           fbInitialized = false;
           initFirebaseIfReady();
           render();
-          showToast('Firebase config saved — tap Sign in with Google');
+          showToast('Firebase config saved — sign in below');
         } catch (e) {
           showToast('Paste valid JSON from Firebase Console');
         }
@@ -3646,9 +4190,10 @@
       const fbClearCfgBtn = document.getElementById('fb-clear-config-btn');
       if (fbClearCfgBtn) fbClearCfgBtn.addEventListener('click', () => {
         try { localStorage.removeItem(FIREBASE_CFG_KEY); } catch (e) {}
-        fbInitialized = false; fbAuth = null; fbDb = null; fbUser = null;
+        fbInitialized = false; fbAuth = null; fbDb = null; fbUser = null; fbStatusMsg = '';
+        initFirebaseIfReady();
         render();
-        showToast('Firebase config cleared');
+        showToast('Custom Firebase config cleared');
       });
 
       document.querySelectorAll('.set-time-fmt-btn').forEach(btn => {
@@ -3681,13 +4226,34 @@
       });
 
       const expBtn = document.getElementById('export-backup-btn');
-      if (expBtn) expBtn.addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url; a.download = 'meezan-backup.json'; a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast('Backup exported as meezan-backup.json');
+      if (expBtn) expBtn.addEventListener('click', async () => {
+        const jsonStr = JSON.stringify(state, null, 2);
+        try {
+          const file = new File([jsonStr], 'meezan-backup.json', { type: 'application/json' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ title: 'Meezan Backup', files: [file] });
+            showToast('Backup ready to save or share');
+            return;
+          }
+        } catch (e) {}
+        try {
+          const blob = new Blob([jsonStr], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = 'meezan-backup.json';
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('Backup exported as meezan-backup.json');
+        } catch (e) {
+          try {
+            if (navigator.clipboard) {
+              await navigator.clipboard.writeText(jsonStr);
+              showToast('Backup JSON copied to clipboard');
+              return;
+            }
+          } catch (clipErr) {}
+          showToast('Export blocked on this device — try Chrome or file share');
+        }
       });
 
       const impInp = document.getElementById('import-backup-input');
@@ -3698,11 +4264,26 @@
         reader.onload = () => {
           try {
             const parsed = JSON.parse(String(reader.result));
-            state = Object.assign(defaultState(), parsed);
-            saveState(); render();
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+              throw new Error('Not a backup object');
+            }
+            state = safeMergeState(defaultState(), parsed);
+            const perm = loadPermanentDefaultLocation();
+            const locked = perm || state.permanentDefaultLocation || null;
+            if (locked && typeof locked.lat === 'number' && typeof locked.lon === 'number') {
+              state.permanentDefaultLocation = locked;
+              if (!perm) {
+                try { localStorage.setItem(PERM_LOC_KEY, JSON.stringify(locked)); } catch (err) {}
+              }
+            }
+            if (typeof runDailyRolloverIfNeeded === 'function') runDailyRolloverIfNeeded();
+            computePrayerTimesForState(); saveState(); render();
+            if (typeof window.scheduleNativePrayerNotifications === 'function') window.scheduleNativePrayerNotifications(true);
             showToast('Backup restored successfully');
           } catch (err) {
             showToast('Invalid backup file');
+          } finally {
+            e.target.value = '';
           }
         };
         reader.readAsText(file);
@@ -3720,7 +4301,7 @@
       const mb = document.getElementById('toggle-madhab');
       if (mb) mb.addEventListener('click', () => {
         state.madhab = state.madhab === 'Hanafi' ? "Shafi'i" : 'Hanafi';
-        saveState(); render();
+        computePrayerTimesForState(); saveState(); render();
       });
     }
 
@@ -3737,34 +4318,37 @@
       const doneToday = Object.values(state.qadaLoggedToday).reduce((a, b) => a + b, 0);
       const dailyPace = Math.max(0, state.qadaDailyPace);
 
-      const estDaysLeft = dailyPace > 0 ? Math.ceil(totalLeft / dailyPace) : 0;
-      const finishDate = new Date(2026, 11, 25);
-      finishDate.setDate(finishDate.getDate() + estDaysLeft);
-      const finishStr = totalLeft === 0
-        ? 'All done!'
-        : finishDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-
       const milestones = ['fajr','dhuhr','asr','maghrib','isha']
         .map(id => {
           const left = state.qadaBacklog[id] || 0;
           const perDay = state.qadaDailyTarget[id] || 0;
           const days = left > 0 && perDay > 0 ? Math.ceil(left / perDay) : 0;
-          return { id, label: id.charAt(0).toUpperCase() + id.slice(1), left, days };
+          const sortKey = left === 0 ? -1 : (days > 0 ? days : Number.MAX_SAFE_INTEGER);
+          return { id, label: tPrayer(id), left, perDay, days, sortKey };
         })
-        .sort((a, b) => a.days - b.days);
+        .sort((a, b) => a.sortKey - b.sortKey);
+
+      const effectivePace = milestones.reduce((s, m) => s + (m.left > 0 ? m.perDay : 0), 0) || dailyPace;
+      const maxDaysLeft = milestones.reduce((mx, m) => Math.max(mx, m.days), 0);
+      const estDaysLeft = maxDaysLeft > 0 ? maxDaysLeft : (effectivePace > 0 ? Math.ceil(totalLeft / effectivePace) : 0);
+      const finishDate = new Date();
+      finishDate.setDate(finishDate.getDate() + estDaysLeft);
+      const finishStr = totalLeft === 0
+        ? 'All done!'
+        : (effectivePace === 0 ? 'Set a plan first' : finishDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }));
 
       const pastEntries = [
         { date: 'Today', count: doneToday },
-        ...state.history.map(h => ({ date: h.date, count: h.qadaDone }))
+        ...state.history.map(h => ({ date: h.date, count: Number(h.qadaDone) || 0 }))
       ];
 
       body.innerHTML = `
         <div class="text-center py-2">
-          <p class="text-2xl font-extrabold text-white">${totalLeft.toLocaleString()} left</p>
-          <p class="text-xs muted-text mt-1">${totalLeft === 0 ? 'All Qada prayers cleared' : `Finish by ${finishStr} (${dailyPace}/day)`}</p>
+          <p class="text-2xl font-extrabold" style="color: var(--text-main);">${totalLeft.toLocaleString()} left</p>
+          <p class="text-xs muted-text mt-1">${totalLeft === 0 ? 'All Qada prayers cleared' : (dailyPace === 0 ? 'Set a daily plan in Calculator' : `Finish by ${finishStr} (${dailyPace}/day)`)}</p>
         </div>
 
-        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-900/60 border" style="border-color: var(--border-subtle);">
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl border" style="background: rgba(148,163,184,0.12); border-color: var(--border-subtle);">
           <button id="qt-tab-plan" class="py-2 rounded-xl text-xs font-bold transition ${qadaTimelineTab === 'plan' ? 'bg-amber-400 text-slate-950' : 'muted-text'}">Future Plan</button>
           <button id="qt-tab-past" class="py-2 rounded-xl text-xs font-bold transition ${qadaTimelineTab === 'past' ? 'bg-amber-400 text-slate-950' : 'muted-text'}">Past Done</button>
         </div>
@@ -3777,7 +4361,7 @@
                   ${prayerIconChip(m.id, 'w-8 h-8', 'w-4 h-4')}
                   <span class="text-sm font-semibold">${m.label}</span>
                 </div>
-                <span class="text-xs font-bold ${m.left === 0 ? 'text-emerald-400' : 'text-amber-300'}">${m.left === 0 ? 'Done ✓' : `${m.days} days left`}</span>
+                <span class="text-xs font-bold ${m.left === 0 ? 'text-emerald-500' : 'text-amber-500'}">${m.left === 0 ? 'Done ✓' : (m.days > 0 ? `${m.days} days left` : `${m.left.toLocaleString()} left`)}</span>
               </div>
             `).join('')}
           </div>
@@ -3785,7 +4369,7 @@
           <div class="space-y-2">
             ${state.qadaPlanEvents.map(ev => `
               <div class="rounded-xl px-3.5 py-2 border text-center" style="background: var(--accent-soft); border-color: rgba(234,179,8,0.28);">
-                <p class="text-[11px] font-semibold text-amber-300">New plan (${ev.date}): ${ev.mode} • ${ev.pace}/day</p>
+                <p class="text-[11px] font-semibold text-amber-500">New plan (${ev.date}): ${ev.mode} • ${ev.pace}/day</p>
                 <p class="text-[10px] muted-text">${ev.keptCount} previous Qadas kept safely</p>
               </div>
             `).join('')}
@@ -3837,6 +4421,7 @@
       el.addEventListener('touchstart', start, { passive: true });
       el.addEventListener('touchend', cancel);
       el.addEventListener('touchmove', cancel);
+      el.addEventListener('touchcancel', cancel);
       el.addEventListener('mousedown', (e) => { if (e.button === 0) start(); });
       el.addEventListener('mouseup', cancel);
       el.addEventListener('mouseleave', cancel);
@@ -3863,7 +4448,7 @@
       header.innerHTML = `
         ${isPrayer ? prayerIconChip(item.id) : deedIconChip(item)}
         <div class="min-w-0 flex-1">
-          <p class="text-sm font-bold truncate">${name}</p>
+          <p class="text-sm font-bold truncate">${escHtml(name)}</p>
           <p class="text-[11px] muted-text">${item.time} • Auto: ${eff === 'autofill' ? 'Auto Fill' : 'Auto Miss'}</p>
         </div>
       `;
@@ -3874,10 +4459,20 @@
         icon: 'check-circle-2',
         cls: 'text-emerald-400',
         fn: () => {
+          const prev = item.status;
+          const prevSrc = item.source;
+          if (prev === 'done' && prevSrc !== 'auto_fill') { showToast(`${name} is already marked done`); return; }
+          if (isPrayer && prev === 'missed' && state.autoAddQada && state.qadaBacklog[item.id] > 0) state.qadaBacklog[item.id] -= 1;
           item.status = 'done'; item.source = 'manual';
-          if (!isPrayer) { item.count = item.target; item.streak += 1; }
-          awardXP(isPrayer ? 50 : item.xp, `${name} marked done`);
+          if (!isPrayer && prev !== 'done') { item.count = item.target; item.streak = (item.streak || 0) + 1; }
+          if (prevSrc === 'auto_fill') {
+            showToast(`${name} confirmed on time`);
+          } else {
+            const delta = isPrayer ? (prev === 'late' ? 30 : 50) : item.xp;
+            awardXP(delta, `${name} marked done`);
+          }
           if (isPrayer) updateTodayTrend();
+          setTimeout(() => { if (typeof checkDailyMilestones === 'function') checkDailyMilestones(); }, 50);
         }
       });
 
@@ -3887,8 +4482,12 @@
           icon: 'clock',
           cls: 'text-amber-400',
           fn: () => {
+            const prev = item.status;
+            if (prev === 'late') { showToast(`${name} is already marked late`); return; }
+            if (prev === 'missed' && state.autoAddQada && state.qadaBacklog[item.id] > 0) state.qadaBacklog[item.id] -= 1;
             item.status = 'late'; item.source = 'manual';
-            awardXP(20, `${name} marked late`);
+            const delta = prev === 'done' ? -30 : 20;
+            awardXP(delta, `${name} marked late`);
             updateTodayTrend();
           }
         });
@@ -3899,9 +4498,21 @@
         icon: 'x-circle',
         cls: 'text-rose-400',
         fn: () => {
+          const prev = item.status;
+          if (prev === 'missed') { showToast(`${name} is already marked missed`); return; }
+          const prevSrc = item.source;
           item.status = 'missed'; item.source = 'manual';
-          if (!isPrayer) item.count = 0;
-          if (isPrayer && state.autoAddQada) state.qadaBacklog[item.id] += 1;
+          if (!isPrayer) {
+            item.count = 0;
+            if (prev === 'done') {
+              awardXP(-item.xp);
+              if (prevSrc !== 'auto_fill') item.streak = Math.max(0, (item.streak || 0) - 1);
+            }
+          } else {
+            if (prev === 'done') awardXP(-50);
+            else if (prev === 'late') awardXP(-20);
+            if (state.autoAddQada) state.qadaBacklog[item.id] += 1;
+          }
           showToast(`${name} marked missed${isPrayer && state.autoAddQada ? ' → +1 Qada' : ''}`);
           if (isPrayer) updateTodayTrend();
         }
@@ -3933,8 +4544,16 @@
           icon: 'trash-2',
           cls: 'text-rose-400',
           fn: () => {
-            state.deeds = state.deeds.filter(d => d.id !== item.id);
-            showToast(`Removed "${item.title}"`);
+            const idx = state.deeds.findIndex(d => d.id === item.id);
+            if (idx === -1) return;
+            const removed = state.deeds[idx];
+            state.deeds.splice(idx, 1);
+            showToast(`Removed "${removed.title}"`, () => {
+              if (!state.deeds.some(d => d.id === removed.id)) {
+                state.deeds.splice(Math.min(idx, state.deeds.length), 0, removed);
+                saveState(); render();
+              }
+            });
           }
         });
       }
@@ -4097,7 +4716,7 @@
         bg: 'bg-sky-500/15',
         title: 'Export & Restore Backup',
         body: 'Saves a complete JSON copy of your prayers, deeds, Qada counts, streaks, and settings so you can restore them anytime on this or another phone.',
-        extra: 'Google Sign-In & cloud sync will be added in a later update.'
+        extra: 'You can also sign in under Account & Cloud Sync above to back up automatically to the cloud.'
       }
     };
 
@@ -4422,7 +5041,8 @@
 
     function render() {
       applyTheme();
-      document.getElementById('pause-pill-top').textContent = state.pauseMode !== 'none' ? 'PAUSED' : '';
+      document.getElementById('pause-pill-top').textContent = state.pauseMode !== 'none' ? (state.lang === 'bn' ? 'বিরতি' : state.lang === 'ar' ? 'متوقف' : 'PAUSED') : '';
+      document.documentElement.setAttribute('lang', state.lang || 'en');
       const shellEl = document.querySelector('.app-shell');
       if (shellEl) shellEl.setAttribute('dir', (I18N[state.lang] || I18N.en).dir);
       document.querySelectorAll('[data-nav-label]').forEach(el => {
@@ -4503,44 +5123,95 @@
     window.addEventListener('resize', () => {
       if (activeTourTab) positionTourStep();
     });
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (activeTourTab) { closeTour(false); return; }
+      const qm = document.getElementById('qibla-modal');
+      if (qm && !qm.classList.contains('hidden')) { stopCompassListening(true); qm.classList.add('hidden'); return; }
+      ['info-modal','history-confirm-modal','celebrate-modal','deed-modal','qada-timeline-modal','reset-streak-modal','task-actions-modal','cycle-modal','qada-info-modal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.classList.contains('hidden')) {
+          if (id === 'reset-streak-modal') pendingResetTarget = null;
+          if (id === 'history-confirm-modal') pendingHistoryAction = null;
+          el.classList.add('hidden');
+        }
+      });
+    });
 
     document.getElementById('sim-notif-btn').addEventListener('click', showSimulatedNotification);
     document.getElementById('sim-expire-btn').addEventListener('click', expireNextWindow);
     document.getElementById('sim-eod-btn').addEventListener('click', endOfDayCatchUp);
     document.getElementById('sim-reset-btn').addEventListener('click', () => {
-      state = defaultState(); saveState(); hideNotification(); render();
+      state = defaultState(); computePrayerTimesForState(); saveState(); hideNotification(); render();
       showToast('Demo state reset');
     });
 
     document.getElementById('notif-close').addEventListener('click', hideNotification);
     document.getElementById('notif-snooze').addEventListener('click', () => { hideNotification(); showToast('Snoozed 15m'); });
     document.getElementById('notif-done').addEventListener('click', () => {
-      const t = state.activeNotifTarget;
-      if (t) {
-        if (t.isPrayer) {
-          const p = state.prayers.find(x => x.id === t.id);
-          if (p) { p.status = 'done'; p.source = 'manual'; awardXP(50, `${p.name} confirmed`); }
+      const tgt = state.activeNotifTarget;
+      if (tgt) {
+        if (tgt.isPrayer) {
+          const p = state.prayers.find(x => x.id === tgt.id);
+          if (p) {
+            const prevSt = p.status;
+            if (prevSt === 'done' || prevSt === 'auto_fill') {
+              p.status = 'done'; p.source = 'manual';
+              showToast(`${tPrayer(p.id)} already logged`);
+            } else {
+              if (prevSt === 'missed' && state.autoAddQada && state.qadaBacklog[p.id] > 0) state.qadaBacklog[p.id] -= 1;
+              p.status = 'done'; p.source = 'manual';
+              awardXP(prevSt === 'late' ? 30 : 50, `${tPrayer(p.id)} confirmed`);
+            }
+          }
         } else {
-          const d = state.deeds.find(x => x.id === t.id);
-          if (d) { d.status = 'done'; d.source = 'manual'; d.count = d.target; d.streak += 1; awardXP(d.xp, `${d.title} confirmed`); }
+          const d = state.deeds.find(x => x.id === tgt.id);
+          if (d) {
+            if (state.pauseMode !== 'none') {
+              d.status = 'excused'; d.source = 'manual'; d.count = 0;
+              showToast(`${d.title} paused`);
+            } else if (d.status === 'done' && d.source === 'auto_fill') {
+              d.source = 'manual';
+              showToast(`${d.title} confirmed`);
+            } else if (d.status === 'done') {
+              showToast(`${d.title} already logged`);
+            } else {
+              d.status = 'done'; d.source = 'manual'; d.count = d.target; d.streak = (d.streak || 0) + 1;
+              awardXP(d.xp, `${d.title} confirmed`);
+            }
+          }
         }
         updateTodayTrend(); saveState(); render();
+        checkDailyMilestones();
       }
       hideNotification();
     });
     document.getElementById('notif-miss').addEventListener('click', () => {
-      const t = state.activeNotifTarget;
-      if (t) {
-        if (t.isPrayer) {
-          const p = state.prayers.find(x => x.id === t.id);
+      const tgt = state.activeNotifTarget;
+      if (tgt) {
+        if (tgt.isPrayer) {
+          const p = state.prayers.find(x => x.id === tgt.id);
           if (p) {
+            const prevSt = p.status;
             p.status = 'missed'; p.source = 'manual';
-            if (state.autoAddQada) state.qadaBacklog[p.id] += 1;
-            showToast(`${p.name} missed${state.autoAddQada ? ' → +1 Qada' : ''}`);
+            if (prevSt === 'done' || prevSt === 'auto_fill') awardXP(-50);
+            else if (prevSt === 'late') awardXP(-20);
+            if (state.autoAddQada && prevSt !== 'missed') state.qadaBacklog[p.id] += 1;
+            showToast(`${tPrayer(p.id)} missed${state.autoAddQada && prevSt !== 'missed' ? ' → +1 Qada' : ''}`);
+            updateTodayTrend();
           }
         } else {
-          const d = state.deeds.find(x => x.id === t.id);
-          if (d) { d.status = 'missed'; d.source = 'manual'; showToast(`${d.title} missed`); }
+          const d = state.deeds.find(x => x.id === tgt.id);
+          if (d) {
+            const prevSt = d.status;
+            const prevSrc = d.source;
+            d.status = 'missed'; d.source = 'manual'; d.count = 0;
+            if (prevSt === 'done') {
+              awardXP(-d.xp);
+              if (prevSrc !== 'auto_fill') d.streak = Math.max(0, (d.streak || 0) - 1);
+            }
+            showToast(`${d.title} missed`);
+          }
         }
         updateTodayTrend(); saveState(); render();
       }
@@ -4553,9 +5224,19 @@
     });
     document.getElementById('close-qada-timeline').addEventListener('click', () => document.getElementById('qada-timeline-modal').classList.add('hidden'));
     document.getElementById('close-task-actions').addEventListener('click', () => document.getElementById('task-actions-modal').classList.add('hidden'));
-    document.getElementById('close-qibla-modal').addEventListener('click', () => document.getElementById('qibla-modal').classList.add('hidden'));
-    document.getElementById('toggle-ar-preview').addEventListener('click', () => {
-      document.getElementById('ar-qibla-banner').classList.toggle('hidden');
+    ['qada-timeline-modal', 'deed-modal', 'task-actions-modal', 'reset-streak-modal', 'cycle-modal'].forEach(mid => {
+      const mEl = document.getElementById(mid);
+      if (mEl) mEl.addEventListener('click', (e) => {
+        if (e.target.id === mid) {
+          if (mid === 'deed-modal' && activeTourTab === 'custom_deeds') closeTour(false);
+          if (mid === 'reset-streak-modal') pendingResetTarget = null;
+          mEl.classList.add('hidden');
+        }
+      });
+    });
+    document.getElementById('close-qibla-modal').addEventListener('click', () => {
+      stopCompassListening(true);
+      document.getElementById('qibla-modal').classList.add('hidden');
     });
     document.getElementById('toast-undo-btn').addEventListener('click', () => {
       if (typeof pendingUndoFn === 'function') {
@@ -4574,7 +5255,7 @@
       if (e.target.id === 'qada-info-modal') hideQadaInfo();
     });
     document.getElementById('cycle-save-btn').addEventListener('click', () => {
-      state.cycleStartDate = document.getElementById('cycle-start-input').value || new Date().toISOString().slice(0, 10);
+      state.cycleStartDate = document.getElementById('cycle-start-input').value || (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; })();
       state.cycleLengthDays = Math.max(1, Math.min(15, Number(document.getElementById('cycle-days-input').value) || 6));
       state.pauseMode = 'menstruation';
       document.getElementById('cycle-modal').classList.add('hidden');
@@ -4588,13 +5269,16 @@
       showToast('Menstruation pause ended — tracking resumed');
     });
     document.getElementById('qibla-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'qibla-modal') document.getElementById('qibla-modal').classList.add('hidden');
+      if (e.target.id === 'qibla-modal') {
+        stopCompassListening(true);
+        document.getElementById('qibla-modal').classList.add('hidden');
+      }
     });
     document.getElementById('heading-slider').addEventListener('input', (e) => {
+      if (state.compassLive) stopCompassListening(true);
       state.heading = Number(e.target.value) || 0;
       updateCompassDomOnly();
     });
-    document.getElementById('enable-compass-btn').addEventListener('click', requestDeviceCompass);
     document.getElementById('cancel-reset-streak').addEventListener('click', () => {
       pendingResetTarget = null;
       document.getElementById('reset-streak-modal').classList.add('hidden');
@@ -4622,8 +5306,8 @@
         title,
         note: document.getElementById('deed-note-input').value.trim() || 'Custom daily deed',
         time: document.getElementById('deed-time-input').value || '20:30',
-        xp: Number(document.getElementById('deed-xp-input').value) || 25,
-        target: Number(document.getElementById('deed-target-input').value) || 1,
+        xp: Math.max(1, Math.floor(Number(document.getElementById('deed-xp-input').value) || 25)),
+        target: Math.max(1, Math.floor(Number(document.getElementById('deed-target-input').value) || 1)),
         count: 0,
         status: 'pending',
         source: 'none',
@@ -4728,6 +5412,7 @@
     });
 
     window.addEventListener('load', () => { initFirebaseIfReady(); });
+    if (typeof runDailyRolloverIfNeeded === 'function') runDailyRolloverIfNeeded();
     render();
     if (!state.locationPrompted) {
       const m = document.getElementById('location-modal');
@@ -4771,7 +5456,7 @@
       if (!banner || isStandalone) return;
 
       function showBannerWhenReady() {
-        const dismissedUntil = Number(localStorage.getItem(snoozeKey) || 0);
+        let dismissedUntil = 0; try { dismissedUntil = Number(localStorage.getItem(snoozeKey) || 0); } catch (e) {}
         if (Date.now() < dismissedUntil) return;
         const locationModal = document.getElementById("location-modal");
         if (locationModal && !locationModal.classList.contains("hidden")) {
@@ -4797,7 +5482,7 @@
 
       dismissButton.addEventListener("click", () => {
         banner.classList.remove("visible");
-        localStorage.setItem(snoozeKey, String(Date.now() + 7 * 24 * 60 * 60 * 1000));
+        try { localStorage.setItem(snoozeKey, String(Date.now() + 7 * 24 * 60 * 60 * 1000)); } catch (e) {}
       });
 
       window.addEventListener("appinstalled", () => {
@@ -4825,7 +5510,7 @@
 
       const TONE_CHANNELS = {
         system: { id: 'meezan_v4_alarm',  name: 'Meezan Prayer Alarm', sound: undefined, importance: 5 },
-        silent: { id: 'meezan_v4_silent', name: 'Silent / Vibrate',    sound: undefined, importance: 3 }
+        silent: { id: 'meezan_v5_silent', name: 'Silent / Vibrate',    sound: undefined, importance: 2 }
       };
 
       async function ensureToneChannels() {
@@ -4869,7 +5554,7 @@
       async function scheduleNativePrayerNotifications(force) {
         if (!LocalNotifications || typeof state === 'undefined' || !state.prayers) return;
         const toneKey = (state.alarmTone && TONE_CHANNELS[state.alarmTone]) ? state.alarmTone : 'system';
-        const sig = toneKey + '|' + state.prayers.map(p => p.id + ':' + p.time + ':' + p.bell).join(',');
+        const sig = toneKey + '|eod:' + (state.eodDigest ? 1 : 0) + '|' + state.prayers.map(p => p.id + ':' + p.time + ':' + p.bell).join(',');
         if (!force && sig === lastSchedSig) return;
         lastSchedSig = sig;
         try {
@@ -4879,7 +5564,7 @@
             if (req.display !== 'granted') return;
           }
           await ensureToneChannels();
-          const ids = [101, 102, 103, 104, 105];
+          const ids = [101, 102, 103, 104, 105, 106];
           try { await LocalNotifications.cancel({ notifications: ids.map(id => ({ id })) }); } catch (e) {}
 
           const ch = TONE_CHANNELS[toneKey];
@@ -4900,6 +5585,22 @@
             if (ch.sound) item.sound = ch.sound;
             notifications.push(item);
           });
+          if (state.eodDigest) {
+            const eodAt = new Date();
+            eodAt.setHours(21, 30, 0, 0);
+            if (eodAt.getTime() <= Date.now() + 30000) eodAt.setDate(eodAt.getDate() + 1);
+            const eodItem = {
+              id: 106,
+              title: 'End-of-Day Salah Check',
+              body: 'Take a moment to review today\'s prayers and deeds in Meezan.',
+              schedule: { at: eodAt, repeats: true, every: 'day', allowWhileIdle: true },
+              smallIcon: 'ic_stat_meezan',
+              iconColor: '#d97706',
+              channelId: ch.id
+            };
+            if (ch.sound) eodItem.sound = ch.sound;
+            notifications.push(eodItem);
+          }
           if (notifications.length) {
             await LocalNotifications.schedule({ notifications });
           }
@@ -4960,6 +5661,38 @@
       window.addEventListener('load', () => {
         setTimeout(() => scheduleNativePrayerNotifications(true), 2000);
       });
+
+    })();
+
+    // Live Prayer countdown ticker & midnight rollover (runs on both Web/PWA and Android APK)
+    (function() {
+      let _lastNextPrayerId = null;
+      let _lastLocalDay = new Date().toDateString();
+      setInterval(() => {
+        try {
+          if (document.visibilityState !== 'visible') return;
+          if (typeof state === 'undefined') return;
+          const curDay = new Date().toDateString();
+          if (curDay !== _lastLocalDay) {
+            _lastLocalDay = curDay;
+            if (typeof runDailyRolloverIfNeeded === 'function') runDailyRolloverIfNeeded();
+            if (typeof computePrayerTimesForState === 'function') computePrayerTimesForState();
+            const modalOpen = (typeof isAnyModalOpen === 'function') ? isAnyModalOpen() : false;
+            if (!modalOpen && typeof render === 'function') render();
+            return;
+          }
+          if (state.tab !== 'prayer' || typeof getNextPrayerInfo !== 'function') return;
+          const info = getNextPrayerInfo();
+          if (!info || !info.nextP) return;
+          const cd = document.getElementById('prayer-countdown');
+          if (cd) cd.textContent = info.label;
+          if (_lastNextPrayerId && _lastNextPrayerId !== info.nextP.id) {
+            const modalOpen = (typeof isAnyModalOpen === 'function') ? isAnyModalOpen() : false;
+            if (!modalOpen && typeof render === 'function') render();
+          }
+          _lastNextPrayerId = info.nextP.id;
+        } catch (e) {}
+      }, 30000);
     })();
   </script>
 </body>
