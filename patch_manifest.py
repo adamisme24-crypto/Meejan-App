@@ -44,6 +44,23 @@ if "MeezanWidgetProvider" not in xml and "</application>" in xml:
     xml = xml.replace("</application>", widget_receiver, 1)
     print("Registered MeezanWidgetProvider in AndroidManifest.xml")
 
+# 2b. Lock MainActivity to portrait orientation (no auto-rotate when tilting phone)
+import re as _re
+if "android:screenOrientation=" in xml:
+    xml = _re.sub(r'android:screenOrientation="[^"]*"', 'android:screenOrientation="portrait"', xml)
+    print("Updated android:screenOrientation to portrait")
+else:
+    xml_new, n = _re.subn(
+        r'(<activity\b[^>]*MainActivity[^>]*)(>)',
+        r'\1 android:screenOrientation="portrait"\2',
+        xml,
+        count=1
+    )
+    if n == 0:
+        xml_new, n = _re.subn(r'(<activity\b)', r'\1 android:screenOrientation="portrait"', xml, count=1)
+    xml = xml_new
+    print(f"Locked MainActivity to portrait (count={n})")
+
 with open(manifest_path, "w", encoding="utf-8") as f:
     f.write(xml)
 
