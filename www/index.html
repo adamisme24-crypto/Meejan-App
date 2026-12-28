@@ -323,6 +323,7 @@
 
     .app-shell > * { position: relative; z-index: 1; }
     .app-shell > #notif-banner,
+    .app-shell > #trial-nudge-modal,
     .app-shell > #pro-modal,
     .app-shell > #deed-modal,
     .app-shell > #qada-timeline-modal,
@@ -384,7 +385,7 @@
       opacity: 0 !important;
       transform: translateY(4px) !important;
     }
-    html.dark-theme #tour-card, html.dawn-theme #tour-card, html.emerald-theme #tour-card, html.amber-theme #tour-card, html.indigo-theme #tour-card, html.medina-theme #tour-card, html.obsidian-theme #tour-card {
+    html.dark-theme #tour-card, html.emerald-theme #tour-card, html.amber-theme #tour-card, html.indigo-theme #tour-card, html.medina-theme #tour-card, html.obsidian-theme #tour-card {
       background: #131f35;
       color: #f8fafc;
       border-color: rgba(255, 255, 255, 0.14);
@@ -399,7 +400,7 @@
       transform: rotate(45deg);
       pointer-events: none;
     }
-    html.dark-theme #tour-arrow, html.dawn-theme #tour-arrow, html.emerald-theme #tour-arrow, html.amber-theme #tour-arrow, html.indigo-theme #tour-arrow, html.medina-theme #tour-arrow, html.obsidian-theme #tour-arrow {
+    html.dark-theme #tour-arrow, html.emerald-theme #tour-arrow, html.amber-theme #tour-arrow, html.indigo-theme #tour-arrow, html.medina-theme #tour-arrow, html.obsidian-theme #tour-arrow {
       border-color: rgba(255, 255, 255, 0.14);
     }
     .app-shell > #bottom-nav { position: absolute; z-index: 30; }
@@ -693,7 +694,7 @@
       <div class="surface-card rounded-3xl w-full p-5 pop-in">
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-base font-bold">Add Custom Deed</h3>
-          <button id="close-deed-modal" class="p-1 rounded-lg muted-text hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+          <button id="close-deed-modal" class="p-1 rounded-lg muted-text hover:text-amber-500"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
         <form id="deed-form" class="space-y-3">
           <div data-tour="deed-title">
@@ -753,7 +754,7 @@
             <h3 class="text-base font-extrabold tracking-tight">Qada History &amp; Plan</h3>
             <p class="text-[11px] muted-text mt-0.5">Past completed Qadas &amp; upcoming finish milestones.</p>
           </div>
-          <button id="close-qada-timeline" class="p-1.5 rounded-xl surface-card-interactive muted-text hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+          <button id="close-qada-timeline" class="p-1.5 rounded-xl surface-card-interactive muted-text hover:text-amber-500"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
         <div id="qada-timeline-body" class="space-y-5"></div>
       </div>
@@ -804,7 +805,7 @@
             </div>
             <h3 id="info-modal-title" class="text-sm font-bold leading-snug">Info</h3>
           </div>
-          <button id="info-modal-close" type="button" class="p-1.5 rounded-xl surface-card-interactive muted-text hover:text-white transition" aria-label="Close">
+          <button id="info-modal-close" type="button" class="p-1.5 rounded-xl surface-card-interactive muted-text hover:text-amber-500 transition" aria-label="Close">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
@@ -987,6 +988,27 @@
           <span class="tabular-nums font-semibold" id="heading-val">0°</span>
         </div>
         <input id="heading-slider" type="range" min="0" max="359" value="0" class="w-full cursor-pointer opacity-55 hover:opacity-100 transition" style="accent-color: #fbbf24;" />
+      </div>
+    </div>
+
+    <!-- Guest 5-Day Pro Trial Nudge Modal (once every 3 days) -->
+    <div id="trial-nudge-modal" class="hidden absolute inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="rounded-3xl w-full max-w-sm p-5 pop-in shadow-2xl space-y-4 border text-center" style="background: linear-gradient(160deg, #071f1a 0%, #0a1418 60%, #071117 100%); border-color: rgba(251,191,36,0.42); color: #f8fafc;">
+        <div class="w-12 h-12 mx-auto rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, rgba(251,191,36,0.28), rgba(16,185,129,0.22)); border:1px solid rgba(251,191,36,0.48);">
+          <i data-lucide="crown" class="w-6 h-6" style="color:#fbbf24;"></i>
+        </div>
+        <div class="space-y-1.5">
+          <h3 class="text-base font-extrabold text-white">Try Meezan Pro Free for 5 Days</h3>
+          <p class="text-xs text-slate-200/85 leading-relaxed">Sign in to try the Qada Tracker, Home Screen Widget, 6 Rank Cosmetic Themes, and Unlimited Custom Deeds free for 5 days.</p>
+        </div>
+        <div class="space-y-2 pt-1">
+          <button id="trial-nudge-signin-btn" type="button" class="w-full py-2.5 rounded-xl text-xs font-extrabold text-slate-950 transition" style="background:linear-gradient(135deg,#34d399,#10b981);">
+            Sign In & Start 5-Day Free Trial
+          </button>
+          <button id="trial-nudge-later-btn" type="button" class="w-full py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/15 transition">
+            Maybe Later
+          </button>
+        </div>
       </div>
     </div>
 
@@ -1964,15 +1986,17 @@
           dailyUpdate[platform === 'android' ? 'androidActive' : 'webActive'] = inc;
         }
 
-        await Promise.all([
+        const [totRes, dayRes] = await Promise.allSettled([
           fbDb.collection('stats').doc('totals').set(totalsUpdate, { merge: true }),
           fbDb.collection('stats').doc('daily_' + todayKey).set(dailyUpdate, { merge: true })
         ]);
-
         try {
-          if (!firstSeen) localStorage.setItem(ANALYTICS_FIRST_SEEN_KEY, '1');
-          if (lastDay !== todayKey) localStorage.setItem(ANALYTICS_LAST_DAY_KEY, todayKey);
+          if (totRes.status === 'fulfilled' && !firstSeen) localStorage.setItem(ANALYTICS_FIRST_SEEN_KEY, '1');
+          if (dayRes.status === 'fulfilled' && lastDay !== todayKey) localStorage.setItem(ANALYTICS_LAST_DAY_KEY, todayKey);
         } catch (storageErr) {}
+        if (totRes.status !== 'fulfilled' && dayRes.status !== 'fulfilled') {
+          fbStatsRecorded = false;
+        }
       } catch (e) {
         fbStatsRecorded = false;
       }
@@ -1981,11 +2005,96 @@
     const PRO_BKASH_NUMBER = '01990563803';
     const PRO_PRICE_BDT = 99;
     const FREE_CUSTOM_DEED_LIMIT = 3;
+    const PRO_TRIAL_DAYS = 5;
     let fbProActive = false;
     let fbProRequest = null;
+    let fbProTrial = null;
+    let fbProEditingTrx = false;
+
+    function isPaidPro() {
+      return !!fbProActive;
+    }
+
+    function isTrialActive() {
+      if (!fbProTrial || !fbProTrial.expiresAt) return false;
+      const exp = new Date(fbProTrial.expiresAt).getTime();
+      return Number.isFinite(exp) && exp > Date.now();
+    }
+
+    function hasTrialEnded() {
+      return !!(fbProTrial && fbProTrial.expiresAt && !isTrialActive());
+    }
+
+    function getTrialDaysLeft() {
+      if (!isTrialActive()) return 0;
+      return Math.max(1, Math.ceil((new Date(fbProTrial.expiresAt).getTime() - Date.now()) / 86400000));
+    }
 
     function isProUser() {
-      return !!fbProActive;
+      return !!fbProActive || isTrialActive();
+    }
+
+    function copyTextSafe(text, okMsg) {
+      const fallbackCopy = () => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          const ok = document.execCommand && document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(ok ? okMsg : text);
+        } catch (err) {
+          showToast(text);
+        }
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    let fbTrialStarting = false;
+    async function startProTrial() {
+      if (fbTrialStarting) return;
+      if (!fbDb || !fbUser) {
+        showToast('Please sign in first in Settings');
+        return;
+      }
+      if (fbProActive) {
+        showToast('Meezan Pro is already active!');
+        renderProModal();
+        return;
+      }
+      if (fbProTrial) {
+        showToast(isTrialActive() ? 'Your free trial is already active' : 'You have already used your 5-day free trial');
+        return;
+      }
+      fbTrialStarting = true;
+      try {
+        const nowMs = Date.now();
+        const payload = {
+          uid: fbUser.uid,
+          email: fbUser.email || '',
+          startedAt: new Date(nowMs).toISOString(),
+          expiresAt: new Date(nowMs + PRO_TRIAL_DAYS * 86400000).toISOString()
+        };
+        await fbDb.collection('pro_trials').doc(fbUser.uid).set(payload);
+        fbProTrial = payload;
+        renderProModal();
+        render();
+        showToast('5-day Meezan Pro trial activated!');
+        logAnalyticsEvent('pro_trial_start');
+      } catch (e) {
+        showToast('Could not start trial — check internet or rules');
+      } finally {
+        fbTrialStarting = false;
+      }
     }
 
     function getCustomDeedCount() {
@@ -1996,30 +2105,51 @@
       if (!fbDb || !fbUser) {
         fbProActive = false;
         fbProRequest = null;
+        fbProTrial = null;
+        fbProEditingTrx = false;
         return false;
       }
-      const prevActive = fbProActive;
+      const uidAtStart = fbUser.uid;
+      const prevEffective = isProUser();
       const prevStatus = fbProRequest ? fbProRequest.status : null;
+      const prevTrxId = fbProRequest ? fbProRequest.trxId : null;
+      const prevTrialExp = fbProTrial ? fbProTrial.expiresAt : null;
       try {
-        const proSnap = await fbDb.collection('pro_users').doc(fbUser.uid).get();
-        if (proSnap.exists && proSnap.data() && proSnap.data().active === true) {
+        let proSnap = null;
+        try {
+          proSnap = await fbDb.collection('pro_users').doc(uidAtStart).get();
+        } catch (proErr) {}
+        if (!fbUser || fbUser.uid !== uidAtStart) return false;
+        if (proSnap && proSnap.exists && proSnap.data() && proSnap.data().active === true) {
           fbProActive = true;
           fbProRequest = null;
+          fbProEditingTrx = false;
         } else {
           fbProActive = false;
           try {
-            const reqSnap = await fbDb.collection('pro_requests').doc(fbUser.uid).get();
-            fbProRequest = reqSnap.exists ? reqSnap.data() : null;
+            const [reqSnap, trialSnap] = await Promise.all([
+              fbDb.collection('pro_requests').doc(fbUser.uid).get().catch(() => null),
+              fbDb.collection('pro_trials').doc(fbUser.uid).get().catch(() => null)
+            ]);
+            if (!fbUser || fbUser.uid !== uidAtStart) return false;
+            if (reqSnap) fbProRequest = reqSnap.exists ? reqSnap.data() : null;
+            if (trialSnap) fbProTrial = trialSnap.exists ? trialSnap.data() : null;
           } catch (reqErr) {}
         }
-        if (prevActive !== fbProActive || prevStatus !== (fbProRequest ? fbProRequest.status : null)) {
+        const changed =
+          prevEffective !== isProUser() ||
+          prevStatus !== (fbProRequest ? fbProRequest.status : null) ||
+          prevTrxId !== (fbProRequest ? fbProRequest.trxId : null) ||
+          prevTrialExp !== (fbProTrial ? fbProTrial.expiresAt : null);
+        if (changed) {
           render();
           const pm = document.getElementById('pro-modal');
           if (pm && !pm.classList.contains('hidden')) renderProModal();
         }
         if (!quiet) {
           if (fbProActive) showToast('Meezan Pro is active!');
-          else if (fbProRequest && fbProRequest.status === 'pending') showToast('Still waiting for verification');
+          else if (fbProRequest && fbProRequest.status === 'pending') showToast('Still waiting for verification (up to 1 day)');
+          else if (isTrialActive()) showToast(`Free trial active (${getTrialDaysLeft()}d left)`);
           else showToast('No active Pro unlock found yet');
         }
       } catch (e) {
@@ -2028,17 +2158,29 @@
       return fbProActive;
     }
 
+    let fbProSubmitting = false;
     async function submitProRequest(trxId, senderNumber) {
+      if (fbProSubmitting) return;
       if (!fbDb || !fbUser) {
         showToast('Please sign in first in Settings');
         return;
       }
-      const cleanTrx = String(trxId || '').trim().toUpperCase();
-      const cleanSender = String(senderNumber || '').trim();
-      if (cleanTrx.length < 6) {
-        showToast('Enter a valid bKash Transaction ID');
+      if (fbProActive) {
+        showToast('Meezan Pro is already active!');
+        renderProModal();
         return;
       }
+      const cleanTrx = String(trxId || '').replace(/\s+/g, '').toUpperCase();
+      if (!/^[A-Z0-9]{6,20}$/.test(cleanTrx)) {
+        showToast('Enter a valid bKash Transaction ID (letters & numbers)');
+        return;
+      }
+      const cleanSender = String(senderNumber || '').replace(/[^0-9+]/g, '');
+      if (cleanSender && cleanSender.replace(/^\+88/, '').length < 11) {
+        showToast('Enter a valid 11-digit bKash number or leave blank');
+        return;
+      }
+      fbProSubmitting = true;
       try {
         const payload = {
           uid: fbUser.uid,
@@ -2052,11 +2194,14 @@
         };
         await fbDb.collection('pro_requests').doc(fbUser.uid).set(payload);
         fbProRequest = payload;
+        fbProEditingTrx = false;
         renderProModal();
         render();
-        showToast('Submitted! We will verify your TrxID shortly.');
+        showToast('Submitted! Verification can take up to 1 day.');
       } catch (e) {
         showToast('Could not submit — check internet or try again');
+      } finally {
+        fbProSubmitting = false;
       }
     }
 
@@ -2065,7 +2210,7 @@
       if (!body) return;
       const perks = [
         { icon: 'calendar-check', text: 'Full Qada Tracker & Calculator' },
-        { icon: 'palette', text: 'Dawn Theme & Progression Cosmetics' },
+        { icon: 'palette', text: '6 Rank Cosmetic Themes (Dawn → Obsidian)' },
         { icon: 'layout-grid', text: 'Home Screen Widget' },
         { icon: 'sparkles', text: 'Unlimited Custom Deeds (Free: 3 max)' }
       ];
@@ -2083,23 +2228,23 @@
       `;
 
       let actionHtml = '';
-      if (isProUser()) {
+      if (isPaidPro()) {
         actionHtml = `
           <div class="rounded-2xl p-4 text-center space-y-1.5" style="background:rgba(16,185,129,0.16); border:1px solid rgba(52,211,153,0.4);">
             <p class="text-sm font-extrabold text-emerald-300">You're a Meezan Pro Member</p>
-            <p class="text-[11px] text-emerald-100/80">All Pro features are unlocked on your account.</p>
+            <p class="text-[11px] text-emerald-100/80">All Pro features are unlocked for life on your account.</p>
           </div>
         `;
       } else if (!fbUser) {
         actionHtml = `
           <div class="rounded-2xl p-3.5 space-y-2.5 text-center" style="background:rgba(251,191,36,0.1); border:1px solid rgba(251,191,36,0.3);">
-            <p class="text-xs font-semibold text-amber-200">Sign in first so Pro stays saved to your account on both web and APK.</p>
+            <p class="text-xs font-semibold text-amber-200">Sign in first so your trial & Pro unlock stay saved on both web and APK.</p>
             <button id="pro-goto-signin-btn" type="button" class="w-full py-2.5 rounded-xl font-bold text-xs text-slate-950 transition" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);">
               Go to Settings & Sign In
             </button>
           </div>
         `;
-      } else if (fbProRequest && fbProRequest.status === 'pending') {
+      } else if (fbProRequest && fbProRequest.status === 'pending' && !fbProEditingTrx) {
         actionHtml = `
           <div class="rounded-2xl p-3.5 space-y-2.5" style="background:rgba(251,191,36,0.12); border:1px solid rgba(251,191,36,0.35);">
             <div class="flex items-center justify-between gap-2">
@@ -2114,7 +2259,27 @@
           </div>
         `;
       } else {
-        actionHtml = `
+        const trialDaysLeft = getTrialDaysLeft();
+        const trialBannerHtml = !fbProTrial ? `
+          <div class="rounded-2xl p-3.5 space-y-2 text-center" style="background:rgba(16,185,129,0.14); border:1px solid rgba(52,211,153,0.38);">
+            <p class="text-xs font-bold text-emerald-300">Want to try first? Start a free 5-day trial!</p>
+            <p class="text-[10.5px] text-emerald-100/80">Full access to Qada, Widget, Rank Cosmetics & Unlimited Deeds. No payment required.</p>
+            <button id="pro-start-trial-btn" type="button" class="w-full py-2.5 rounded-xl text-xs font-extrabold text-slate-950" style="background:linear-gradient(135deg,#34d399,#10b981);">
+              Start 5-Day Free Trial
+            </button>
+          </div>
+        ` : trialDaysLeft > 0 ? `
+          <div class="rounded-2xl p-3 text-center space-y-0.5" style="background:rgba(56,189,248,0.14); border:1px solid rgba(56,189,248,0.38);">
+            <p class="text-xs font-bold text-sky-300">Free Trial Active · ${trialDaysLeft} ${trialDaysLeft === 1 ? 'day' : 'days'} left</p>
+            <p class="text-[10.5px] text-sky-100/80">Upgrade below anytime to keep Pro forever.</p>
+          </div>
+        ` : `
+          <div class="rounded-2xl p-2.5 text-center" style="background:rgba(244,63,94,0.14); border:1px solid rgba(244,63,94,0.35);">
+            <p class="text-[11px] font-bold text-rose-300">Your 5-day free trial has ended. Upgrade below to keep Pro.</p>
+          </div>
+        `;
+        const canCancelEdit = !!(fbProEditingTrx && fbProRequest && fbProRequest.status === 'pending');
+        actionHtml = trialBannerHtml + `
           <div class="rounded-2xl p-3.5 space-y-2.5" style="background:rgba(226,19,110,0.12); border:1px solid rgba(226,19,110,0.35);">
             <div class="flex items-center justify-between gap-2">
               <div>
@@ -2128,15 +2293,18 @@
           <form id="pro-trx-form" class="space-y-2">
             <div>
               <label class="text-[10px] uppercase tracking-wider font-bold text-slate-300">Step 2 · bKash Transaction ID (TrxID)</label>
-              <input id="pro-trx-input" type="text" required placeholder="e.g. BL92X4K8QP" class="w-full mt-1 rounded-xl px-3 py-2.5 text-xs font-mono bg-white/10 text-white placeholder-slate-400 outline-none border border-white/15 focus:border-amber-400" />
+              <input id="pro-trx-input" type="text" maxlength="20" autocomplete="off" enterkeyhint="done" required placeholder="e.g. BL92X4K8QP" class="w-full mt-1 rounded-xl px-3 py-2.5 text-xs font-mono uppercase bg-white/10 text-white placeholder-slate-400 outline-none border border-white/15 focus:border-amber-400" />
             </div>
             <div>
               <label class="text-[10px] uppercase tracking-wider font-bold text-slate-300">Your bKash Number (optional)</label>
-              <input id="pro-sender-input" type="tel" placeholder="01XXXXXXXXX" class="w-full mt-1 rounded-xl px-3 py-2 text-xs bg-white/10 text-white placeholder-slate-400 outline-none border border-white/15 focus:border-amber-400" />
+              <input id="pro-sender-input" type="tel" maxlength="15" autocomplete="tel" placeholder="01XXXXXXXXX" class="w-full mt-1 rounded-xl px-3 py-2 text-xs bg-white/10 text-white placeholder-slate-400 outline-none border border-white/15 focus:border-amber-400" />
             </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl text-xs font-extrabold text-slate-950 transition" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);">
-              Submit for Verification
-            </button>
+            <div class="flex gap-2">
+              <button type="submit" class="flex-1 py-2.5 rounded-xl text-xs font-extrabold text-slate-950 transition" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);">
+                Submit for Verification
+              </button>
+              ${canCancelEdit ? `<button id="pro-cancel-edit-btn" type="button" class="px-3 py-2.5 rounded-xl text-xs font-semibold bg-white/10 text-slate-200">Cancel</button>` : ''}
+            </div>
           </form>
         `;
       }
@@ -2151,36 +2319,59 @@
         saveState(); render();
       });
 
-      const copyBtn = document.getElementById('pro-copy-bkash-btn');
-      if (copyBtn) copyBtn.addEventListener('click', () => {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(PRO_BKASH_NUMBER).then(() => showToast('bKash number copied!')).catch(() => showToast(PRO_BKASH_NUMBER));
-        } else {
-          showToast(PRO_BKASH_NUMBER);
+      const trialBtn = document.getElementById('pro-start-trial-btn');
+      if (trialBtn) trialBtn.addEventListener('click', async () => {
+        trialBtn.disabled = true;
+        trialBtn.textContent = 'Activating...';
+        await startProTrial();
+        if (document.body.contains(trialBtn)) {
+          trialBtn.disabled = false;
+          trialBtn.textContent = 'Start 5-Day Free Trial';
         }
       });
 
+      const copyBtn = document.getElementById('pro-copy-bkash-btn');
+      if (copyBtn) copyBtn.addEventListener('click', () => copyTextSafe(PRO_BKASH_NUMBER, 'bKash number copied!'));
+
       const checkBtn = document.getElementById('pro-check-status-btn');
-      if (checkBtn) checkBtn.addEventListener('click', () => checkProStatus(false));
+      if (checkBtn) checkBtn.addEventListener('click', async () => {
+        checkBtn.disabled = true;
+        checkBtn.textContent = 'Checking...';
+        await checkProStatus(false);
+        if (document.body.contains(checkBtn)) {
+          checkBtn.disabled = false;
+          checkBtn.textContent = 'Check Status';
+        }
+      });
 
       const editBtn = document.getElementById('pro-edit-trx-btn');
       if (editBtn) editBtn.addEventListener('click', () => {
-        fbProRequest = null;
+        fbProEditingTrx = true;
+        renderProModal();
+      });
+
+      const cancelEditBtn = document.getElementById('pro-cancel-edit-btn');
+      if (cancelEditBtn) cancelEditBtn.addEventListener('click', () => {
+        fbProEditingTrx = false;
         renderProModal();
       });
 
       const form = document.getElementById('pro-trx-form');
-      if (form) form.addEventListener('submit', (e) => {
+      if (form) form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const btn = form.querySelector('button[type="submit"]');
+        if (btn) { btn.disabled = true; btn.textContent = 'Submitting...'; }
         const trx = (document.getElementById('pro-trx-input') || {}).value;
         const sender = (document.getElementById('pro-sender-input') || {}).value;
-        submitProRequest(trx, sender);
+        await submitProRequest(trx, sender);
+        if (btn && document.body.contains(btn)) { btn.disabled = false; btn.textContent = 'Submit for Verification'; }
       });
     }
 
     function openProModal() {
       const m = document.getElementById('pro-modal');
       if (!m) return;
+      fbProEditingTrx = false;
       renderProModal();
       m.classList.remove('hidden');
       if (fbUser && fbDb) checkProStatus(true);
@@ -2188,7 +2379,63 @@
     }
 
     function closeProModal() {
+      fbProEditingTrx = false;
       const m = document.getElementById('pro-modal');
+      if (m) m.classList.add('hidden');
+    }
+
+    const PRO_TRIAL_PROMPT_KEY = 'meezan_trial_nudge_last_v1';
+    const PRO_TRIAL_PROMPT_INTERVAL_MS = 3 * 86400000;
+
+    function shouldShowGuestTrialNudge(nowMs = Date.now()) {
+      if (fbUser || isProUser()) return false;
+      try {
+        const lastRaw = localStorage.getItem(PRO_TRIAL_PROMPT_KEY);
+        const lastMs = lastRaw ? Number(lastRaw) : 0;
+        if (Number.isFinite(lastMs) && lastMs > 0 && (nowMs - lastMs) < PRO_TRIAL_PROMPT_INTERVAL_MS) {
+          return false;
+        }
+      } catch (e) {}
+      return true;
+    }
+
+    function markGuestTrialNudgeShown(nowMs = Date.now()) {
+      try { localStorage.setItem(PRO_TRIAL_PROMPT_KEY, String(nowMs)); } catch (e) {}
+    }
+
+    let guestTrialTimer = null;
+    let guestTrialRetries = 0;
+    function scheduleGuestTrialNudge(delayMs = 5500) {
+      if (guestTrialTimer) clearTimeout(guestTrialTimer);
+      guestTrialTimer = setTimeout(() => {
+        guestTrialTimer = null;
+        maybeShowGuestTrialNudge();
+      }, delayMs);
+    }
+
+    function maybeShowGuestTrialNudge() {
+      if (!shouldShowGuestTrialNudge()) return false;
+      const tourActive = (typeof activeTourTab !== 'undefined' && !!activeTourTab);
+      const blocked = !state || !state.locationPrompted || tourActive || (typeof isAnyModalOpen === 'function' && isAnyModalOpen());
+      if (blocked) {
+        if (guestTrialRetries < 8) {
+          guestTrialRetries++;
+          scheduleGuestTrialNudge(6000);
+        }
+        return false;
+      }
+      const m = document.getElementById('trial-nudge-modal');
+      if (!m) return false;
+      markGuestTrialNudgeShown();
+      m.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+      logAnalyticsEvent('guest_trial_nudge_shown');
+      return true;
+    }
+
+    function closeGuestTrialNudge() {
+      if (guestTrialTimer) { clearTimeout(guestTrialTimer); guestTrialTimer = null; }
+      const m = document.getElementById('trial-nudge-modal');
       if (m) m.classList.add('hidden');
     }
 
@@ -2241,13 +2488,17 @@
             const prevUid = fbUser ? fbUser.uid : null;
             fbUser = user || null;
             const nextUid = fbUser ? fbUser.uid : null;
+            if (prevUid !== nextUid) {
+              fbProActive = false;
+              fbProRequest = null;
+              fbProTrial = null;
+              fbProEditingTrx = false;
+            }
             if (fbUser) {
+              closeGuestTrialNudge();
               fbDraftPass = '';
               await pullCloudState(true);
               await checkProStatus(true);
-            } else {
-              fbProActive = false;
-              fbProRequest = null;
             }
             if (prevUid !== nextUid) render();
           });
@@ -2407,6 +2658,8 @@
         fbUser = null;
         fbProActive = false;
         fbProRequest = null;
+        fbProTrial = null;
+        fbProEditingTrx = false;
         fbLastSynced = null;
         fbStatusMsg = '';
         fbDraftPass = '';
@@ -2439,9 +2692,15 @@
     function applyTheme() {
       const html = document.documentElement;
       html.classList.remove('dark-theme', 'dawn-theme', 'emerald-theme', 'amber-theme', 'indigo-theme', 'medina-theme', 'obsidian-theme');
-      if (state.theme === 'dark') html.classList.add('dark-theme');
-      else if (state.theme !== 'light' && THEME_COSMETICS.some(tc => tc.id === state.theme)) {
-        html.classList.add(state.theme + '-theme');
+      const activeTc = THEME_COSMETICS.find(tc => tc.id === state.theme);
+      if (state.theme === 'dark') {
+        html.classList.add('dark-theme');
+      } else if (activeTc && activeTc.id !== 'light') {
+        if (activeTc.pro && (typeof isProUser !== 'function' || !isProUser())) {
+          html.classList.add('dark-theme');
+        } else {
+          html.classList.add(activeTc.id + '-theme');
+        }
       }
       const nav = document.getElementById('bottom-nav');
       nav.style.background = 'var(--nav-bg)';
@@ -2588,14 +2847,14 @@
         p.status = p.status === 'excused' ? 'done' : 'excused';
         p.source = 'manual';
         saveState(); render();
-        showToast(`${p.name}: ${p.status === 'excused' ? 'Paused' : 'Done'}`);
+        showToast(`${tPrayer(p.id)}: ${p.status === 'excused' ? t('paused') : t('done')}`);
         return;
       }
-      const prevSt = p.status; const prevSrc = p.source;
+      const prevSt = p.status; const prevSrc = p.source; const prevXp = state.xp;
       if (p.status === 'pending' || p.status === 'excused') {
         p.status = 'done'; p.source = 'manual';
         const got = awardXP(50);
-        showToast(`${tPrayer(p.id)} marked done (+${got} XP)`, () => { p.status = prevSt; p.source = prevSrc; awardXP(-50); updateTodayTrend(); saveState(); render(); });
+        showToast(`${tPrayer(p.id)} marked done (+${got} XP)`, () => { p.status = prevSt; p.source = prevSrc; state.xp = prevXp; updateTodayTrend(); saveState(); render(); });
       } else if (p.status === 'done') {
         p.status = 'late'; p.source = 'manual';
         awardXP(-30, `${tPrayer(p.id)} marked late`);
@@ -2711,10 +2970,11 @@
     function togglePrayerRule(id, e) {
       e.stopPropagation();
       const p = state.prayers.find(x => x.id === id);
+      if (!p) return;
       const order = ['global', 'autofill', 'autocross'];
       p.rule = order[(order.indexOf(p.rule) + 1) % order.length];
       saveState(); render();
-      showToast(`${p.name} → ${p.rule === 'global' ? `Global (${state.globalAutoRule === 'autofill' ? t('autoFill') : t('autoMiss')})` : (p.rule === 'autofill' ? 'Auto Fill' : 'Auto Miss')}`);
+      showToast(`${tPrayer(p.id)} → ${p.rule === 'global' ? `Global (${state.globalAutoRule === 'autofill' ? t('autoFill') : t('autoMiss')})` : (p.rule === 'autofill' ? t('autoFill') : t('autoMiss'))}`);
     }
 
     function toggleDeedRule(id, e) {
@@ -2740,9 +3000,10 @@
         return;
       }
       const prev = { status: d.status, source: d.source, count: d.count, streak: d.streak };
-      const undoDeed = (xpDiff) => () => {
+      const prevXp = state.xp;
+      const undoDeed = () => () => {
         Object.assign(d, prev);
-        if (xpDiff) awardXP(-xpDiff);
+        state.xp = prevXp;
         saveState(); render();
       };
       if (d.target > 1 && d.status !== 'done') {
@@ -2750,19 +3011,19 @@
         if (d.count >= d.target) {
           d.status = 'done'; d.source = 'manual'; d.streak += 1;
           const got = awardXP(d.xp);
-          showToast(`${d.title} done (+${got} XP)`, undoDeed(d.xp));
+          showToast(`${d.title} done (+${got} XP)`, undoDeed());
         } else {
-          showToast(`${d.title}: ${d.count}/${d.target}`, undoDeed(0));
+          showToast(`${d.title}: ${d.count}/${d.target}`, undoDeed());
         }
       } else if (d.status === 'done') {
         d.status = 'missed'; d.source = 'manual'; d.count = 0;
         if (prev.source !== 'auto_fill') d.streak = Math.max(0, (d.streak || 0) - 1);
         awardXP(-d.xp);
-        showToast(`${d.title} marked missed`, undoDeed(-d.xp));
+        showToast(`${d.title} marked missed`, undoDeed());
       } else {
         d.status = 'done'; d.source = 'manual'; d.count = d.target; d.streak += 1;
         const got = awardXP(d.xp);
-        showToast(`${d.title} done (+${got} XP)`, undoDeed(d.xp));
+        showToast(`${d.title} done (+${got} XP)`, undoDeed());
       }
       saveState(); render();
       checkDailyMilestones();
@@ -3380,12 +3641,12 @@
               </p>
               <div class="space-y-2 rounded-2xl p-3" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.09);">
                 <div class="flex items-center gap-2 text-xs text-slate-100"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Full Qada Tracker & Calculator</div>
-                <div class="flex items-center gap-2 text-xs text-slate-100"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Dawn Theme & Progression Cosmetics</div>
+                <div class="flex items-center gap-2 text-xs text-slate-100"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> 6 Rank Cosmetic Themes (Dawn → Obsidian)</div>
                 <div class="flex items-center gap-2 text-xs text-slate-100"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Home Screen Widget</div>
                 <div class="flex items-center gap-2 text-xs text-slate-100"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Unlimited Custom Deeds (Free: 3 max)</div>
               </div>
               <button id="qada-unlock-pro-btn" type="button" class="w-full py-3 rounded-2xl text-xs font-extrabold text-slate-950 transition" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);">
-                ${fbProRequest && fbProRequest.status === 'pending' ? 'Verification Pending — Check Status' : `Unlock Meezan Pro · ৳${PRO_PRICE_BDT} (bKash)`}
+                ${fbProRequest && fbProRequest.status === 'pending' ? 'Verification Pending — Check Status' : !fbProTrial ? 'Try Meezan Pro Free for 5 Days' : `Unlock Meezan Pro · ৳${PRO_PRICE_BDT} (bKash)`}
               </button>
             </div>
           </div>
@@ -3838,13 +4099,13 @@
               <div class="min-w-0">
                 <h3 class="text-xs font-extrabold flex items-center gap-1.5 text-white">
                   Meezan Pro
-                  ${isProUser() ? '<span class="text-[9px] px-2 py-0.5 rounded-full font-extrabold tracking-wide" style="background:#10b981; color:#052e16;">ACTIVE</span>' : fbProRequest && fbProRequest.status === 'pending' ? '<span class="text-[9px] px-2 py-0.5 rounded-full font-extrabold tracking-wide" style="background:#fbbf24; color:#0f172a;">PENDING</span>' : `<span class="text-[9px] px-2 py-0.5 rounded-full font-extrabold tracking-wide" style="background:#fbbf24; color:#0f172a;">৳${PRO_PRICE_BDT}</span>`}
+                  ${isPaidPro() ? '<span class="text-[9px] px-2 py-0.5 rounded-full font-extrabold tracking-wide" style="background:#10b981; color:#052e16;">ACTIVE</span>' : isTrialActive() ? `<span class="text-[9px] px-2 py-0.5 rounded-full font-extrabold tracking-wide" style="background:#38bdf8; color:#082f49;">TRIAL · ${getTrialDaysLeft()}d</span>` : fbProRequest && fbProRequest.status === 'pending' ? '<span class="text-[9px] px-2 py-0.5 rounded-full font-extrabold tracking-wide" style="background:#fbbf24; color:#0f172a;">PENDING</span>' : hasTrialEnded() ? '<span class="text-[9px] px-2 py-0.5 rounded-full font-extrabold tracking-wide" style="background:#fb7185; color:#4c0519;">TRIAL ENDED</span>' : `<span class="text-[9px] px-2 py-0.5 rounded-full font-extrabold tracking-wide" style="background:#fbbf24; color:#0f172a;">5-DAY TRIAL</span>`}
                 </h3>
-                <p class="text-[11px] font-medium truncate" style="color:#d1fae5;">${isProUser() ? 'All Pro features unlocked' : fbProRequest && fbProRequest.status === 'pending' ? 'bKash TrxID waiting verification' : 'Qada, Cosmetics, Widget & Unlimited Deeds'}</p>
+                <p class="text-[11px] font-medium truncate" style="color:#d1fae5;">${isPaidPro() ? 'All Pro features unlocked' : isTrialActive() ? `Free trial active — upgrade for ৳${PRO_PRICE_BDT}` : fbProRequest && fbProRequest.status === 'pending' ? 'bKash TrxID waiting verification' : hasTrialEnded() ? `Upgrade to Lifetime Pro for ৳${PRO_PRICE_BDT}` : `Try free for 5 days, then ৳${PRO_PRICE_BDT} once`}</p>
               </div>
             </div>
             <button id="settings-open-pro-btn" type="button" class="px-3.5 py-2 rounded-xl text-[11px] font-extrabold shrink-0" style="background:#fbbf24; color:#0f172a;">
-              ${isProUser() ? 'View' : fbProRequest && fbProRequest.status === 'pending' ? 'Status' : 'Upgrade'}
+              ${isPaidPro() ? 'View' : (isTrialActive() || hasTrialEnded()) ? 'Upgrade' : fbProRequest && fbProRequest.status === 'pending' ? 'Status' : 'Try Free'}
             </button>
           </div>
           <h2 class="text-xl font-bold tracking-tight">${t('settings')}</h2>
@@ -3984,7 +4245,7 @@
                 const label = tc.id === 'light' ? t('light') : tc.id === 'dark' ? t('night') : tc.label;
                 const needsPro = tc.pro && !isProUser();
                 const needsRank = !needsPro && tc.minXP > 0 && state.xp < tc.minXP;
-                const active = state.theme === tc.id;
+                const active = (state.theme === tc.id && !needsPro && !needsRank) || (tc.id === 'dark' && state.theme !== 'light' && state.theme !== 'dark' && !isProUser());
                 return `
                   <button data-theme="${tc.id}" class="theme-btn rounded-xl py-2.5 px-2.5 text-xs font-semibold border transition flex items-center justify-between gap-1.5 ${active ? 'border-amber-400 bg-amber-400/15 text-amber-400' : 'border-transparent bg-slate-500/10 muted-text'}">
                     <span class="flex items-center gap-2 min-w-0">
@@ -4867,7 +5128,7 @@
       const fbClearCfgBtn = document.getElementById('fb-clear-config-btn');
       if (fbClearCfgBtn) fbClearCfgBtn.addEventListener('click', () => {
         try { localStorage.removeItem(FIREBASE_CFG_KEY); } catch (e) {}
-        fbInitialized = false; fbAuth = null; fbDb = null; fbUser = null; fbProActive = false; fbProRequest = null; fbStatusMsg = '';
+        fbInitialized = false; fbAuth = null; fbDb = null; fbUser = null; fbProActive = false; fbProRequest = null; fbProTrial = null; fbProEditingTrx = false; fbStatusMsg = '';
         initFirebaseIfReady();
         render();
         showToast('Custom Firebase config cleared');
@@ -5513,7 +5774,7 @@
     }
 
     function isAnyModalOpen() {
-      return ['pro-modal', 'update-modal', 'info-modal', 'history-confirm-modal', 'celebrate-modal', 'location-modal', 'deed-modal', 'qada-timeline-modal', 'reset-streak-modal', 'task-actions-modal', 'qibla-modal', 'cycle-modal', 'qada-info-modal']
+      return ['trial-nudge-modal', 'pro-modal', 'update-modal', 'info-modal', 'history-confirm-modal', 'celebrate-modal', 'location-modal', 'deed-modal', 'qada-timeline-modal', 'reset-streak-modal', 'task-actions-modal', 'qibla-modal', 'cycle-modal', 'qada-info-modal']
         .some(id => {
           const el = document.getElementById(id);
           return el && !el.classList.contains('hidden');
@@ -5694,6 +5955,10 @@
         saveState();
       }
       activeTourTab = null;
+      if (typeof scheduleGuestTrialNudge === 'function' && typeof shouldShowGuestTrialNudge === 'function' && shouldShowGuestTrialNudge()) {
+        guestTrialRetries = 0;
+        scheduleGuestTrialNudge(3500);
+      }
       const overlay = document.getElementById('tour-overlay');
       if (overlay) {
         overlay.classList.remove('tour-visible');
@@ -5809,9 +6074,14 @@
       if (activeTourTab) { closeTour(false); return; }
       const qm = document.getElementById('qibla-modal');
       if (qm && !qm.classList.contains('hidden')) { stopCompassListening(true); qm.classList.add('hidden'); return; }
-      ['pro-modal','update-modal','info-modal','history-confirm-modal','celebrate-modal','deed-modal','qada-timeline-modal','reset-streak-modal','task-actions-modal','cycle-modal','qada-info-modal'].forEach(id => {
+      const tn = document.getElementById('trial-nudge-modal');
+      if (tn && !tn.classList.contains('hidden')) { closeGuestTrialNudge(); return; }
+      const pm = document.getElementById('pro-modal');
+      if (pm && !pm.classList.contains('hidden')) { closeProModal(); return; }
+      ['update-modal','info-modal','history-confirm-modal','celebrate-modal','deed-modal','qada-timeline-modal','reset-streak-modal','task-actions-modal','cycle-modal','qada-info-modal'].forEach(id => {
         const el = document.getElementById(id);
         if (el && !el.classList.contains('hidden')) {
+          if (id === 'update-modal') updateDismissedThisSession = true;
           if (id === 'reset-streak-modal') pendingResetTarget = null;
           if (id === 'history-confirm-modal') pendingHistoryAction = null;
           el.classList.add('hidden');
@@ -6037,6 +6307,7 @@
       state.locationPrompted = true;
       saveState();
       if (startTour) maybeStartTabTour('prayer');
+      scheduleGuestTrialNudge(4500);
     }
 
     const locAllowBtn = document.getElementById('loc-allow-btn');
@@ -6103,9 +6374,10 @@
     const UPDATE_REPO_API = 'https://api.github.com/repos/adamisme24-crypto/Meejan-App/releases/latest';
     const UPDATE_FALLBACK_URL = 'https://github.com/adamisme24-crypto/Meejan-App/releases/latest';
     let updateDismissedThisSession = false;
+    let updateCheckInFlight = false;
 
     function compareVersions(remoteTag, localVer) {
-      const parse = (v) => String(v || '').replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+      const parse = (v) => String(v || '').replace(/^[^\d]*/, '').split('.').map(n => parseInt(n, 10) || 0);
       const a = parse(remoteTag), b = parse(localVer);
       for (let i = 0; i < Math.max(a.length, b.length); i++) {
         const av = a[i] || 0, bv = b[i] || 0;
@@ -6116,10 +6388,19 @@
     }
 
     async function checkForAppUpdates(quiet = true) {
+      if (updateCheckInFlight) return;
       if (quiet && updateDismissedThisSession) return;
+      if (quiet && (
+        (typeof activeTourTab !== 'undefined' && !!activeTourTab) ||
+        (typeof isAnyModalOpen === 'function' && isAnyModalOpen())
+      )) return;
+      updateCheckInFlight = true;
       try {
         if (!quiet) showToast('Checking for updates...');
-        const res = await fetch(UPDATE_REPO_API, { headers: { Accept: 'application/vnd.github+json' } });
+        const res = await fetch(UPDATE_REPO_API, {
+          cache: 'no-store',
+          headers: { Accept: 'application/vnd.github+json' }
+        });
         if (!res.ok) throw new Error('status ' + res.status);
         const data = await res.json();
         const tag = String((data && data.tag_name) || '').trim();
@@ -6127,17 +6408,24 @@
           if (!quiet) showToast(`You're on the latest version (v${APP_VERSION})`);
           return;
         }
+        if (quiet && (
+          updateDismissedThisSession ||
+          (typeof activeTourTab !== 'undefined' && !!activeTourTab) ||
+          (typeof isAnyModalOpen === 'function' && isAnyModalOpen())
+        )) return;
+        const dispTag = /^v/i.test(tag) ? tag : 'v' + tag;
         const apkAsset = Array.isArray(data.assets) ? data.assets.find(a => String(a.name || '').toLowerCase().endsWith('.apk')) : null;
         const dlUrl = (apkAsset && apkAsset.browser_download_url) || data.html_url || UPDATE_FALLBACK_URL;
         const modal = document.getElementById('update-modal');
         const verEl = document.getElementById('update-version-label');
         const notesEl = document.getElementById('update-notes-body');
         const linkEl = document.getElementById('update-download-link');
-        if (verEl) verEl.textContent = `v${APP_VERSION} → ${tag}`;
+        if (verEl) verEl.textContent = `v${APP_VERSION} → ${dispTag}`;
         if (notesEl) {
-          const cleanBody = String(data.body || '').trim().slice(0, 220);
+          const fullBody = String(data.body || '').trim();
+          const cleanBody = fullBody.slice(0, 220);
           notesEl.textContent = cleanBody
-            ? `${cleanBody}${String(data.body || '').length > 220 ? '…' : ''}`
+            ? `${cleanBody}${fullBody.length > 220 ? '…' : ''}`
             : 'A newer version of Meezan is available on GitHub. Your saved data stays safe when installing over the old app.';
         }
         if (linkEl) linkEl.href = dlUrl;
@@ -6147,6 +6435,8 @@
         }
       } catch (e) {
         if (!quiet) showToast('Could not check updates — check internet');
+      } finally {
+        updateCheckInFlight = false;
       }
     }
 
@@ -6159,6 +6449,22 @@
       });
     });
     const updModalEl = document.getElementById('update-modal');
+    const trialNudgeSignBtn = document.getElementById('trial-nudge-signin-btn');
+    if (trialNudgeSignBtn) trialNudgeSignBtn.addEventListener('click', () => {
+      closeGuestTrialNudge();
+      state.tab = 'settings';
+      saveState(); render();
+    });
+    const trialNudgeLaterBtn = document.getElementById('trial-nudge-later-btn');
+    if (trialNudgeLaterBtn) trialNudgeLaterBtn.addEventListener('click', closeGuestTrialNudge);
+    const trialNudgeEl = document.getElementById('trial-nudge-modal');
+    if (trialNudgeEl) trialNudgeEl.addEventListener('click', (e) => {
+      if (e.target.id === 'trial-nudge-modal') closeGuestTrialNudge();
+    });
+    const celModalEl = document.getElementById('celebrate-modal');
+    if (celModalEl) celModalEl.addEventListener('click', (e) => {
+      if (e.target.id === 'celebrate-modal') celModalEl.classList.add('hidden');
+    });
     const closeProBtn = document.getElementById('close-pro-modal');
     if (closeProBtn) closeProBtn.addEventListener('click', closeProModal);
     const proModalEl = document.getElementById('pro-modal');
@@ -6175,6 +6481,13 @@
     window.addEventListener('load', () => {
       initFirebaseIfReady();
       setTimeout(() => checkForAppUpdates(true), 3500);
+      scheduleGuestTrialNudge(5500);
+    });
+    window.addEventListener('online', () => {
+      if (fbDb) {
+        if (!fbStatsRecorded) recordAnonymousAppOpen();
+        if (fbUser) checkProStatus(true);
+      }
     });
     if (typeof runDailyRolloverIfNeeded === 'function') runDailyRolloverIfNeeded();
     render();
