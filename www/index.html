@@ -79,6 +79,103 @@
       --card-shadow: 0 2px 12px -4px rgba(124, 45, 18, 0.10);
     }
 
+    html.emerald-theme {
+      --bg-page: #041512;
+      --bg-app: #061c18;
+      --bg-card: rgba(10, 42, 36, 0.86);
+      --bg-card-hover: #0e3830;
+      --bg-soft: rgba(45, 212, 191, 0.08);
+      --bg-input: #0a2d27;
+      --border-subtle: rgba(45, 212, 191, 0.16);
+      --text-main: #ecfdf5;
+      --text-muted: #8fb8ad;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.16);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.16);
+      --hero-bg: linear-gradient(135deg, #065f46 0%, #062822 100%);
+      --hero-border: rgba(45, 212, 191, 0.34);
+      --nav-bg: rgba(5, 24, 20, 0.95);
+      --pattern-opacity: 0.05;
+      --card-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.55);
+    }
+
+    html.amber-theme {
+      --bg-page: #140c06;
+      --bg-app: #1c1108;
+      --bg-card: rgba(42, 25, 12, 0.86);
+      --bg-card-hover: #36200f;
+      --bg-soft: rgba(251, 146, 60, 0.08);
+      --bg-input: #2b1a0c;
+      --border-subtle: rgba(251, 146, 60, 0.18);
+      --text-main: #fff7ed;
+      --text-muted: #c7a68a;
+      --accent: #fb923c;
+      --accent-soft: rgba(251, 146, 60, 0.16);
+      --hero-bg: linear-gradient(135deg, #9a3412 0%, #431407 100%);
+      --hero-border: rgba(251, 146, 60, 0.38);
+      --nav-bg: rgba(24, 14, 7, 0.95);
+      --pattern-opacity: 0.05;
+      --card-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.55);
+    }
+
+    html.indigo-theme {
+      --bg-page: #090b1c;
+      --bg-app: #0e1129;
+      --bg-card: rgba(22, 27, 62, 0.86);
+      --bg-card-hover: #1d2452;
+      --bg-soft: rgba(129, 140, 248, 0.09);
+      --bg-input: #171c42;
+      --border-subtle: rgba(129, 140, 248, 0.18);
+      --text-main: #eef2ff;
+      --text-muted: #a1a9d6;
+      --accent: #818cf8;
+      --accent-soft: rgba(129, 140, 248, 0.18);
+      --hero-bg: linear-gradient(135deg, #312e81 0%, #111536 100%);
+      --hero-border: rgba(129, 140, 248, 0.38);
+      --nav-bg: rgba(11, 14, 34, 0.95);
+      --pattern-opacity: 0.05;
+      --card-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.55);
+    }
+
+    html.medina-theme {
+      --bg-page: #14081c;
+      --bg-app: #1b0c26;
+      --bg-card: rgba(41, 20, 58, 0.86);
+      --bg-card-hover: #351a4c;
+      --bg-soft: rgba(192, 132, 252, 0.09);
+      --bg-input: #2a153b;
+      --border-subtle: rgba(192, 132, 252, 0.20);
+      --text-main: #faf5ff;
+      --text-muted: #bfa3d4;
+      --accent: #c084fc;
+      --accent-soft: rgba(192, 132, 252, 0.18);
+      --hero-bg: linear-gradient(135deg, #581c87 0%, #240c38 100%);
+      --hero-border: rgba(192, 132, 252, 0.40);
+      --nav-bg: rgba(22, 10, 32, 0.95);
+      --pattern-opacity: 0.05;
+      --card-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.55);
+    }
+
+    html.obsidian-theme {
+      --bg-page: #050506;
+      --bg-app: #0a0a0c;
+      --bg-card: rgba(20, 20, 24, 0.90);
+      --bg-card-hover: #1d1d22;
+      --bg-soft: rgba(250, 204, 21, 0.08);
+      --bg-input: #141418;
+      --border-subtle: rgba(250, 204, 21, 0.22);
+      --text-main: #fefce8;
+      --text-muted: #b3ae99;
+      --accent: #facc15;
+      --accent-soft: rgba(250, 204, 21, 0.16);
+      --hero-bg: linear-gradient(135deg, #27210d 0%, #0d0d10 100%);
+      --hero-border: rgba(250, 204, 21, 0.48);
+      --nav-bg: rgba(8, 8, 10, 0.96);
+      --pattern-opacity: 0.05;
+      --card-shadow: 0 4px 18px -6px rgba(0, 0, 0, 0.72);
+    }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -108,8 +205,125 @@
       background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23065f46' stroke-width='1.1'%3E%3Cpath d='M36 4 L44 28 L68 36 L44 44 L36 68 L28 44 L4 36 L28 28 Z'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3C/g%3E%3C/svg%3E");
       background-size: 72px 72px;
     }
+
+    /* ============ SIGNATURE BACKGROUND DESIGNS PER RANK COSMETIC ============ */
+    /* Rank 2: Dawn — Sunrise Horizon & Arch Rays */
+    html.dawn-theme body {
+      background:
+        radial-gradient(circle at 50% -10%, rgba(251, 146, 60, 0.34), transparent 52%),
+        radial-gradient(circle at 88% 84%, rgba(244, 114, 182, 0.18), transparent 46%),
+        var(--bg-page);
+    }
+    html.dawn-theme .app-shell {
+      background:
+        radial-gradient(circle at 50% -4%, rgba(251, 146, 60, 0.30), transparent 44%),
+        radial-gradient(circle at 12% 92%, rgba(234, 88, 12, 0.14), transparent 42%),
+        var(--bg-app);
+    }
+    html.dawn-theme .app-shell::before {
+      opacity: 0.10;
+      background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c2410c' stroke-width='1.1'%3E%3Cpath d='M0 78 Q48 22 96 78'/%3E%3Cpath d='M16 78 Q48 40 80 78'/%3E%3Cline x1='48' y1='6' x2='48' y2='22'/%3E%3Cline x1='24' y1='16' x2='31' y2='28'/%3E%3Cline x1='72' y1='16' x2='65' y2='28'/%3E%3Ccircle cx='48' cy='78' r='10'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 96px 96px;
+    }
+
+    /* Rank 3: Emerald — Andalusian Octagonal Star Tilework */
+    html.emerald-theme body {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(45, 212, 191, 0.22), transparent 46%),
+        radial-gradient(circle at 86% 88%, rgba(16, 185, 129, 0.20), transparent 46%),
+        var(--bg-page);
+    }
+    html.emerald-theme .app-shell {
+      background:
+        radial-gradient(circle at 88% 8%, rgba(45, 212, 191, 0.22), transparent 42%),
+        radial-gradient(circle at 8% 86%, rgba(5, 150, 105, 0.24), transparent 44%),
+        var(--bg-app);
+    }
+    html.emerald-theme .app-shell::before {
+      opacity: 0.11;
+      background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%232dd4bf' stroke-width='0.9'%3E%3Cpolygon points='32,3 40,24 61,32 40,40 32,61 24,40 3,32 24,24'/%3E%3Crect x='17' y='17' width='30' height='30' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='8'/%3E%3Ccircle cx='0' cy='0' r='10'/%3E%3Ccircle cx='64' cy='0' r='10'/%3E%3Ccircle cx='0' cy='64' r='10'/%3E%3Ccircle cx='64' cy='64' r='10'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 64px 64px;
+    }
+
+    /* Rank 4: Amber — Desert Dunes & Sandstone Diamond Lattice */
+    html.amber-theme body {
+      background:
+        radial-gradient(circle at 82% 10%, rgba(251, 146, 60, 0.24), transparent 46%),
+        radial-gradient(circle at 16% 86%, rgba(217, 119, 6, 0.20), transparent 46%),
+        var(--bg-page);
+    }
+    html.amber-theme .app-shell {
+      background:
+        radial-gradient(circle at 86% 6%, rgba(251, 146, 60, 0.26), transparent 42%),
+        radial-gradient(circle at 10% 88%, rgba(180, 83, 9, 0.22), transparent 44%),
+        var(--bg-app);
+    }
+    html.amber-theme .app-shell::before {
+      opacity: 0.11;
+      background-image: url("data:image/svg+xml,%3Csvg width='88' height='64' viewBox='0 0 88 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23fb923c' stroke-width='0.95'%3E%3Cpath d='M0 24 Q22 6 44 24 T88 24'/%3E%3Cpath d='M0 44 Q22 26 44 44 T88 44'/%3E%3Cpath d='M44 2 L54 12 L44 22 L34 12 Z'/%3E%3Cpath d='M0 32 L10 42 L0 52 L-10 42 Z'/%3E%3Cpath d='M88 32 L98 42 L88 52 L78 42 Z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 88px 64px;
+    }
+
+    /* Rank 5: Indigo — Celestial Crescent & Starfield */
+    html.indigo-theme body {
+      background:
+        radial-gradient(circle at 20% 14%, rgba(129, 140, 248, 0.26), transparent 46%),
+        radial-gradient(circle at 84% 82%, rgba(99, 102, 241, 0.22), transparent 48%),
+        var(--bg-page);
+    }
+    html.indigo-theme .app-shell {
+      background:
+        radial-gradient(circle at 84% 8%, rgba(129, 140, 248, 0.26), transparent 42%),
+        radial-gradient(circle at 12% 84%, rgba(67, 56, 202, 0.24), transparent 46%),
+        var(--bg-app);
+    }
+    html.indigo-theme .app-shell::before {
+      opacity: 0.12;
+      background-image: url("data:image/svg+xml,%3Csvg width='104' height='104' viewBox='0 0 104 104' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23818cf8' stroke-width='0.9'%3E%3Cpath d='M28 18 A12 12 0 1 0 38 36 A9 9 0 1 1 28 18 Z'/%3E%3Cpolygon points='76,20 79,27 86,30 79,33 76,40 73,33 66,30 73,27'/%3E%3Cpolygon points='28,74 30,79 35,81 30,83 28,88 26,83 21,81 26,79'/%3E%3Ccircle cx='78' cy='76' r='1.6' fill='%23818cf8'/%3E%3Ccircle cx='54' cy='50' r='1.4' fill='%23818cf8'/%3E%3Ccircle cx='12' cy='54' r='1.2' fill='%23818cf8'/%3E%3Ccircle cx='92' cy='56' r='1.2' fill='%23818cf8'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 104px 104px;
+    }
+
+    /* Rank 6: Medina — Scalloped Mosque Arches & Hanging Lanterns */
+    html.medina-theme body {
+      background:
+        radial-gradient(circle at 80% 12%, rgba(192, 132, 252, 0.24), transparent 46%),
+        radial-gradient(circle at 18% 86%, rgba(147, 51, 234, 0.22), transparent 48%),
+        var(--bg-page);
+    }
+    html.medina-theme .app-shell {
+      background:
+        radial-gradient(circle at 88% 6%, rgba(192, 132, 252, 0.28), transparent 42%),
+        radial-gradient(circle at 8% 88%, rgba(126, 34, 206, 0.22), transparent 46%),
+        var(--bg-app);
+    }
+    html.medina-theme .app-shell::before {
+      opacity: 0.11;
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='92' viewBox='0 0 80 92' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c084fc' stroke-width='0.95'%3E%3Cpath d='M8 92 L8 42 Q8 16 40 6 Q72 16 72 42 L72 92'/%3E%3Cpath d='M18 92 L18 46 Q18 26 40 18 Q62 26 62 46 L62 92'/%3E%3Cline x1='40' y1='18' x2='40' y2='36'/%3E%3Cpath d='M34 42 L40 36 L46 42 L44 54 L36 54 Z'/%3E%3Ccircle cx='40' cy='46' r='2' fill='%23c084fc'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 80px 92px;
+    }
+
+    /* Rank 7: Obsidian — Gilded Royal Rosette & Double-Frame Geometry */
+    html.obsidian-theme body {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.22), transparent 46%),
+        radial-gradient(circle at 88% 90%, rgba(202, 138, 4, 0.14), transparent 44%),
+        var(--bg-page);
+    }
+    html.obsidian-theme .app-shell {
+      background:
+        radial-gradient(circle at 50% 2%, rgba(250, 204, 21, 0.20), transparent 40%),
+        radial-gradient(circle at 8% 92%, rgba(234, 179, 8, 0.12), transparent 42%),
+        var(--bg-app);
+    }
+    html.obsidian-theme .app-shell::before {
+      opacity: 0.11;
+      background-image: url("data:image/svg+xml,%3Csvg width='88' height='88' viewBox='0 0 88 88' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23facc15' stroke-width='0.85'%3E%3Ccircle cx='44' cy='44' r='34' stroke-dasharray='4 4'/%3E%3Ccircle cx='44' cy='44' r='24'/%3E%3Cpath d='M44 8 L52 36 L80 44 L52 52 L44 80 L36 52 L8 44 L36 36 Z'/%3E%3Crect x='26' y='26' width='36' height='36' transform='rotate(45 44 44)'/%3E%3Crect x='26' y='26' width='36' height='36'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 88px 88px;
+    }
+
     .app-shell > * { position: relative; z-index: 1; }
     .app-shell > #notif-banner,
+    .app-shell > #pro-modal,
     .app-shell > #deed-modal,
     .app-shell > #qada-timeline-modal,
     .app-shell > #reset-streak-modal,
@@ -170,7 +384,7 @@
       opacity: 0 !important;
       transform: translateY(4px) !important;
     }
-    html.dark-theme #tour-card, html.dawn-theme #tour-card {
+    html.dark-theme #tour-card, html.dawn-theme #tour-card, html.emerald-theme #tour-card, html.amber-theme #tour-card, html.indigo-theme #tour-card, html.medina-theme #tour-card, html.obsidian-theme #tour-card {
       background: #131f35;
       color: #f8fafc;
       border-color: rgba(255, 255, 255, 0.14);
@@ -185,7 +399,7 @@
       transform: rotate(45deg);
       pointer-events: none;
     }
-    html.dark-theme #tour-arrow, html.dawn-theme #tour-arrow {
+    html.dark-theme #tour-arrow, html.dawn-theme #tour-arrow, html.emerald-theme #tour-arrow, html.amber-theme #tour-arrow, html.indigo-theme #tour-arrow, html.medina-theme #tour-arrow, html.obsidian-theme #tour-arrow {
       border-color: rgba(255, 255, 255, 0.14);
     }
     .app-shell > #bottom-nav { position: absolute; z-index: 30; }
@@ -776,6 +990,27 @@
       </div>
     </div>
 
+    <!-- Meezan Pro (bKash TrxID) Modal -->
+    <div id="pro-modal" class="hidden absolute inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+      <div class="rounded-3xl w-full max-w-sm p-5 pop-in shadow-2xl space-y-4 border max-h-[90%] overflow-y-auto no-scrollbar" style="background: linear-gradient(160deg, #071f1a 0%, #0a1418 58%, #071117 100%); border-color: rgba(251,191,36,0.38); color: #f8fafc;">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, rgba(251,191,36,0.28), rgba(16,185,129,0.2)); border:1px solid rgba(251,191,36,0.45);">
+              <i data-lucide="crown" class="w-5 h-5" style="color:#fbbf24;"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold tracking-tight text-white">Meezan Pro</h3>
+              <p class="text-[11px] font-semibold" style="color:#fcd34d;">৳99 · One-time (Lifetime)</p>
+            </div>
+          </div>
+          <button id="close-pro-modal" type="button" aria-label="Close Pro modal" class="p-1.5 rounded-xl bg-white/10 text-slate-300 hover:text-white transition">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="pro-modal-body" class="space-y-3"></div>
+      </div>
+    </div>
+
     <!-- In-App GitHub Update Modal -->
     <div id="update-modal" class="hidden absolute inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="surface-card rounded-3xl w-full max-w-sm p-5 pop-in shadow-2xl space-y-3 border" style="border-color: rgba(251,191,36,0.35);">
@@ -980,13 +1215,24 @@
     };
 
     const RANKS = [
-      { level: 1, name: 'Seeker',     minXP: 0,      icon: 'compass',      bg: 'linear-gradient(135deg, rgba(56,189,248,0.28), rgba(15,23,42,0.9))',  border: 'rgba(56,189,248,0.45)',  color: '#38bdf8', perk: 'Default Night & Light themes' },
-      { level: 2, name: 'Beginner',   minXP: 750,    icon: 'sprout',       bg: 'linear-gradient(135deg, rgba(16,185,129,0.28), rgba(15,23,42,0.9))',  border: 'rgba(16,185,129,0.45)',  color: '#34d399', perk: 'Unlocks Dawn Dusk theme' },
-      { level: 3, name: 'Steady',     minXP: 3000,   icon: 'anchor',       bg: 'linear-gradient(135deg, rgba(20,184,166,0.28), rgba(15,23,42,0.9))',  border: 'rgba(20,184,166,0.45)',  color: '#2dd4bf', perk: 'Steady consistency milestone' },
-      { level: 4, name: 'Consistent', minXP: 10000,  icon: 'flame',        bg: 'linear-gradient(135deg, rgba(249,115,22,0.30), rgba(15,23,42,0.9))',  border: 'rgba(249,115,22,0.48)',  color: '#fb923c', perk: 'Consistent devotion milestone' },
-      { level: 5, name: 'Steadfast',  minXP: 30000,  icon: 'shield-check', bg: 'linear-gradient(135deg, rgba(99,102,241,0.30), rgba(15,23,42,0.9))',  border: 'rgba(99,102,241,0.48)',  color: '#818cf8', perk: 'Steadfast discipline milestone' },
-      { level: 6, name: 'Devoted',    minXP: 75000,  icon: 'moon-star',    bg: 'linear-gradient(135deg, rgba(168,85,247,0.32), rgba(15,23,42,0.9))',  border: 'rgba(168,85,247,0.50)',  color: '#c084fc', perk: 'Devoted worship milestone' },
-      { level: 7, name: 'Anchored',   minXP: 150000, icon: 'crown',        bg: 'linear-gradient(135deg, rgba(234,179,8,0.38), rgba(180,83,9,0.28))', border: 'rgba(250,204,21,0.65)',  color: '#fde047', perk: 'Highest rank emblem' }
+      { level: 1, name: 'Seeker',     minXP: 0,      icon: 'compass',      bg: 'linear-gradient(135deg, rgba(56,189,248,0.28), rgba(15,23,42,0.9))',  border: 'rgba(56,189,248,0.45)',  color: '#38bdf8', perk: 'Light & Night themes (Free)' },
+      { level: 2, name: 'Beginner',   minXP: 750,    icon: 'sprout',       bg: 'linear-gradient(135deg, rgba(16,185,129,0.28), rgba(15,23,42,0.9))',  border: 'rgba(16,185,129,0.45)',  color: '#34d399', perk: 'Dawn Sunrise theme (Pro cosmetic)' },
+      { level: 3, name: 'Steady',     minXP: 3000,   icon: 'anchor',       bg: 'linear-gradient(135deg, rgba(20,184,166,0.28), rgba(15,23,42,0.9))',  border: 'rgba(20,184,166,0.45)',  color: '#2dd4bf', perk: 'Emerald Oasis theme (Pro cosmetic)' },
+      { level: 4, name: 'Consistent', minXP: 10000,  icon: 'flame',        bg: 'linear-gradient(135deg, rgba(249,115,22,0.30), rgba(15,23,42,0.9))',  border: 'rgba(249,115,22,0.48)',  color: '#fb923c', perk: 'Amber Desert theme (Pro cosmetic)' },
+      { level: 5, name: 'Steadfast',  minXP: 30000,  icon: 'shield-check', bg: 'linear-gradient(135deg, rgba(99,102,241,0.30), rgba(15,23,42,0.9))',  border: 'rgba(99,102,241,0.48)',  color: '#818cf8', perk: 'Indigo Night theme (Pro cosmetic)' },
+      { level: 6, name: 'Devoted',    minXP: 75000,  icon: 'moon-star',    bg: 'linear-gradient(135deg, rgba(168,85,247,0.32), rgba(15,23,42,0.9))',  border: 'rgba(168,85,247,0.50)',  color: '#c084fc', perk: 'Royal Medina theme (Pro cosmetic)' },
+      { level: 7, name: 'Anchored',   minXP: 150000, icon: 'crown',        bg: 'linear-gradient(135deg, rgba(234,179,8,0.38), rgba(180,83,9,0.28))', border: 'rgba(250,204,21,0.65)',  color: '#fde047', perk: 'Gilded Obsidian theme (Pro cosmetic)' }
+    ];
+
+    const THEME_COSMETICS = [
+      { id: 'light',    label: 'Light',    rank: 1, minXP: 0,      pro: false, swatch: 'linear-gradient(135deg,#f8fafc,#e2e8f0)' },
+      { id: 'dark',     label: 'Night',    rank: 1, minXP: 0,      pro: false, swatch: 'linear-gradient(135deg,#1e293b,#0b1221)' },
+      { id: 'dawn',     label: 'Dawn',     rank: 2, minXP: 750,    pro: true,  swatch: 'linear-gradient(135deg,#fb923c,#9a3412)' },
+      { id: 'emerald',  label: 'Emerald',  rank: 3, minXP: 3000,   pro: true,  swatch: 'linear-gradient(135deg,#2dd4bf,#065f46)' },
+      { id: 'amber',    label: 'Amber',    rank: 4, minXP: 10000,  pro: true,  swatch: 'linear-gradient(135deg,#fb923c,#431407)' },
+      { id: 'indigo',   label: 'Indigo',   rank: 5, minXP: 30000,  pro: true,  swatch: 'linear-gradient(135deg,#818cf8,#312e81)' },
+      { id: 'medina',   label: 'Medina',   rank: 6, minXP: 75000,  pro: true,  swatch: 'linear-gradient(135deg,#c084fc,#581c87)' },
+      { id: 'obsidian', label: 'Obsidian', rank: 7, minXP: 150000, pro: true,  swatch: 'linear-gradient(135deg,#facc15,#141418)' }
     ];
 
     function rankBadgeIcon(r, unlocked = true, size = 'w-10 h-10', iconSize = 'w-5 h-5') {
@@ -1731,6 +1977,221 @@
         fbStatsRecorded = false;
       }
     }
+    // ============ MEEZAN PRO (bKash TrxID) ============
+    const PRO_BKASH_NUMBER = '01990563803';
+    const PRO_PRICE_BDT = 99;
+    const FREE_CUSTOM_DEED_LIMIT = 3;
+    let fbProActive = false;
+    let fbProRequest = null;
+
+    function isProUser() {
+      return !!fbProActive;
+    }
+
+    function getCustomDeedCount() {
+      return (state.deeds || []).filter(d => !PRESET_DEEDS.some(p => p.id === d.id)).length;
+    }
+
+    async function checkProStatus(quiet = true) {
+      if (!fbDb || !fbUser) {
+        fbProActive = false;
+        fbProRequest = null;
+        return false;
+      }
+      const prevActive = fbProActive;
+      const prevStatus = fbProRequest ? fbProRequest.status : null;
+      try {
+        const proSnap = await fbDb.collection('pro_users').doc(fbUser.uid).get();
+        if (proSnap.exists && proSnap.data() && proSnap.data().active === true) {
+          fbProActive = true;
+          fbProRequest = null;
+        } else {
+          fbProActive = false;
+          try {
+            const reqSnap = await fbDb.collection('pro_requests').doc(fbUser.uid).get();
+            fbProRequest = reqSnap.exists ? reqSnap.data() : null;
+          } catch (reqErr) {}
+        }
+        if (prevActive !== fbProActive || prevStatus !== (fbProRequest ? fbProRequest.status : null)) {
+          render();
+          const pm = document.getElementById('pro-modal');
+          if (pm && !pm.classList.contains('hidden')) renderProModal();
+        }
+        if (!quiet) {
+          if (fbProActive) showToast('Meezan Pro is active!');
+          else if (fbProRequest && fbProRequest.status === 'pending') showToast('Still waiting for verification');
+          else showToast('No active Pro unlock found yet');
+        }
+      } catch (e) {
+        if (!quiet) showToast('Could not check Pro status — check internet');
+      }
+      return fbProActive;
+    }
+
+    async function submitProRequest(trxId, senderNumber) {
+      if (!fbDb || !fbUser) {
+        showToast('Please sign in first in Settings');
+        return;
+      }
+      const cleanTrx = String(trxId || '').trim().toUpperCase();
+      const cleanSender = String(senderNumber || '').trim();
+      if (cleanTrx.length < 6) {
+        showToast('Enter a valid bKash Transaction ID');
+        return;
+      }
+      try {
+        const payload = {
+          uid: fbUser.uid,
+          email: fbUser.email || '',
+          trxId: cleanTrx,
+          senderNumber: cleanSender,
+          amount: PRO_PRICE_BDT,
+          method: 'bkash',
+          status: 'pending',
+          createdAt: new Date().toISOString()
+        };
+        await fbDb.collection('pro_requests').doc(fbUser.uid).set(payload);
+        fbProRequest = payload;
+        renderProModal();
+        render();
+        showToast('Submitted! We will verify your TrxID shortly.');
+      } catch (e) {
+        showToast('Could not submit — check internet or try again');
+      }
+    }
+
+    function renderProModal() {
+      const body = document.getElementById('pro-modal-body');
+      if (!body) return;
+      const perks = [
+        { icon: 'calendar-check', text: 'Full Qada Tracker & Calculator' },
+        { icon: 'palette', text: 'Dawn Theme & Progression Cosmetics' },
+        { icon: 'layout-grid', text: 'Home Screen Widget' },
+        { icon: 'sparkles', text: 'Unlimited Custom Deeds (Free: 3 max)' }
+      ];
+      const perksHtml = `
+        <div class="rounded-2xl p-3 space-y-2" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.09);">
+          ${perks.map(p => `
+            <div class="flex items-center gap-2.5 text-xs text-slate-100">
+              <div class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(16,185,129,0.18); color:#34d399;">
+                <i data-lucide="${p.icon}" class="w-3.5 h-3.5"></i>
+              </div>
+              <span class="font-medium">${p.text}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      let actionHtml = '';
+      if (isProUser()) {
+        actionHtml = `
+          <div class="rounded-2xl p-4 text-center space-y-1.5" style="background:rgba(16,185,129,0.16); border:1px solid rgba(52,211,153,0.4);">
+            <p class="text-sm font-extrabold text-emerald-300">You're a Meezan Pro Member</p>
+            <p class="text-[11px] text-emerald-100/80">All Pro features are unlocked on your account.</p>
+          </div>
+        `;
+      } else if (!fbUser) {
+        actionHtml = `
+          <div class="rounded-2xl p-3.5 space-y-2.5 text-center" style="background:rgba(251,191,36,0.1); border:1px solid rgba(251,191,36,0.3);">
+            <p class="text-xs font-semibold text-amber-200">Sign in first so Pro stays saved to your account on both web and APK.</p>
+            <button id="pro-goto-signin-btn" type="button" class="w-full py-2.5 rounded-xl font-bold text-xs text-slate-950 transition" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);">
+              Go to Settings & Sign In
+            </button>
+          </div>
+        `;
+      } else if (fbProRequest && fbProRequest.status === 'pending') {
+        actionHtml = `
+          <div class="rounded-2xl p-3.5 space-y-2.5" style="background:rgba(251,191,36,0.12); border:1px solid rgba(251,191,36,0.35);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-amber-300">Verification Pending</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-lg bg-black/30 text-amber-100">${escHtml(fbProRequest.trxId || '')}</span>
+            </div>
+            <p class="text-[11px] text-slate-200/85 leading-relaxed">We received your bKash Transaction ID. Verification can take up to 1 day — once approved, Pro unlocks automatically on your account.</p>
+            <div class="flex gap-2">
+              <button id="pro-check-status-btn" type="button" class="flex-1 py-2 rounded-xl text-xs font-bold text-slate-950" style="background:#fbbf24;">Check Status</button>
+              <button id="pro-edit-trx-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-200">Resubmit</button>
+            </div>
+          </div>
+        `;
+      } else {
+        actionHtml = `
+          <div class="rounded-2xl p-3.5 space-y-2.5" style="background:rgba(226,19,110,0.12); border:1px solid rgba(226,19,110,0.35);">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[10px] uppercase tracking-wider font-bold text-pink-200">Step 1 · bKash Send Money</p>
+                <p class="text-base font-extrabold tabular-nums text-white mt-0.5">${PRO_BKASH_NUMBER}</p>
+              </div>
+              <button id="pro-copy-bkash-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold text-white shrink-0" style="background:#e2136e;">Copy</button>
+            </div>
+            <p class="text-[11px] text-pink-100/85">Send <strong>৳${PRO_PRICE_BDT}</strong> (Send Money) to the number above, then enter your Transaction ID below. Verification can take up to <strong>1 day</strong>.</p>
+          </div>
+          <form id="pro-trx-form" class="space-y-2">
+            <div>
+              <label class="text-[10px] uppercase tracking-wider font-bold text-slate-300">Step 2 · bKash Transaction ID (TrxID)</label>
+              <input id="pro-trx-input" type="text" required placeholder="e.g. BL92X4K8QP" class="w-full mt-1 rounded-xl px-3 py-2.5 text-xs font-mono bg-white/10 text-white placeholder-slate-400 outline-none border border-white/15 focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="text-[10px] uppercase tracking-wider font-bold text-slate-300">Your bKash Number (optional)</label>
+              <input id="pro-sender-input" type="tel" placeholder="01XXXXXXXXX" class="w-full mt-1 rounded-xl px-3 py-2 text-xs bg-white/10 text-white placeholder-slate-400 outline-none border border-white/15 focus:border-amber-400" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl text-xs font-extrabold text-slate-950 transition" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);">
+              Submit for Verification
+            </button>
+          </form>
+        `;
+      }
+
+      body.innerHTML = perksHtml + actionHtml;
+      if (window.lucide) lucide.createIcons();
+
+      const goSign = document.getElementById('pro-goto-signin-btn');
+      if (goSign) goSign.addEventListener('click', () => {
+        closeProModal();
+        state.tab = 'settings';
+        saveState(); render();
+      });
+
+      const copyBtn = document.getElementById('pro-copy-bkash-btn');
+      if (copyBtn) copyBtn.addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(PRO_BKASH_NUMBER).then(() => showToast('bKash number copied!')).catch(() => showToast(PRO_BKASH_NUMBER));
+        } else {
+          showToast(PRO_BKASH_NUMBER);
+        }
+      });
+
+      const checkBtn = document.getElementById('pro-check-status-btn');
+      if (checkBtn) checkBtn.addEventListener('click', () => checkProStatus(false));
+
+      const editBtn = document.getElementById('pro-edit-trx-btn');
+      if (editBtn) editBtn.addEventListener('click', () => {
+        fbProRequest = null;
+        renderProModal();
+      });
+
+      const form = document.getElementById('pro-trx-form');
+      if (form) form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const trx = (document.getElementById('pro-trx-input') || {}).value;
+        const sender = (document.getElementById('pro-sender-input') || {}).value;
+        submitProRequest(trx, sender);
+      });
+    }
+
+    function openProModal() {
+      const m = document.getElementById('pro-modal');
+      if (!m) return;
+      renderProModal();
+      m.classList.remove('hidden');
+      if (fbUser && fbDb) checkProStatus(true);
+      logAnalyticsEvent('pro_modal_open');
+    }
+
+    function closeProModal() {
+      const m = document.getElementById('pro-modal');
+      if (m) m.classList.add('hidden');
+    }
+
     let fbUser = null;
     let fbSyncTimer = null;
     let fbLastSynced = null;
@@ -1783,6 +2244,10 @@
             if (fbUser) {
               fbDraftPass = '';
               await pullCloudState(true);
+              await checkProStatus(true);
+            } else {
+              fbProActive = false;
+              fbProRequest = null;
             }
             if (prevUid !== nextUid) render();
           });
@@ -1940,6 +2405,8 @@
       try {
         await fbAuth.signOut();
         fbUser = null;
+        fbProActive = false;
+        fbProRequest = null;
         fbLastSynced = null;
         fbStatusMsg = '';
         fbDraftPass = '';
@@ -1971,9 +2438,11 @@
 
     function applyTheme() {
       const html = document.documentElement;
-      html.classList.remove('dark-theme', 'dawn-theme');
+      html.classList.remove('dark-theme', 'dawn-theme', 'emerald-theme', 'amber-theme', 'indigo-theme', 'medina-theme', 'obsidian-theme');
       if (state.theme === 'dark') html.classList.add('dark-theme');
-      if (state.theme === 'dawn') html.classList.add('dawn-theme');
+      else if (state.theme !== 'light' && THEME_COSMETICS.some(tc => tc.id === state.theme)) {
+        html.classList.add(state.theme + '-theme');
+      }
       const nav = document.getElementById('bottom-nav');
       nav.style.background = 'var(--nav-bg)';
     }
@@ -2697,7 +3166,7 @@
                         <p dir="ltr" class="text-[11px] muted-text mt-0.5 tabular-nums">${p.time} – ${p.ends}</p>
                       </div>
                     </div>
-                    <button data-rule-id="${p.id}" class="rule-pill flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1.5 rounded-xl border shrink-0 ${p.rule === 'global' ? 'border-dashed border-sky-400/50 text-sky-400 bg-sky-500/10' : eff === 'autofill' ? 'border-emerald-500/35 text-emerald-400 bg-emerald-500/10' : 'border-rose-500/35 text-rose-400 bg-rose-500/10'}" title="${p.rule === 'global' ? 'Follows Global Auto Rule' : 'Custom override for this prayer'}">
+                    <button data-rule-id="${p.id}" class="rule-pill flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1.5 rounded-xl border shrink-0 ${p.rule === 'global' ? (eff === 'autocross' ? 'border-dashed border-rose-500/45 text-rose-400 bg-rose-500/10' : 'border-dashed border-sky-400/50 text-sky-400 bg-sky-500/10') : eff === 'autofill' ? 'border-emerald-500/35 text-emerald-400 bg-emerald-500/10' : 'border-rose-500/35 text-rose-400 bg-rose-500/10'}" title="${p.rule === 'global' ? 'Follows Global Auto Rule' : 'Custom override for this prayer'}">
                       <i data-lucide="${p.rule === 'global' ? 'globe' : eff === 'autofill' ? 'check-check' : 'x-circle'}" class="w-3 h-3"></i>
                       ${p.rule === 'global' ? 'Global' : eff === 'autofill' ? t('autoFill') : t('autoMiss')}
                     </button>
@@ -2733,7 +3202,7 @@
                       <div class="flex items-center gap-1.5 shrink-0 ml-2">
                         <div class="flex flex-col items-end gap-1">
                           ${d.target > 1 ? `<span class="text-[10px] font-bold text-amber-400 tabular-nums whitespace-nowrap">${d.count}/${d.target}${d.streak > 0 ? ` • ${d.streak}d` : ' done'}</span>` : `${(d.streak || 0) > 0 ? `<button data-reset-deed-streak="${d.id}" class="reset-deed-streak-btn text-[10px] font-semibold text-amber-400 hover:text-rose-300 whitespace-nowrap flex items-center gap-0.5 transition" title="Tap to reset this deed streak"><i data-lucide="flame" class="w-3 h-3"></i>${d.streak}d streak</button>` : `<span class="text-[10px] muted-text whitespace-nowrap flex items-center gap-0.5"><i data-lucide="flame" class="w-3 h-3 opacity-50"></i>0d</span>`}`}
-                          <button data-deed-rule-id="${d.id}" class="deed-rule-pill flex items-center gap-1 text-[9px] font-semibold px-2 py-0.5 rounded-lg border transition ${d.rule === 'global' ? 'border-dashed border-sky-400/50 text-sky-400 bg-sky-500/10' : eff === 'autofill' ? 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10' : 'border-rose-500/30 text-rose-400 bg-rose-500/10'}" title="${d.rule === 'global' ? 'Follows Global Auto Rule' : 'Custom override for this deed'}">
+                          <button data-deed-rule-id="${d.id}" class="deed-rule-pill flex items-center gap-1 text-[9px] font-semibold px-2 py-0.5 rounded-lg border transition ${d.rule === 'global' ? (eff === 'autocross' ? 'border-dashed border-rose-500/45 text-rose-400 bg-rose-500/10' : 'border-dashed border-sky-400/50 text-sky-400 bg-sky-500/10') : eff === 'autofill' ? 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10' : 'border-rose-500/30 text-rose-400 bg-rose-500/10'}" title="${d.rule === 'global' ? 'Follows Global Auto Rule' : 'Custom override for this deed'}">
                             <i data-lucide="${d.rule === 'global' ? 'globe' : eff === 'autofill' ? 'check-check' : 'x-circle'}" class="w-2.5 h-2.5"></i>
                             ${d.rule === 'global' ? 'Global' : eff === 'autofill' ? t('autoFill') : t('autoMiss')}
                           </button>
@@ -2893,6 +3362,35 @@
     }
 
     function renderQadaTab() {
+      if (!isProUser()) {
+        return `
+          <div class="space-y-4 pt-2">
+            <div class="rounded-3xl p-5 space-y-4 border shadow-lg" style="background: linear-gradient(160deg, #071f1a 0%, #0a1418 60%, #071117 100%); border-color: rgba(251,191,36,0.35); color: #f8fafc;">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, rgba(251,191,36,0.28), rgba(16,185,129,0.2)); border:1px solid rgba(251,191,36,0.45);">
+                  <i data-lucide="crown" class="w-5 h-5" style="color:#fbbf24;"></i>
+                </div>
+                <div>
+                  <h2 class="text-base font-extrabold text-white">Qada Tracker is a Pro Feature</h2>
+                  <p class="text-[11px] font-semibold" style="color:#fcd34d;">৳${PRO_PRICE_BDT} · One-time lifetime unlock</p>
+                </div>
+              </div>
+              <p class="text-xs text-slate-200/85 leading-relaxed">
+                Track all missed prayers & fasts with the Qada calculator, daily pace planner, timeline, and automatic missed-Fard logging.
+              </p>
+              <div class="space-y-2 rounded-2xl p-3" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.09);">
+                <div class="flex items-center gap-2 text-xs text-slate-100"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Full Qada Tracker & Calculator</div>
+                <div class="flex items-center gap-2 text-xs text-slate-100"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Dawn Theme & Progression Cosmetics</div>
+                <div class="flex items-center gap-2 text-xs text-slate-100"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Home Screen Widget</div>
+                <div class="flex items-center gap-2 text-xs text-slate-100"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Unlimited Custom Deeds (Free: 3 max)</div>
+              </div>
+              <button id="qada-unlock-pro-btn" type="button" class="w-full py-3 rounded-2xl text-xs font-extrabold text-slate-950 transition" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);">
+                ${fbProRequest && fbProRequest.status === 'pending' ? 'Verification Pending — Check Status' : `Unlock Meezan Pro · ৳${PRO_PRICE_BDT} (bKash)`}
+              </button>
+            </div>
+          </div>
+        `;
+      }
       const totalLeft = Object.values(state.qadaBacklog).reduce((a, b) => a + b, 0);
       const doneToday = Object.values(state.qadaLoggedToday).reduce((a, b) => a + b, 0);
       const dailyGoalSum = Math.max(0, state.qadaDailyPace);
@@ -3332,6 +3830,23 @@
     function renderSettingsTab() {
       return `
         <div class="space-y-4 pt-1">
+          <div class="rounded-3xl p-4 flex items-center justify-between gap-3 border shadow-lg" style="background: linear-gradient(135deg, #064e3b 0%, #0b1622 68%, #0f172a 100%); border-color: rgba(251,191,36,0.45); color:#ffffff;">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-2xl flex items-center justify-center shrink-0" style="background:rgba(251,191,36,0.22); border:1px solid rgba(251,191,36,0.4); color:#fbbf24;">
+                <i data-lucide="crown" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-xs font-extrabold flex items-center gap-1.5 text-white">
+                  Meezan Pro
+                  ${isProUser() ? '<span class="text-[9px] px-2 py-0.5 rounded-full font-extrabold tracking-wide" style="background:#10b981; color:#052e16;">ACTIVE</span>' : fbProRequest && fbProRequest.status === 'pending' ? '<span class="text-[9px] px-2 py-0.5 rounded-full font-extrabold tracking-wide" style="background:#fbbf24; color:#0f172a;">PENDING</span>' : `<span class="text-[9px] px-2 py-0.5 rounded-full font-extrabold tracking-wide" style="background:#fbbf24; color:#0f172a;">৳${PRO_PRICE_BDT}</span>`}
+                </h3>
+                <p class="text-[11px] font-medium truncate" style="color:#d1fae5;">${isProUser() ? 'All Pro features unlocked' : fbProRequest && fbProRequest.status === 'pending' ? 'bKash TrxID waiting verification' : 'Qada, Cosmetics, Widget & Unlimited Deeds'}</p>
+              </div>
+            </div>
+            <button id="settings-open-pro-btn" type="button" class="px-3.5 py-2 rounded-xl text-[11px] font-extrabold shrink-0" style="background:#fbbf24; color:#0f172a;">
+              ${isProUser() ? 'View' : fbProRequest && fbProRequest.status === 'pending' ? 'Status' : 'Upgrade'}
+            </button>
+          </div>
           <h2 class="text-xl font-bold tracking-tight">${t('settings')}</h2>
 
           <div class="surface-card rounded-3xl p-4 space-y-3">
@@ -3460,13 +3975,26 @@
           </div>
 
           <div data-tour="settings-theme" class="surface-card rounded-3xl p-4 space-y-2.5">
-            <h3 class="text-xs font-bold uppercase tracking-wider muted-text">${t('appearance')}</h3>
-            <div class="grid grid-cols-3 gap-2">
-              ${[{ id: 'light', label: t('light') }, { id: 'dark', label: t('night') }, { id: 'dawn', label: t('dawn') }].map(t => `
-                <button data-theme="${t.id}" class="theme-btn rounded-xl py-2 px-2 text-xs font-semibold border transition ${state.theme === t.id ? 'border-amber-400 bg-amber-400/15 text-amber-500' : 'border-transparent bg-slate-500/10 muted-text'}">
-                  ${t.label}${t.id === 'dawn' && state.xp < 750 ? ' <i data-lucide="lock" class="w-3 h-3 inline -mt-0.5 ml-0.5 opacity-70"></i>' : ''}
-                </button>
-              `).join('')}
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider muted-text">${t('appearance')}</h3>
+              <span class="text-[10px] muted-text">6 Rank Cosmetics</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              ${THEME_COSMETICS.map(tc => {
+                const label = tc.id === 'light' ? t('light') : tc.id === 'dark' ? t('night') : tc.label;
+                const needsPro = tc.pro && !isProUser();
+                const needsRank = !needsPro && tc.minXP > 0 && state.xp < tc.minXP;
+                const active = state.theme === tc.id;
+                return `
+                  <button data-theme="${tc.id}" class="theme-btn rounded-xl py-2.5 px-2.5 text-xs font-semibold border transition flex items-center justify-between gap-1.5 ${active ? 'border-amber-400 bg-amber-400/15 text-amber-400' : 'border-transparent bg-slate-500/10 muted-text'}">
+                    <span class="flex items-center gap-2 min-w-0">
+                      <span class="w-4 h-4 rounded-full shrink-0 border border-white/25" style="background:${tc.swatch};"></span>
+                      <span class="truncate">${label}</span>
+                    </span>
+                    ${needsPro ? `<span class="text-[9px] font-bold text-amber-400 flex items-center gap-0.5 shrink-0"><i data-lucide="crown" class="w-2.5 h-2.5"></i>L${tc.rank}</span>` : needsRank ? `<span class="text-[9px] font-semibold opacity-70 flex items-center gap-0.5 shrink-0"><i data-lucide="lock" class="w-2.5 h-2.5"></i>L${tc.rank}</span>` : tc.rank > 1 ? `<span class="text-[9px] font-semibold opacity-60 shrink-0">L${tc.rank}</span>` : ''}
+                  </button>
+                `;
+              }).join('')}
             </div>
           </div>
 
@@ -3524,8 +4052,16 @@
           </div>
 
           <div class="surface-card rounded-3xl p-4 space-y-2.5">
-            <h3 class="text-xs font-bold uppercase tracking-wider muted-text">${t('widgetPreview')}</h3>
-            ${(() => {
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider muted-text">${t('widgetPreview')}</h3>
+              ${!isProUser() ? '<span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 flex items-center gap-1"><i data-lucide="crown" class="w-2.5 h-2.5"></i> PRO</span>' : ''}
+            </div>
+            ${!isProUser() ? `
+              <div class="rounded-2xl p-3.5 flex items-center justify-between gap-2 bg-slate-500/10 border border-dashed border-amber-400/35">
+                <p class="text-[11px] muted-text">Unlock the live Home Screen Widget with Meezan Pro.</p>
+                <button id="widget-unlock-pro-btn" type="button" class="px-3 py-1.5 rounded-xl text-[11px] font-bold text-slate-950 shrink-0" style="background:#fbbf24;">Unlock</button>
+              </div>
+            ` : (() => {
               if (typeof computePrayerTimesForState === 'function') computePrayerTimesForState();
               const now = new Date();
               const cityObj = CITIES[state.locationKey];
@@ -4031,8 +4567,20 @@
         });
       });
 
+      const qadaUnlockBtn = document.getElementById('qada-unlock-pro-btn');
+      if (qadaUnlockBtn) qadaUnlockBtn.addEventListener('click', openProModal);
+      const settingsProBtn = document.getElementById('settings-open-pro-btn');
+      if (settingsProBtn) settingsProBtn.addEventListener('click', openProModal);
+      const widgetUnlockBtn = document.getElementById('widget-unlock-pro-btn');
+      if (widgetUnlockBtn) widgetUnlockBtn.addEventListener('click', openProModal);
+
       const openDeed = document.getElementById('open-deed-modal');
       if (openDeed) openDeed.addEventListener('click', () => {
+        if (!isProUser() && getCustomDeedCount() >= FREE_CUSTOM_DEED_LIMIT) {
+          showToast(`Free plan includes ${FREE_CUSTOM_DEED_LIMIT} custom deeds — upgrade to Pro for unlimited`);
+          openProModal();
+          return;
+        }
         document.getElementById('deed-modal').classList.remove('hidden');
         maybeStartSubTour('custom_deeds', true);
       });
@@ -4220,11 +4768,19 @@
         saveState(); render();
       }));
       document.querySelectorAll('.theme-btn').forEach(btn => btn.addEventListener('click', () => {
-        if (btn.dataset.theme === 'dawn' && state.xp < 750) {
-          showToast('Reach Beginner (750 XP) to unlock Dawn theme');
+        const tc = THEME_COSMETICS.find(x => x.id === btn.dataset.theme);
+        if (!tc) return;
+        if (tc.pro && !isProUser()) {
+          showToast(`${tc.label} theme is a Meezan Pro cosmetic`);
+          openProModal();
           return;
         }
-        state.theme = btn.dataset.theme; saveState(); render();
+        if (tc.minXP > 0 && state.xp < tc.minXP) {
+          const rk = RANKS.find(r => r.level === tc.rank);
+          showToast(`Reach ${rk ? rk.name : 'Level ' + tc.rank} (${tc.minXP.toLocaleString()} XP) to unlock ${tc.label}`);
+          return;
+        }
+        state.theme = tc.id; saveState(); render();
       }));
       document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => {
         state.lang = btn.dataset.lang;
@@ -4311,7 +4867,7 @@
       const fbClearCfgBtn = document.getElementById('fb-clear-config-btn');
       if (fbClearCfgBtn) fbClearCfgBtn.addEventListener('click', () => {
         try { localStorage.removeItem(FIREBASE_CFG_KEY); } catch (e) {}
-        fbInitialized = false; fbAuth = null; fbDb = null; fbUser = null; fbStatusMsg = '';
+        fbInitialized = false; fbAuth = null; fbDb = null; fbUser = null; fbProActive = false; fbProRequest = null; fbStatusMsg = '';
         initFirebaseIfReady();
         render();
         showToast('Custom Firebase config cleared');
@@ -4957,7 +5513,7 @@
     }
 
     function isAnyModalOpen() {
-      return ['update-modal', 'info-modal', 'history-confirm-modal', 'celebrate-modal', 'location-modal', 'deed-modal', 'qada-timeline-modal', 'reset-streak-modal', 'task-actions-modal', 'qibla-modal', 'cycle-modal', 'qada-info-modal']
+      return ['pro-modal', 'update-modal', 'info-modal', 'history-confirm-modal', 'celebrate-modal', 'location-modal', 'deed-modal', 'qada-timeline-modal', 'reset-streak-modal', 'task-actions-modal', 'qibla-modal', 'cycle-modal', 'qada-info-modal']
         .some(id => {
           const el = document.getElementById(id);
           return el && !el.classList.contains('hidden');
@@ -5253,7 +5809,7 @@
       if (activeTourTab) { closeTour(false); return; }
       const qm = document.getElementById('qibla-modal');
       if (qm && !qm.classList.contains('hidden')) { stopCompassListening(true); qm.classList.add('hidden'); return; }
-      ['update-modal','info-modal','history-confirm-modal','celebrate-modal','deed-modal','qada-timeline-modal','reset-streak-modal','task-actions-modal','cycle-modal','qada-info-modal'].forEach(id => {
+      ['pro-modal','update-modal','info-modal','history-confirm-modal','celebrate-modal','deed-modal','qada-timeline-modal','reset-streak-modal','task-actions-modal','cycle-modal','qada-info-modal'].forEach(id => {
         const el = document.getElementById(id);
         if (el && !el.classList.contains('hidden')) {
           if (id === 'reset-streak-modal') pendingResetTarget = null;
@@ -5424,6 +5980,12 @@
     });
     document.getElementById('deed-form').addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!isProUser() && getCustomDeedCount() >= FREE_CUSTOM_DEED_LIMIT) {
+        document.getElementById('deed-modal').classList.add('hidden');
+        showToast(`Free plan includes ${FREE_CUSTOM_DEED_LIMIT} custom deeds — upgrade to Pro for unlimited`);
+        openProModal();
+        return;
+      }
       const title = document.getElementById('deed-title-input').value.trim();
       if (!title) return;
       state.deeds.push({
@@ -5537,7 +6099,7 @@
     });
 
     // ============ IN-APP GITHUB RELEASE UPDATE CHECKER ============
-    const APP_VERSION = '1.0.0';
+    const APP_VERSION = '1.0.1';
     const UPDATE_REPO_API = 'https://api.github.com/repos/adamisme24-crypto/Meejan-App/releases/latest';
     const UPDATE_FALLBACK_URL = 'https://github.com/adamisme24-crypto/Meejan-App/releases/latest';
     let updateDismissedThisSession = false;
@@ -5597,6 +6159,12 @@
       });
     });
     const updModalEl = document.getElementById('update-modal');
+    const closeProBtn = document.getElementById('close-pro-modal');
+    if (closeProBtn) closeProBtn.addEventListener('click', closeProModal);
+    const proModalEl = document.getElementById('pro-modal');
+    if (proModalEl) proModalEl.addEventListener('click', (e) => {
+      if (e.target.id === 'pro-modal') closeProModal();
+    });
     if (updModalEl) updModalEl.addEventListener('click', (e) => {
       if (e.target.id === 'update-modal') {
         updateDismissedThisSession = true;
