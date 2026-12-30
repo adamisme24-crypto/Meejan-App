@@ -65,21 +65,13 @@ jobs:
 
           if [ -n "${KEYSTORE_BASE64:-}" ] && [ -n "${KEYSTORE_PASSWORD:-}" ] && [ -n "${KEY_ALIAS:-}" ] && [ -n "${KEY_PASSWORD:-}" ]; then
             echo "Using release keystore from GitHub Secrets"
-            echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
+            printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > release.keystore
             KS_PASS="$KEYSTORE_PASSWORD"
             K_ALIAS="$KEY_ALIAS"
             K_PASS="$KEY_PASSWORD"
           else
-            echo "WARNING: No keystore secrets set — generating temporary release keystore for this build"
-            KS_PASS="meezanrelease123"
-            K_ALIAS="meezan"
-            K_PASS="meezanrelease123"
-            keytool -genkeypair -v \
-              -keystore release.keystore \
-              -alias "$K_ALIAS" \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass "$KS_PASS" -keypass "$K_PASS" \
-              -dname "CN=Meezan, OU=App, O=Meezan, L=Dhaka, S=Dhaka, C=BD"
+            echo "ERROR: Missing one or more signing secrets (KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD)."
+            exit 1
           fi
 
           SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
