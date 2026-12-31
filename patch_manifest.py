@@ -78,7 +78,7 @@ for p in sorted(glob.glob("android/app/src/main/res/mipmap-*/ic_launcher*.png"))
         size = cur.size
     if "foreground" in os.path.basename(p):
         canvas = Image.new("RGBA", size, (0, 0, 0, 0))
-        inner = max(1, int(size[0] * 0.62))
+        inner = max(1, int(size[0] * 0.90))
         resized = icon.resize((inner, inner), Image.LANCZOS)
         canvas.paste(resized, ((size[0] - inner) // 2, (size[1] - inner) // 2), resized)
         canvas.save(p, "PNG")
