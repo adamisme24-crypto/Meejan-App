@@ -105,10 +105,10 @@ jobs:
       - name: Publish Meezan.apk to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.2
-          name: Meezan v1.0.2
+          tag_name: v1.0.3
+          name: Meezan v1.0.3
           body: |
-            **Meezan v1.0.2** — Fixed centered app icon size, switched default header date to Gregorian (Hijri toggleable), fixed Qada & Fasts daily plan active button states, and hardened build/security checks.
+            **Meezan v1.0.3** — Fixed cloud sync overwrite bug so a fresh empty install can never overwrite saved cloud history or XP.
           draft: false
           prerelease: false
           make_latest: "true"
