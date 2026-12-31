@@ -105,10 +105,10 @@ jobs:
       - name: Publish Meezan.apk to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.1
-          name: Meezan v1.0.1
+          tag_name: v1.0.2
+          name: Meezan v1.0.2
           body: |
-            **Meezan v1.0.1** — Adds Meezan Pro (bKash lifetime + 5-day free trial), 6 Rank Cosmetic Themes (Dawn → Obsidian), portrait lock, Qibla compass polish, Firebase stats tracking, and XP/translation/update-checker fixes.
+            **Meezan v1.0.2** — Fixed centered app icon size, switched default header date to Gregorian (Hijri toggleable), fixed Qada & Fasts daily plan active button states, and hardened build/security checks.
           draft: false
           prerelease: false
           make_latest: "true"
