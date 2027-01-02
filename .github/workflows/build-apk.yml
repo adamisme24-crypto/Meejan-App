@@ -105,10 +105,10 @@ jobs:
       - name: Publish Meezan.apk to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.3
-          name: Meezan v1.0.3
+          tag_name: v1.0.4
+          name: Meezan v1.0.4
           body: |
-            **Meezan v1.0.3** — Fixed cloud sync overwrite bug so a fresh empty install can never overwrite saved cloud history or XP.
+            **Meezan v1.0.4** — Signed-in users now automatically receive their one-time 5-day Meezan Pro free trial on first sign-in (never overrides paid Pro, pending TrxID requests, or expired trials).
           draft: false
           prerelease: false
           make_latest: "true"
