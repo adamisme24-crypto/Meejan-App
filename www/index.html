@@ -2060,7 +2060,7 @@
     }
 
     let fbTrialStarting = false;
-    async function startProTrial() {
+    async function startProTrial(isAuto = false) {
       if (fbTrialStarting) return;
       if (!fbDb || !fbUser) {
         showToast('Please sign in first in Settings');
@@ -2088,10 +2088,10 @@
         fbProTrial = payload;
         renderProModal();
         render();
-        showToast('5-day Meezan Pro trial activated!');
+        showToast(isAuto ? 'Welcome! Your 5-day Meezan Pro trial has started' : '5-day Meezan Pro trial activated!');
         logAnalyticsEvent('pro_trial_start');
       } catch (e) {
-        showToast('Could not start trial — check internet or rules');
+        if (!isAuto) showToast('Could not start trial — check internet or rules');
       } finally {
         fbTrialStarting = false;
       }
@@ -2134,6 +2134,9 @@
             if (!fbUser || fbUser.uid !== uidAtStart) return false;
             if (reqSnap) fbProRequest = reqSnap.exists ? reqSnap.data() : null;
             if (trialSnap) fbProTrial = trialSnap.exists ? trialSnap.data() : null;
+            if (proSnap && !proSnap.exists && trialSnap && !trialSnap.exists && reqSnap && !reqSnap.exists && !fbProActive && !fbProRequest && !fbProTrial && !fbTrialStarting) {
+              await startProTrial(true);
+            }
           } catch (reqErr) {}
         }
         const changed =
@@ -6376,7 +6379,7 @@
     });
 
     // ============ IN-APP GITHUB RELEASE UPDATE CHECKER ============
-    const APP_VERSION = '1.0.3';
+    const APP_VERSION = '1.0.4';
     const UPDATE_REPO_API = 'https://api.github.com/repos/adamisme24-crypto/Meejan-App/releases/latest';
     const UPDATE_FALLBACK_URL = 'https://github.com/adamisme24-crypto/Meejan-App/releases/latest';
     let updateDismissedThisSession = false;
